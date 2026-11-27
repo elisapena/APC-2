@@ -1,6 +1,23 @@
+"""Gera com a API da Anthropic os EXEMPLOS e os EXERCÍCIOS de cada área
+e salva nos arquivos exemplos.json e exercicios.json (o build.py já lê os dois).
 
+Preparação (uma vez):
+    pip install anthropic
+    # Windows (PowerShell):  $env:ANTHROPIC_API_KEY = "sua-chave"
+    # Mac/Linux:             export ANTHROPIC_API_KEY="sua-chave"
 
+Uso:
+    python gerar_exercicios.py variaveis                    # exemplos + exercícios, 10 áreas
+    python gerar_exercicios.py algoritmos --areas Música Física
+    python gerar_exercicios.py variaveis --so exemplos      # só os exemplos
+    python gerar_exercicios.py variaveis --so exercicios    # só os exercícios
+    python gerar_exercicios.py variaveis --refazer          # gera de novo, mesmo o que já existe
+    python gerar_exercicios.py variaveis --sem-teste        # não executa o código das respostas
 
+O script só gera o que ainda NÃO existe nos arquivos, então o que você já tem não é sobrescrito.
+
+NUNCA coloque a chave dentro do repositório, do HTML ou do JavaScript (o repositório é público).
+"""
 import argparse
 import json
 import os
