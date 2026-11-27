@@ -42,21 +42,26 @@ AREAS = [
 EXERCICIOS = ["Exercício 1", "Exercício 2", "Exercício 3"]
 
 
-def carregar_exercicios():
-    """Lê o exercicios.json (na raiz do repositório).
+def carregar_json(nome, descricao):
+    """Lê um arquivo .json da raiz do repositório. Se não existir (ou não for {...}), devolve {}.
 
-    Formato: {"variaveis": {"Português": [ {titulo, enunciado, dica, resposta}, ... ], ...}, ...}
+    exercicios.json: {"variaveis": {"Português": [ {titulo, enunciado, dica, resposta}, ... ], ...}, ...}
+    exemplos.json:   {"variaveis": {"Português": ["texto com `código` entre crases", ...], ...}, ...}
     A chave do conteúdo é o nome do arquivo sem ".html" (ex.: "variaveis").
-    Se o arquivo não existir, o site é gerado sem exercícios personalizados.
     """
-    caminho = RAIZ / "exercicios.json"
+    caminho = RAIZ / nome
     if not caminho.exists():
-        print("Aviso: exercicios.json não encontrado; exercícios não serão exibidos.")
+        print(f"Aviso: {nome} não encontrado; {descricao} não serão exibidos.")
         return {}
-    return json.loads(caminho.read_text(encoding="utf-8"))
+    dados = json.loads(caminho.read_text(encoding="utf-8"))
+    if not isinstance(dados, dict):
+        print(f"Aviso: {nome} não tem o formato esperado; {descricao} não serão exibidos.")
+        return {}
+    return dados
 
 
-EXERCICIOS_DADOS = carregar_exercicios()
+EXERCICIOS_DADOS = carregar_json("exercicios.json", "os exercícios")
+EXEMPLOS_DADOS = carregar_json("exemplos.json", "os exemplos por área")
 
 # Cada página: arquivo -> dados
 #   exercicios: mostra a coluna de exercícios
@@ -148,6 +153,47 @@ SCRIPT_DIALOGO = """<script>
     });
   </script>"""
 
+# Mostra os exemplos de cada área escolhida (os trechos entre `crases` viram <code>)
+SCRIPT_EXEMPLOS = """<script>
+    (function () {
+      var dadosEl = document.getElementById("dados-exemplos");
+      var caixa = document.getElementById("exemplos-area");
+      if (!dadosEl || !caixa) return;
+      var dados = {};
+      try { dados = JSON.parse(dadosEl.textContent); } catch (e) {}
+      var areas = [];
+      try { areas = JSON.parse(sessionStorage.getItem("areas") || "[]"); } catch (e) {}
+
+      function paragrafo(texto) {
+        var p = document.createElement("p");
+        String(texto).split("`").forEach(function (parte, i) {
+          if (i % 2 === 1) {
+            var c = document.createElement("code");
+            c.textContent = parte;
+            p.appendChild(c);
+          } else {
+            p.appendChild(document.createTextNode(parte));
+          }
+        });
+        return p;
+      }
+
+      areas.forEach(function (area) {
+        var lista = dados[area];
+        if (!Array.isArray(lista) || !lista.length) return;
+        var bloco = document.createElement("div");
+        bloco.className = "exemplo-area";
+        var titulo = document.createElement("h3");
+        titulo.className = "exemplo-area__titulo";
+        titulo.textContent = "Exemplos para " + area;
+        bloco.appendChild(titulo);
+        lista.forEach(function (texto) { bloco.appendChild(paragrafo(texto)); });
+        caixa.appendChild(bloco);
+      });
+      if (caixa.firstChild) caixa.hidden = false;
+    })();
+  </script>"""
+
 # Ao clicar em "Exercício N", mostra o exercício N de cada área escolhida
 SCRIPT_EXERCICIOS = """<script>
     (function () {
@@ -222,6 +268,10 @@ CSS_EXERCICIOS = """
 
 /* ---- Exercícios personalizados (gerado pelo build.py) ---- */
 .exercicios__lista a.ativo { font-weight: 700; }
+
+.exemplos-area { margin-top: 1.5rem; }
+.exemplo-area { border-left: 4px solid #1a6b3c; padding-left: 1rem; margin-bottom: 1rem; }
+.exemplo-area__titulo { margin: 0 0 .5rem; color: #1a6b3c; }
 
 .exercicio-aberto { margin-top: 2rem; }
 
@@ -326,8 +376,19 @@ def pagina_html(arquivo, dados):
     dialogo = dialogo_html()
 
     scripts = [SCRIPT_DIALOGO]
+    secao_exemplos = ""
     if dados["msg_areas"]:
         scripts.append(SCRIPT_MSG_AREAS)
+
+        # Exemplos adaptados por área (vêm do exemplos.json)
+        secao_exemplos = '          <section class="exemplos-area" id="exemplos-area" hidden></section>\n'
+        chave = arquivo.removesuffix(".html")
+        por_area = EXEMPLOS_DADOS.get(chave, {})
+        if not isinstance(por_area, dict):
+            por_area = {}
+        exemplos_json = json.dumps(por_area, ensure_ascii=False).replace("</", "<\\/")
+        scripts.append(f'<script id="dados-exemplos" type="application/json">{exemplos_json}</script>')
+        scripts.append(SCRIPT_EXEMPLOS)
 
     # Espaço onde o exercício escolhido aparece + dados dos exercícios desta página
     secao_exercicio = ""
@@ -373,7 +434,7 @@ def pagina_html(arquivo, dados):
         <h2 class="conteudo__titulo">{escape(titulo)}</h2>
         <div class="conteudo__texto">
 {msg}{paragrafos}
-        </div>
+{secao_exemplos}        </div>
 {secao_exercicio}      </main>
 {aside}
     </div>
