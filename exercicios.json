@@ -1,204 +1,236 @@
-{
-  "variaveis": {
-    "Português": [
-      {
-        "titulo": "Ficha do livro",
-        "enunciado": "Crie as variáveis titulo, autor e ano com os dados de um livro que você conhece (ex.: Dom Casmurro, Machado de Assis, 1899) e mostre na tela a frase: Dom Casmurro, de Machado de Assis (1899).",
-        "dica": "Textos ficam entre aspas; números não. Use f\"...{variavel}...\" para juntar tudo no print.",
-        "resposta": "titulo = \"Dom Casmurro\"\nautor = \"Machado de Assis\"\nano = 1899\nprint(f\"{titulo}, de {autor} ({ano})\")"
-      },
-      {
-        "titulo": "Meta de leitura",
-        "enunciado": "Você quer ler um livro de 200 páginas e já leu 40. Guarde esses valores em variáveis e calcule quantas páginas faltam.",
-        "dica": "Subtraia uma variável da outra e guarde o resultado em uma terceira variável.",
-        "resposta": "paginas_total = 200\npaginas_lidas = 40\nfaltam = paginas_total - paginas_lidas\nprint(f\"Faltam {faltam} páginas\")"
-      },
-      {
-        "titulo": "Reescrevendo a redação",
-        "enunciado": "A nota de uma redação é 7.0. Depois da reescrita, ela ganhou 1.5 ponto. Mostre a nota antes e depois, usando a mesma variável.",
-        "dica": "Uma variável pode receber um novo valor calculado a partir do valor antigo: nota = nota + 1.5.",
-        "resposta": "nota = 7.0\nprint(f\"Nota antes: {nota}\")\nnota = nota + 1.5\nprint(f\"Nota depois: {nota}\")"
-      }
-    ],
-    "História": [
-      {
-        "titulo": "Ficha do acontecimento",
-        "enunciado": "Crie variáveis para o evento, o ano e o local de um fato histórico (ex.: Proclamação da República, 1889, Rio de Janeiro) e mostre uma frase com todas as informações.",
-        "dica": "Use três variáveis: evento (texto), ano (número) e local (texto).",
-        "resposta": "evento = \"Proclamação da República\"\nano = 1889\nlocal = \"Rio de Janeiro\"\nprint(f\"{evento} aconteceu em {ano}, no {local}.\")"
-      },
-      {
-        "titulo": "Quanto tempo se passou?",
-        "enunciado": "A Independência do Brasil foi em 1822. Guarde esse ano e o ano atual em variáveis e calcule quantos anos se passaram.",
-        "dica": "anos_passados = ano_atual - ano_evento",
-        "resposta": "ano_evento = 1822\nano_atual = 2026\nanos_passados = ano_atual - ano_evento\nprint(f\"Já se passaram {anos_passados} anos da Independência.\")"
-      },
-      {
-        "titulo": "Duração de um período",
-        "enunciado": "A ditadura militar brasileira começou em 1964 e terminou em 1985. Guarde o início e o fim em variáveis e calcule a duração do período.",
-        "dica": "Crie inicio, fim e duracao. Depois mostre as três no print.",
-        "resposta": "inicio = 1964\nfim = 1985\nduracao = fim - inicio\nprint(f\"O período durou {duracao} anos ({inicio} a {fim}).\")"
-      }
-    ],
-    "Matemática": [
-      {
-        "titulo": "Área do retângulo",
-        "enunciado": "Um retângulo tem base 8 e altura 5. Guarde esses valores em variáveis e calcule a área.",
-        "dica": "Área = base * altura.",
-        "resposta": "base = 8\naltura = 5\narea = base * altura\nprint(f\"A área é {area}\")"
-      },
-      {
-        "titulo": "Média das notas",
-        "enunciado": "Guarde três notas (6, 8.5 e 7) em variáveis e calcule a média aritmética.",
-        "dica": "Some as três variáveis entre parênteses e divida por 3.",
-        "resposta": "n1 = 6\nn2 = 8.5\nn3 = 7\nmedia = (n1 + n2 + n3) / 3\nprint(f\"Média: {media:.2f}\")"
-      },
-      {
-        "titulo": "Trocando valores",
-        "enunciado": "Duas variáveis: a = 10 e b = 25. Troque os valores para que a fique com 25 e b com 10, sem perder nenhum.",
-        "dica": "Use uma variável auxiliar para guardar um dos valores enquanto troca.",
-        "resposta": "a = 10\nb = 25\nauxiliar = a\na = b\nb = auxiliar\nprint(f\"a = {a}, b = {b}\")"
-      }
-    ],
-    "Biologia": [
-      {
-        "titulo": "Calculando o IMC",
-        "enunciado": "Uma pessoa tem 68 kg e 1.70 m de altura. Guarde os valores em variáveis e calcule o IMC (peso dividido pela altura ao quadrado).",
-        "dica": "Em Python, altura ao quadrado é altura ** 2.",
-        "resposta": "peso = 68\naltura = 1.70\nimc = peso / altura ** 2\nprint(f\"IMC: {imc:.1f}\")"
-      },
-      {
-        "titulo": "Frequência cardíaca máxima",
-        "enunciado": "Uma fórmula simples estima a frequência cardíaca máxima como 220 menos a idade. Guarde a idade 17 em uma variável e calcule o resultado.",
-        "dica": "fc_maxima = 220 - idade",
-        "resposta": "idade = 17\nfc_maxima = 220 - idade\nprint(f\"Frequência cardíaca máxima estimada: {fc_maxima} bpm\")"
-      },
-      {
-        "titulo": "Crescimento de bactérias",
-        "enunciado": "Uma colônia começa com 100 bactérias e a população dobra a cada hora. Usando só a variável populacao, mostre o valor inicial e depois de 3 horas.",
-        "dica": "Atualize a variável 3 vezes: populacao = populacao * 2.",
-        "resposta": "populacao = 100\nprint(f\"Hora 0: {populacao}\")\npopulacao = populacao * 2\nprint(f\"Hora 1: {populacao}\")\npopulacao = populacao * 2\nprint(f\"Hora 2: {populacao}\")\npopulacao = populacao * 2\nprint(f\"Hora 3: {populacao}\")"
-      }
-    ],
-    "Geografia": [
-      {
-        "titulo": "Densidade demográfica",
-        "enunciado": "Uma cidade tem 120000 habitantes em uma área de 60 km². Guarde os valores em variáveis e calcule a densidade demográfica (habitantes por km²).",
-        "dica": "densidade = populacao / area",
-        "resposta": "populacao = 120000\narea = 60\ndensidade = populacao / area\nprint(f\"Densidade: {densidade} hab/km²\")"
-      },
-      {
-        "titulo": "Distância no mapa",
-        "enunciado": "Em um mapa de escala 1:500000, dois pontos estão a 4 cm um do outro. Guarde a distância e a escala em variáveis e calcule a distância real em km (1 km = 100000 cm).",
-        "dica": "distancia_real_cm = distancia_mapa * escala. Depois divida por 100000.",
-        "resposta": "distancia_mapa = 4\nescala = 500000\ndistancia_real_cm = distancia_mapa * escala\ndistancia_real_km = distancia_real_cm / 100000\nprint(f\"Distância real: {distancia_real_km} km\")"
-      },
-      {
-        "titulo": "Graus Celsius para Fahrenheit",
-        "enunciado": "A temperatura em uma cidade é 30 °C. Converta para Fahrenheit usando a fórmula F = C * 9/5 + 32.",
-        "dica": "Guarde a temperatura em Celsius em uma variável e o resultado em outra.",
-        "resposta": "celsius = 30\nfahrenheit = celsius * 9 / 5 + 32\nprint(f\"{celsius} °C = {fahrenheit} °F\")"
-      }
-    ],
-    "Filosofia": [
-      {
-        "titulo": "Quem disse?",
-        "enunciado": "Guarde em variáveis o nome de um pensador e uma frase dele (ex.: Descartes e \"Penso, logo existo\") e mostre: Descartes disse: \"Penso, logo existo\".",
-        "dica": "Para usar aspas dentro do texto, envolva o texto com aspas simples: f'{pensador} disse: \"{frase}\"'.",
-        "resposta": "pensador = \"Descartes\"\nfrase = \"Penso, logo existo\"\nprint(f'{pensador} disse: \"{frase}\"')"
-      },
-      {
-        "titulo": "Premissas e conclusão",
-        "enunciado": "Crie variáveis para as premissas e a conclusão do argumento clássico: Todo ser humano é mortal / Sócrates é humano / Logo, Sócrates é mortal. Crie também uma variável argumento_valido com True ou False e mostre tudo.",
-        "dica": "True e False (sem aspas) são valores booleanos.",
-        "resposta": "premissa1 = \"Todo ser humano é mortal\"\npremissa2 = \"Sócrates é humano\"\nconclusao = \"Sócrates é mortal\"\nargumento_valido = True\nprint(premissa1)\nprint(premissa2)\nprint(f\"Logo: {conclusao}\")\nprint(f\"Argumento válido? {argumento_valido}\")"
-      },
-      {
-        "titulo": "Mudando de posição",
-        "enunciado": "Guarde a sua posição em um debate (ex.: \"concordo\") em uma variável. Depois do debate, mude o valor para \"discordo\". Mostre a posição antes e depois, e também o tipo da variável com type().",
-        "dica": "O tipo de uma variável aparece com print(type(posicao)).",
-        "resposta": "posicao = \"concordo\"\nprint(f\"Antes do debate: {posicao}\")\nposicao = \"discordo\"\nprint(f\"Depois do debate: {posicao}\")\nprint(type(posicao))"
-      }
-    ],
-    "Artes": [
-      {
-        "titulo": "Ficha da obra",
-        "enunciado": "Guarde em variáveis o nome de uma obra, o artista e o ano (ex.: Abaporu, Tarsila do Amaral, 1928) e mostre uma frase com os dados.",
-        "dica": "obra e artista são textos; ano é número.",
-        "resposta": "obra = \"Abaporu\"\nartista = \"Tarsila do Amaral\"\nano = 1928\nprint(f\"{obra}, de {artista}, {ano}\")"
-      },
-      {
-        "titulo": "Tamanho da tela",
-        "enunciado": "Uma tela de pintura mede 60 cm de largura por 40 cm de altura. Calcule a área da tela em cm².",
-        "dica": "area = largura * altura",
-        "resposta": "largura = 60\naltura = 40\narea = largura * altura\nprint(f\"Área da tela: {area} cm²\")"
-      },
-      {
-        "titulo": "Invertendo as cores",
-        "enunciado": "Seu desenho tem cor_fundo = \"branco\" e cor_traco = \"preto\". Inverta as cores usando as mesmas variáveis e mostre o resultado.",
-        "dica": "Em Python dá para trocar duas variáveis de uma vez: x, y = y, x.",
-        "resposta": "cor_fundo = \"branco\"\ncor_traco = \"preto\"\ncor_fundo, cor_traco = cor_traco, cor_fundo\nprint(f\"Fundo: {cor_fundo} | Traço: {cor_traco}\")"
-      }
-    ],
-    "Música": [
-      {
-        "titulo": "Ficha da música",
-        "enunciado": "Guarde em variáveis o nome de uma música, o compositor e o andamento em bpm (ex.: Asa Branca, Luiz Gonzaga, 90) e mostre uma frase com os dados.",
-        "dica": "bpm é um número; nome e compositor são textos.",
-        "resposta": "musica = \"Asa Branca\"\ncompositor = \"Luiz Gonzaga\"\nbpm = 90\nprint(f\"{musica}, de {compositor}, a {bpm} bpm\")"
-      },
-      {
-        "titulo": "Duração de uma batida",
-        "enunciado": "Um andamento de 120 bpm significa 120 batidas por minuto. Guarde o bpm em uma variável e calcule quantos segundos dura cada batida.",
-        "dica": "duracao = 60 / bpm",
-        "resposta": "bpm = 120\nduracao = 60 / bpm\nprint(f\"Cada batida dura {duracao} segundos\")"
-      },
-      {
-        "titulo": "Transposição",
-        "enunciado": "No padrão MIDI, o Dó central é o número 60. Guarde esse valor em uma variável e transponha a nota 2 semitons acima (um tom). Mostre a nota original e a transposta.",
-        "dica": "Crie uma variável semitons = 2 e some à nota.",
-        "resposta": "nota = 60\nsemitons = 2\nnota_transposta = nota + semitons\nprint(f\"Original: {nota} | Transposta: {nota_transposta}\")"
-      }
-    ],
-    "Química": [
-      {
-        "titulo": "Ficha da substância",
-        "enunciado": "Guarde em variáveis o nome, a fórmula e a massa molar aproximada da água (H2O, 18 g/mol) e mostre uma frase com os dados.",
-        "dica": "massa_molar é um número; nome e formula são textos.",
-        "resposta": "nome = \"Água\"\nformula = \"H2O\"\nmassa_molar = 18\nprint(f\"{nome} ({formula}): {massa_molar} g/mol\")"
-      },
-      {
-        "titulo": "Número de mols",
-        "enunciado": "Você tem 36 g de água, cuja massa molar é 18 g/mol. Calcule o número de mols (n = massa / massa molar).",
-        "dica": "Guarde massa e massa_molar em variáveis e o resultado em n.",
-        "resposta": "massa = 36\nmassa_molar = 18\nn = massa / massa_molar\nprint(f\"Número de mols: {n}\")"
-      },
-      {
-        "titulo": "Densidade",
-        "enunciado": "Um bloco de metal tem massa de 54 g e volume de 20 cm³. Calcule a densidade (massa dividida pelo volume).",
-        "dica": "densidade = massa / volume",
-        "resposta": "massa = 54\nvolume = 20\ndensidade = massa / volume\nprint(f\"Densidade: {densidade} g/cm³\")"
-      }
-    ],
-    "Física": [
-      {
-        "titulo": "Velocidade média",
-        "enunciado": "Um carro percorre 150 km em 2 horas. Guarde a distância e o tempo em variáveis e calcule a velocidade média.",
-        "dica": "velocidade = distancia / tempo",
-        "resposta": "distancia = 150\ntempo = 2\nvelocidade = distancia / tempo\nprint(f\"Velocidade média: {velocidade} km/h\")"
-      },
-      {
-        "titulo": "Segunda lei de Newton",
-        "enunciado": "Um objeto de 10 kg recebe uma aceleração de 3 m/s². Calcule a força (F = m * a).",
-        "dica": "Guarde massa e aceleracao em variáveis e o resultado em forca.",
-        "resposta": "massa = 10\naceleracao = 3\nforca = massa * aceleracao\nprint(f\"Força: {forca} N\")"
-      },
-      {
-        "titulo": "Queda livre",
-        "enunciado": "Um objeto cai por 3 segundos. Com g = 9.8 m/s², calcule a velocidade final (v = g * t) e a altura percorrida (h = g * t² / 2).",
-        "dica": "Crie as variáveis g e t. Use t ** 2 para o quadrado.",
-        "resposta": "g = 9.8\nt = 3\nvelocidade = g * t\naltura = g * t ** 2 / 2\nprint(f\"Velocidade: {velocidade:.1f} m/s\")\nprint(f\"Altura: {altura:.1f} m\")"
-      }
-    ]
-  }
+
+
+Preparação (uma vez):
+    pip install anthropic
+    # Windows (PowerShell):  $env:ANTHROPIC_API_KEY = "sua-chave"
+    # Mac/Linux:             export ANTHROPIC_API_KEY="sua-chave"
+
+Uso:
+    python gerar_exercicios.py variaveis                    # exemplos + exercícios, 10 áreas
+    python gerar_exercicios.py algoritmos --areas Música Física
+    python gerar_exercicios.py variaveis --so exemplos      # só os exemplos
+    python gerar_exercicios.py variaveis --so exercicios    # só os exercícios
+    python gerar_exercicios.py variaveis --refazer          # gera de novo, mesmo o que já existe
+    python gerar_exercicios.py variaveis --sem-teste        # não executa o código das respostas
+
+O script só gera o que ainda NÃO existe nos arquivos, então o que você já tem não é sobrescrito.
+
+NUNCA coloque a chave dentro do repositório, do HTML ou do JavaScript (o repositório é público).
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import anthropic
+
+RAIZ = Path(__file__).parent
+ARQ_EXERCICIOS = RAIZ / "exercicios.json"
+ARQ_EXEMPLOS = RAIZ / "exemplos.json"
+
+# Troque aqui se quiser outro modelo
+MODELO = "claude-sonnet-5-5"
+
+AREAS = [
+    "Português", "Filosofia", "História", "Artes", "Matemática",
+    "Música", "Biologia", "Química", "Geografia", "Física",
+]
+
+# Mesma ordem do menu "Conteúdos". O que vem antes conta como "já visto" pelo aluno.
+ORDEM = [
+    "variaveis", "algoritmos", "strings", "iteracao", "funcao",
+    "condicionais", "listas-tuplas", "dicionarios", "recursividade",
+]
+
+CONTEUDOS = {
+    "variaveis": "Variáveis: guardar valores com um nome, reatribuir, usar em contas e mostrar com print/f-string",
+    "algoritmos": "Algoritmos: sequência de passos para resolver um problema (entrada, processamento e saída)",
+    "strings": "Strings: textos, concatenação, len(), upper()/lower(), fatiamento, métodos simples",
+    "iteracao": "Iteração: laços for e while, range(), contadores e acumuladores",
+    "funcao": "Funções: def, parâmetros, return e reaproveitamento de código",
+    "condicionais": "Condicionais: if, elif, else, operadores de comparação e lógicos (and, or, not)",
+    "listas-tuplas": "Listas e tuplas: criar, acessar por índice, append, percorrer, len, sum",
+    "dicionarios": "Dicionários: pares chave-valor, acessar, alterar, percorrer",
+    "recursividade": "Recursividade: função que chama a si mesma, caso base e caso recursivo",
 }
+
+SISTEMA = (
+    "Você cria material de programação em Python para professores de diversas áreas que estão "
+    "aprendendo lógica de programação. Os exemplos e exercícios usam situações reais e corretas "
+    "da área do professor. Responda SOMENTE com JSON válido, sem texto antes ou depois e sem "
+    "blocos de código markdown."
+)
+
+
+def montar_prompt(conteudo, area, qtd, alvo):
+    indice = ORDEM.index(conteudo)
+    vistos = [CONTEUDOS[c].split(":")[0] for c in ORDEM[:indice]] or ["nada ainda"]
+
+    partes = [
+        f'Conteúdo: "{CONTEUDOS[conteudo]}". Área do professor: {area}.\n'
+        f"O público são professores de {area}, iniciantes em programação. "
+        f"O que eles já estudaram antes: {', '.join(vistos)}. "
+        "Use apenas isso e o conteúdo atual; não use nada mais avançado.\n"
+        f"Use só situações reais e corretas de {area}. Não invente fatos, datas ou fórmulas; "
+        "prefira números simples.\n"
+    ]
+    campos = []
+
+    if "exemplos" in alvo:
+        partes.append(
+            '\n"exemplos": lista com 2 ou 3 textos curtos (1 ou 2 frases cada) que explicam o conteúdo '
+            f"com exemplos da área de {area}. Coloque os trechos de código entre crases, como `nota = 8.5`. "
+            "Não use mais nenhuma formatação markdown.\n"
+        )
+        campos.append('"exemplos": ["texto", "texto"]')
+
+    if "exercicios" in alvo:
+        partes.append(
+            f'\n"exercicios": lista com {qtd} exercícios de dificuldade crescente (o primeiro simples, o último '
+            "um pouco mais desafiador). Cada um tem:\n"
+            "- titulo: curto;\n"
+            "- enunciado: claro, em português, dizendo exatamente o que deve aparecer na tela;\n"
+            "- dica: uma pista sem entregar a resposta;\n"
+            "- resposta: código Python que roda sem erros, sem input(), sem bibliotecas externas, "
+            "e termina mostrando o resultado com print.\n"
+        )
+        campos.append('"exercicios": [{"titulo": "...", "enunciado": "...", "dica": "...", "resposta": "código"}]')
+
+    partes.append("\nResponda com um único objeto JSON neste formato: {" + ", ".join(campos) + "}")
+    return "".join(partes)
+
+
+def extrair_json(texto):
+    texto = texto.strip()
+    if texto.startswith("```"):
+        texto = texto.strip("`")
+        if texto.lower().startswith("json"):
+            texto = texto[4:]
+    inicio, fim = texto.find("{"), texto.rfind("}")
+    if inicio == -1 or fim == -1:
+        raise ValueError("a resposta não trouxe um objeto JSON")
+    return json.loads(texto[inicio:fim + 1])
+
+
+def validar_exemplos(lista):
+    if not isinstance(lista, list) or not 2 <= len(lista) <= 4:
+        raise ValueError("esperava de 2 a 4 exemplos")
+    for texto in lista:
+        if not isinstance(texto, str) or not texto.strip():
+            raise ValueError("exemplo vazio")
+        if texto.count("`") % 2 != 0:
+            raise ValueError("crase de código sem fechar em um exemplo")
+    return [t.strip() for t in lista]
+
+
+def validar_exercicios(exercicios, qtd):
+    if not isinstance(exercicios, list) or len(exercicios) != qtd:
+        raise ValueError(f"esperava uma lista com {qtd} exercícios")
+    for e in exercicios:
+        for campo in ("titulo", "enunciado", "dica", "resposta"):
+            if not isinstance(e.get(campo), str) or not e[campo].strip():
+                raise ValueError(f"campo '{campo}' ausente ou vazio")
+    return [{c: e[c].strip() for c in ("titulo", "enunciado", "dica", "resposta")} for e in exercicios]
+
+
+def testar_codigo(codigo):
+    """Roda o código da resposta num processo separado (limite de 10 s) e confere se funciona."""
+    try:
+        r = subprocess.run(
+            [sys.executable, "-I", "-c", codigo],
+            capture_output=True, text=True, timeout=10, stdin=subprocess.DEVNULL,
+        )
+    except subprocess.TimeoutExpired:
+        raise ValueError("o código da resposta demorou demais")
+    if r.returncode != 0:
+        raise ValueError("o código da resposta deu erro: " + r.stderr.strip().splitlines()[-1])
+    if not r.stdout.strip():
+        raise ValueError("o código da resposta não mostra nada na tela")
+
+
+def gerar_area(cliente, conteudo, area, qtd, alvo, testar, tentativas=3):
+    """Devolve {"exemplos": [...], "exercicios": [...]} (só o que está em 'alvo') ou None."""
+    for tentativa in range(1, tentativas + 1):
+        try:
+            resposta = cliente.messages.create(
+                model=MODELO,
+                max_tokens=4000,
+                system=SISTEMA,
+                messages=[{"role": "user", "content": montar_prompt(conteudo, area, qtd, alvo)}],
+            )
+            texto = "".join(b.text for b in resposta.content if b.type == "text")
+            bruto = extrair_json(texto)
+
+            resultado = {}
+            if "exemplos" in alvo:
+                resultado["exemplos"] = validar_exemplos(bruto.get("exemplos"))
+            if "exercicios" in alvo:
+                resultado["exercicios"] = validar_exercicios(bruto.get("exercicios"), qtd)
+                if testar:
+                    for e in resultado["exercicios"]:
+                        testar_codigo(e["resposta"])
+            return resultado
+        except (ValueError, json.JSONDecodeError, AttributeError) as erro:
+            print(f"   tentativa {tentativa}/{tentativas} falhou: {erro}")
+    return None
+
+
+def carregar(arquivo):
+    if not arquivo.exists():
+        return {}
+    dados = json.loads(arquivo.read_text(encoding="utf-8"))
+    if not isinstance(dados, dict):
+        sys.exit(f"{arquivo.name} não é um objeto JSON ({{...}}); faça uma cópia e confira o formato.")
+    return dados
+
+
+def salvar(arquivo, dados):
+    arquivo.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Gera exemplos e exercícios por área")
+    ap.add_argument("conteudo", choices=ORDEM, help="ex.: variaveis")
+    ap.add_argument("--areas", nargs="+", choices=AREAS, default=AREAS, help="padrão: todas as áreas")
+    ap.add_argument("--so", choices=["exemplos", "exercicios"], help="gera só um dos dois")
+    ap.add_argument("--qtd", type=int, default=3, help="exercícios por área (padrão: 3)")
+    ap.add_argument("--refazer", action="store_true", help="gera de novo mesmo o que já existe")
+    ap.add_argument("--sem-teste", action="store_true", help="não executa o código das respostas")
+    args = ap.parse_args()
+
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        sys.exit("Defina a variável de ambiente ANTHROPIC_API_KEY antes de rodar (veja o topo do arquivo).")
+
+    pedidos = {args.so} if args.so else {"exemplos", "exercicios"}
+    arquivos = {"exemplos": ARQ_EXEMPLOS, "exercicios": ARQ_EXERCICIOS}
+    dados = {nome: carregar(arq) for nome, arq in arquivos.items()}
+    for nome in dados:
+        if not isinstance(dados[nome].setdefault(args.conteudo, {}), dict):
+            sys.exit(f"Em {arquivos[nome].name}, '{args.conteudo}' não é um objeto; confira o formato.")
+
+    cliente = anthropic.Anthropic()
+
+    for area in args.areas:
+        alvo = {n for n in pedidos if args.refazer or area not in dados[n][args.conteudo]}
+        if not alvo:
+            print(f"- {area}: já existe, pulando (use --refazer para gerar de novo)")
+            continue
+
+        print(f"- {area}: gerando {' e '.join(sorted(alvo))}...")
+        resultado = gerar_area(cliente, args.conteudo, area, args.qtd, alvo, testar=not args.sem_teste)
+        if resultado is None:
+            print(f"   não consegui gerar {area}; rode de novo depois.")
+            continue
+
+        for nome, valor in resultado.items():
+            dados[nome][args.conteudo][area] = valor
+            salvar(arquivos[nome], dados[nome])  # salva a cada área, para não perder o que já foi feito
+        print("   ok")
+
+    print("Pronto. Revise o exemplos.json e o exercicios.json antes de publicar.")
+
+
+if __name__ == "__main__":
+    main()
