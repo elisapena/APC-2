@@ -3,6 +3,7 @@
 Uso:  python build.py
 Saída: pasta site/ (é ela que o GitHub Pages publica).
 """
+import json
 import shutil
 from html import escape
 from pathlib import Path
@@ -39,6 +40,23 @@ AREAS = [
 ]
 
 EXERCICIOS = ["Exercício 1", "Exercício 2", "Exercício 3"]
+
+
+def carregar_exercicios():
+    """Lê o exercicios.json (na raiz do repositório).
+
+    Formato: {"variaveis": {"Português": [ {titulo, enunciado, dica, resposta}, ... ], ...}, ...}
+    A chave do conteúdo é o nome do arquivo sem ".html" (ex.: "variaveis").
+    Se o arquivo não existir, o site é gerado sem exercícios personalizados.
+    """
+    caminho = RAIZ / "exercicios.json"
+    if not caminho.exists():
+        print("Aviso: exercicios.json não encontrado; exercícios não serão exibidos.")
+        return {}
+    return json.loads(caminho.read_text(encoding="utf-8"))
+
+
+EXERCICIOS_DADOS = carregar_exercicios()
 
 # Cada página: arquivo -> dados
 #   exercicios: mostra a coluna de exercícios
@@ -130,6 +148,115 @@ SCRIPT_DIALOGO = """<script>
     });
   </script>"""
 
+# Ao clicar em "Exercício N", mostra o exercício N de cada área escolhida
+SCRIPT_EXERCICIOS = """<script>
+    (function () {
+      var dadosEl = document.getElementById("dados-exercicios");
+      var caixa = document.getElementById("exercicio-aberto");
+      if (!dadosEl || !caixa) return;
+      var dados = JSON.parse(dadosEl.textContent);
+
+      function criar(tag, classe, texto) {
+        var e = document.createElement(tag);
+        if (classe) e.className = classe;
+        if (texto) e.textContent = texto;
+        return e;
+      }
+
+      function detalhes(rotulo, conteudo, ehCodigo) {
+        var d = criar("details", "exercicio__detalhes");
+        d.appendChild(criar("summary", "", rotulo));
+        if (ehCodigo) {
+          var pre = criar("pre", "exercicio__codigo");
+          pre.appendChild(criar("code", "", conteudo));
+          d.appendChild(pre);
+        } else {
+          d.appendChild(criar("p", "", conteudo));
+        }
+        return d;
+      }
+
+      function mostrar(n) {
+        var areas = [];
+        try { areas = JSON.parse(sessionStorage.getItem("areas") || "[]"); } catch (e) {}
+        while (caixa.firstChild) caixa.removeChild(caixa.firstChild);
+
+        var achou = false;
+        areas.forEach(function (area) {
+          var lista = dados[area];
+          if (!lista || !lista[n]) return;
+          achou = true;
+          var ex = lista[n];
+          var bloco = criar("article", "exercicio");
+          bloco.appendChild(criar("p", "exercicio__area", area));
+          bloco.appendChild(criar("h3", "exercicio__titulo", "Exercício " + (n + 1) + ": " + ex.titulo));
+          bloco.appendChild(criar("p", "", ex.enunciado));
+          bloco.appendChild(detalhes("Ver dica", ex.dica, false));
+          bloco.appendChild(detalhes("Ver resposta", ex.resposta, true));
+          caixa.appendChild(bloco);
+        });
+
+        if (!achou) {
+          var aviso = areas.length
+            ? "Este exercício ainda não está disponível para a(s) área(s) escolhida(s)."
+            : "Escolha uma área no menu Conteúdos para ver exercícios adaptados.";
+          caixa.appendChild(criar("p", "exercicio__aviso", aviso));
+        }
+        caixa.hidden = false;
+      }
+
+      document.querySelectorAll("[data-exercicio]").forEach(function (link) {
+        link.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          document.querySelectorAll("[data-exercicio]").forEach(function (l) { l.classList.remove("ativo"); });
+          link.classList.add("ativo");
+          mostrar(parseInt(link.dataset.exercicio, 10));
+          caixa.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    })();
+  </script>"""
+
+# Estilos extras dos exercícios (somados ao style.css na pasta site/)
+CSS_EXERCICIOS = """
+
+/* ---- Exercícios personalizados (gerado pelo build.py) ---- */
+.exercicios__lista a.ativo { font-weight: 700; }
+
+.exercicio-aberto { margin-top: 2rem; }
+
+.exercicio {
+  background: #fff;
+  border-left: 4px solid #1a6b3c;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.exercicio__area {
+  margin: 0 0 .25rem;
+  font-size: .85rem;
+  font-weight: 700;
+  color: #1a6b3c;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.exercicio__titulo { margin: 0 0 .5rem; }
+
+.exercicio__detalhes { margin-top: .75rem; }
+.exercicio__detalhes summary { cursor: pointer; font-weight: 700; color: #1a6b3c; }
+
+.exercicio__codigo {
+  background: #e8f3ec;
+  border-radius: 6px;
+  padding: .75rem 1rem;
+  overflow-x: auto;
+}
+
+.exercicio__aviso { font-style: italic; }
+"""
+
 # ---------------------------------------------------------------
 # FUNÇÕES QUE MONTAM O HTML
 # ---------------------------------------------------------------
@@ -152,7 +279,10 @@ def menu_html(arquivo_atual):
 
 
 def exercicios_html():
-    itens = "\n".join(f'          <li><a href="#">{escape(e)}</a></li>' for e in EXERCICIOS)
+    itens = "\n".join(
+        f'          <li><a href="#" data-exercicio="{i}">{escape(e)}</a></li>'
+        for i, e in enumerate(EXERCICIOS)
+    )
     return f"""
       <aside class="exercicios" aria-label="Exercícios">
         <h2 class="exercicios__titulo">Exercícios</h2>
@@ -198,6 +328,17 @@ def pagina_html(arquivo, dados):
     scripts = [SCRIPT_DIALOGO]
     if dados["msg_areas"]:
         scripts.append(SCRIPT_MSG_AREAS)
+
+    # Espaço onde o exercício escolhido aparece + dados dos exercícios desta página
+    secao_exercicio = ""
+    if dados["exercicios"]:
+        secao_exercicio = '        <section class="exercicio-aberto" id="exercicio-aberto" hidden></section>\n'
+        chave = arquivo.removesuffix(".html")
+        dados_json = json.dumps(EXERCICIOS_DADOS.get(chave, {}), ensure_ascii=False)
+        dados_json = dados_json.replace("</", "<\\/")  # evita fechar o <script> sem querer
+        scripts.append(f'<script id="dados-exercicios" type="application/json">{dados_json}</script>')
+        scripts.append(SCRIPT_EXERCICIOS)
+
     scripts_html = "\n\n  ".join(scripts)
 
     return f"""<!DOCTYPE html>
@@ -233,7 +374,7 @@ def pagina_html(arquivo, dados):
         <div class="conteudo__texto">
 {msg}{paragrafos}
         </div>
-      </main>
+{secao_exercicio}      </main>
 {aside}
     </div>
   </div>
@@ -337,6 +478,14 @@ def main():
         origem = RAIZ / nome
         if origem.exists():
             shutil.copy(origem, SAIDA / nome)
+
+    # Estilos dos exercícios: somados ao style.css publicado (o original não é alterado)
+    css_publicado = SAIDA / "style.css"
+    if css_publicado.exists():
+        with css_publicado.open("a", encoding="utf-8") as f:
+            f.write(CSS_EXERCICIOS)
+    else:
+        css_publicado.write_text(CSS_EXERCICIOS, encoding="utf-8")
 
     print("Site gerado em", SAIDA)
 
