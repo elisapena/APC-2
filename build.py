@@ -41,6 +41,11 @@ AREAS = [
 
 EXERCICIOS = ["Exercício 1", "Exercício 2", "Exercício 3"]
 
+# Endereço do servidor de IA (o worker.js publicado no Cloudflare), ex.: "https://meu-worker.meuusuario.workers.dev"
+# Enquanto estiver vazio ("") o site funciona normalmente, só sem o campo "Sua resposta"
+# e sem o botão "Gerar outro exercício".
+API_URL = ""
+
 
 def carregar_json(nome, descricao):
     """Lê um arquivo .json da raiz do repositório. Se não existir (ou não for {...}), devolve {}.
@@ -194,13 +199,17 @@ SCRIPT_EXEMPLOS = """<script>
     })();
   </script>"""
 
-# Ao clicar em "Exercício N", mostra o exercício N de cada área escolhida
+# Ao clicar em "Exercício N", mostra o exercício N de cada área escolhida.
+# Com API_URL configurada, cada exercício também tem "Sua resposta" (correção por IA) e "Gerar outro exercício".
 SCRIPT_EXERCICIOS = """<script>
     (function () {
       var dadosEl = document.getElementById("dados-exercicios");
       var caixa = document.getElementById("exercicio-aberto");
       if (!dadosEl || !caixa) return;
       var dados = JSON.parse(dadosEl.textContent);
+      var conteudo = caixa.dataset.conteudo;
+      var apiUrl = window.API_URL || "";
+      var VEREDITOS = { correta: "Correta", quase: "Quase lá", ajustar: "Precisa de ajustes" };
 
       function criar(tag, classe, texto) {
         var e = document.createElement(tag);
@@ -209,37 +218,126 @@ SCRIPT_EXERCICIOS = """<script>
         return e;
       }
 
-      function detalhes(rotulo, conteudo, ehCodigo) {
+      function limpar(no) {
+        while (no.firstChild) no.removeChild(no.firstChild);
+      }
+
+      function detalhes(rotulo, conteudoTexto, ehCodigo) {
         var d = criar("details", "exercicio__detalhes");
         d.appendChild(criar("summary", "", rotulo));
         if (ehCodigo) {
           var pre = criar("pre", "exercicio__codigo");
-          pre.appendChild(criar("code", "", conteudo));
+          pre.appendChild(criar("code", "", conteudoTexto));
           d.appendChild(pre);
         } else {
-          d.appendChild(criar("p", "", conteudo));
+          d.appendChild(criar("p", "", conteudoTexto));
         }
         return d;
+      }
+
+      function chamarApi(corpo) {
+        return fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(corpo)
+        }).then(function (r) {
+          return r.json().then(function (j) {
+            if (!r.ok) throw new Error(j.erro || "erro no servidor");
+            return j;
+          });
+        });
+      }
+
+      // Campo "Sua resposta" + botão "Enviar para correção"
+      function montarEnvio(area, ex) {
+        var envio = criar("div", "exercicio__envio");
+        var rotulo = criar("label", "exercicio__rotulo", "Sua resposta (código Python)");
+        var campo = criar("textarea", "exercicio__campo");
+        campo.rows = 6;
+        campo.spellcheck = false;
+        rotulo.appendChild(campo);
+        var botao = criar("button", "botao exercicio__enviar", "✨ Corrigir com IA");
+        botao.type = "button";
+        var retorno = criar("div", "exercicio__retorno");
+        retorno.setAttribute("aria-live", "polite");
+
+        botao.addEventListener("click", function () {
+          var texto = campo.value.trim();
+          if (!texto) { retorno.textContent = "Escreva sua resposta antes de enviar."; return; }
+          botao.disabled = true;
+          retorno.textContent = "Corrigindo...";
+          chamarApi({
+            acao: "corrigir", conteudo: conteudo, area: area,
+            titulo: ex.titulo, enunciado: ex.enunciado, gabarito: ex.resposta, resposta: texto
+          }).then(function (r) {
+            limpar(retorno);
+            if (r.veredito && VEREDITOS[r.veredito]) {
+              retorno.appendChild(criar("p", "exercicio__veredito exercicio__veredito--" + r.veredito, VEREDITOS[r.veredito]));
+            }
+            retorno.appendChild(criar("p", "exercicio__feedback", r.feedback || ""));
+          }).catch(function (e) {
+            retorno.textContent = "Não foi possível corrigir agora (" + e.message + "). Tente de novo.";
+          }).then(function () {
+            botao.disabled = false;
+          });
+        });
+
+        envio.appendChild(rotulo);
+        envio.appendChild(botao);
+        envio.appendChild(criar("p", "exercicio__nota", "A correção é feita por IA e pode errar: use como apoio."));
+        envio.appendChild(retorno);
+        return envio;
+      }
+
+      // Botão "Gerar outro exercício" (a IA cria um novo e ele troca o atual)
+      function montarNovo(bloco, area, ex, n) {
+        var acoes = criar("div", "exercicio__acoes");
+        var botao = criar("button", "botao botao--secundario", "✨ Gerar outro exercício com IA");
+        botao.type = "button";
+        var aviso = criar("p", "exercicio__aviso");
+        botao.addEventListener("click", function () {
+          botao.disabled = true;
+          aviso.textContent = "Gerando um novo exercício...";
+          chamarApi({ acao: "novo", conteudo: conteudo, area: area, nivel: n + 1, anterior: ex.titulo })
+            .then(function (r) {
+              bloco.parentNode.replaceChild(montarBloco(area, r.exercicio, n, true), bloco);
+            })
+            .catch(function (e) {
+              botao.disabled = false;
+              aviso.textContent = "Não foi possível gerar agora (" + e.message + "). Tente de novo.";
+            });
+        });
+        acoes.appendChild(botao);
+        acoes.appendChild(aviso);
+        return acoes;
+      }
+
+      function montarBloco(area, ex, n, geradoPorIa) {
+        var bloco = criar("article", "exercicio");
+        bloco.appendChild(criar("p", "exercicio__area", area + (geradoPorIa ? " · gerado por IA" : "")));
+        bloco.appendChild(criar("h3", "exercicio__titulo", "Exercício " + (n + 1) + ": " + ex.titulo));
+        bloco.appendChild(criar("p", "", ex.enunciado));
+        bloco.appendChild(detalhes("Ver dica", ex.dica, false));
+        if (apiUrl) bloco.appendChild(montarEnvio(area, ex));
+        bloco.appendChild(detalhes("Ver resposta", ex.resposta, true));
+        if (apiUrl) bloco.appendChild(montarNovo(bloco, area, ex, n));
+        if (geradoPorIa) {
+          bloco.appendChild(criar("p", "exercicio__aviso", "Exercício gerado por IA na hora: confira antes de usar."));
+        }
+        return bloco;
       }
 
       function mostrar(n) {
         var areas = [];
         try { areas = JSON.parse(sessionStorage.getItem("areas") || "[]"); } catch (e) {}
-        while (caixa.firstChild) caixa.removeChild(caixa.firstChild);
+        limpar(caixa);
 
         var achou = false;
         areas.forEach(function (area) {
           var lista = dados[area];
           if (!lista || !lista[n]) return;
           achou = true;
-          var ex = lista[n];
-          var bloco = criar("article", "exercicio");
-          bloco.appendChild(criar("p", "exercicio__area", area));
-          bloco.appendChild(criar("h3", "exercicio__titulo", "Exercício " + (n + 1) + ": " + ex.titulo));
-          bloco.appendChild(criar("p", "", ex.enunciado));
-          bloco.appendChild(detalhes("Ver dica", ex.dica, false));
-          bloco.appendChild(detalhes("Ver resposta", ex.resposta, true));
-          caixa.appendChild(bloco);
+          caixa.appendChild(montarBloco(area, lista[n], n, false));
         });
 
         if (!achou) {
@@ -305,6 +403,36 @@ CSS_EXERCICIOS = """
 }
 
 .exercicio__aviso { font-style: italic; }
+
+.exercicio__envio { margin-top: 1rem; }
+.exercicio__rotulo { display: block; font-weight: 700; }
+.exercicio__campo {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: .35rem;
+  padding: .6rem .75rem;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: .95rem;
+  border: 1px solid #9bb8a5;
+  border-radius: 6px;
+}
+.exercicio__enviar { margin-top: .6rem; }
+.exercicio__nota { margin: .4rem 0 0; font-size: .85rem; opacity: .75; }
+.exercicio__retorno { margin-top: .75rem; }
+.exercicio__feedback { margin: .35rem 0 0; white-space: pre-wrap; }
+.exercicio__veredito {
+  display: inline-block;
+  margin: 0;
+  padding: .15rem .65rem;
+  border-radius: 999px;
+  font-size: .9rem;
+  font-weight: 700;
+}
+.exercicio__veredito--correta { background: #d7efe0; color: #14532d; }
+.exercicio__veredito--quase { background: #fdf0c9; color: #6b4e00; }
+.exercicio__veredito--ajustar { background: #fadcd9; color: #7a1f16; }
+.exercicio__acoes { margin-top: 1rem; }
 """
 
 # ---------------------------------------------------------------
@@ -393,11 +521,15 @@ def pagina_html(arquivo, dados):
     # Espaço onde o exercício escolhido aparece + dados dos exercícios desta página
     secao_exercicio = ""
     if dados["exercicios"]:
-        secao_exercicio = '        <section class="exercicio-aberto" id="exercicio-aberto" hidden></section>\n'
         chave = arquivo.removesuffix(".html")
+        secao_exercicio = (
+            '        <section class="exercicio-aberto" id="exercicio-aberto" '
+            f'data-conteudo="{escape(chave)}" hidden></section>\n'
+        )
         dados_json = json.dumps(EXERCICIOS_DADOS.get(chave, {}), ensure_ascii=False)
         dados_json = dados_json.replace("</", "<\\/")  # evita fechar o <script> sem querer
         scripts.append(f'<script id="dados-exercicios" type="application/json">{dados_json}</script>')
+        scripts.append(f"<script>window.API_URL = {json.dumps(API_URL)};</script>")
         scripts.append(SCRIPT_EXERCICIOS)
 
     scripts_html = "\n\n  ".join(scripts)
