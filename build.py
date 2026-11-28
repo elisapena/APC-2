@@ -284,7 +284,12 @@ SCRIPT_EXERCICIOS = """<script>
 
         envio.appendChild(rotulo);
         envio.appendChild(botao);
-        envio.appendChild(criar("p", "exercicio__nota", "A correção é feita por IA e pode errar: use como apoio."));
+        if (apiUrl) {
+          envio.appendChild(criar("p", "exercicio__nota", "A correção é feita por IA e pode errar: use como apoio."));
+        } else {
+          botao.disabled = true;
+          envio.appendChild(criar("p", "exercicio__nota", "A correção por IA será ativada em breve. Por enquanto, escreva sua resposta e compare com a resposta abaixo."));
+        }
         envio.appendChild(retorno);
         return envio;
       }
@@ -294,6 +299,7 @@ SCRIPT_EXERCICIOS = """<script>
         var acoes = criar("div", "exercicio__acoes");
         var botao = criar("button", "botao botao--secundario", "✨ Gerar outro exercício com IA");
         botao.type = "button";
+        if (!apiUrl) botao.disabled = true;
         var aviso = criar("p", "exercicio__aviso");
         botao.addEventListener("click", function () {
           botao.disabled = true;
@@ -318,9 +324,9 @@ SCRIPT_EXERCICIOS = """<script>
         bloco.appendChild(criar("h3", "exercicio__titulo", "Exercício " + (n + 1) + ": " + ex.titulo));
         bloco.appendChild(criar("p", "", ex.enunciado));
         bloco.appendChild(detalhes("Ver dica", ex.dica, false));
-        if (apiUrl) bloco.appendChild(montarEnvio(area, ex));
+        bloco.appendChild(montarEnvio(area, ex));
         bloco.appendChild(detalhes("Ver resposta", ex.resposta, true));
-        if (apiUrl) bloco.appendChild(montarNovo(bloco, area, ex, n));
+        bloco.appendChild(montarNovo(bloco, area, ex, n));
         if (geradoPorIa) {
           bloco.appendChild(criar("p", "exercicio__aviso", "Exercício gerado por IA na hora: confira antes de usar."));
         }
@@ -433,6 +439,7 @@ CSS_EXERCICIOS = """
 .exercicio__veredito--quase { background: #fdf0c9; color: #6b4e00; }
 .exercicio__veredito--ajustar { background: #fadcd9; color: #7a1f16; }
 .exercicio__acoes { margin-top: 1rem; }
+.exercicio .botao:disabled { opacity: .5; cursor: not-allowed; }
 """
 
 # ---------------------------------------------------------------
@@ -685,4 +692,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
