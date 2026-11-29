@@ -5,11 +5,17 @@
 //   acao = "corrigir"  -> corrige a resposta que o professor enviou
 //   acao = "novo"      -> gera outro exercício da mesma área
 //
-// Configurações (no painel do Cloudflare, em Settings > Variables and Secrets):
-//   ANTHROPIC_API_KEY   (tipo Secret)  sua chave da API
-//   ORIGENS_PERMITIDAS  (tipo Text)    endereço do site, sem barra no fim e sem o nome do repositório.
-//                                      Ex.: https://seuusuario.github.io   (vários: separe por vírgula)
-//   MODELO              (opcional)     padrão: claude-sonnet-5-5
+// Qual IA responde? O Worker escolhe sozinho:
+//   - se existir a chave ANTHROPIC_API_KEY  -> usa o Claude (API paga, melhor qualidade)
+//   - senão, se existir o vínculo "AI"      -> usa o Workers AI do Cloudflare (tem uma cota diária gratuita)
+//
+// Configurações (no painel do Cloudflare, na aba Settings):
+//   ORIGENS_PERMITIDAS  (Variables and Secrets, tipo Text)  endereço do site, sem barra no fim e sem o nome do
+//                                      repositório. Ex.: https://seuusuario.github.io   (vários: separe por vírgula)
+//   ANTHROPIC_API_KEY   (Variables and Secrets, tipo Secret)  sua chave da Anthropic        [opção Claude]
+//   MODELO              (opcional)     padrão: claude-sonnet-5-5                              [opção Claude]
+//   AI                  (Bindings > Workers AI, com o nome AI)                                [opção Cloudflare]
+//   MODELO_CF           (opcional)     padrão: @cf/google/gemma-4-26b-a4b-it                  [opção Cloudflare]
 
 const AREAS = [
   "Português", "Filosofia", "História", "Artes", "Matemática",
@@ -80,6 +86,30 @@ async function perguntarAoClaude(env, usuario, maxTokens) {
   return (dados.content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
 }
 
+async function perguntarWorkersAI(env, usuario, maxTokens) {
+  const modelo = env.MODELO_CF || "@cf/google/gemma-4-26b-a4b-it";
+  const entrada = {
+    messages: [
+      { role: "system", content: SISTEMA },
+      { role: "user", content: usuario },
+    ],
+    max_tokens: maxTokens,
+  };
+  // O Gemma 4 tem um modo de "raciocínio" que gastaria o limite de texto antes da resposta: desligamos.
+  if (modelo.includes("gemma-4")) entrada.chat_template_kwargs = { enable_thinking: false };
+  const r = await env.AI.run(modelo, entrada);
+  // O formato da resposta varia conforme o modelo: aceitamos os formatos mais comuns.
+  let texto = typeof r === "string" ? r : (r?.response ?? r?.result?.response ?? r?.choices?.[0]?.message?.content ?? "");
+  if (typeof texto !== "string") texto = JSON.stringify(texto);
+  if (!texto.trim()) throw new Error("O Workers AI não devolveu texto.");
+  return texto;
+}
+
+async function perguntar(env, usuario, maxTokens) {
+  if (env.ANTHROPIC_API_KEY) return perguntarAoClaude(env, usuario, maxTokens);
+  return perguntarWorkersAI(env, usuario, maxTokens);
+}
+
 async function corrigir(env, corpo, area, conteudo) {
   const titulo = lerTexto(corpo, "titulo");
   const enunciado = lerTexto(corpo, "enunciado");
@@ -97,7 +127,7 @@ async function corrigir(env, corpo, area, conteudo) {
     "e dê uma pista para corrigir sem escrever o código completo da solução.\n" +
     'Responda com: {"veredito": "correta" | "quase" | "ajustar", "feedback": "..."}';
 
-  const texto = await perguntarAoClaude(env, prompt, 700);
+  const texto = await perguntar(env, prompt, 700);
   let r;
   try {
     r = extrairJson(texto);
@@ -125,7 +155,7 @@ async function novoExercicio(env, corpo, area, conteudo) {
     "A 'dica' dá uma pista sem entregar a resposta.\n" +
     'Responda com: {"titulo": "...", "enunciado": "...", "dica": "...", "resposta": "código Python"}';
 
-  const texto = await perguntarAoClaude(env, prompt, 1200);
+  const texto = await perguntar(env, prompt, 1200);
   const r = extrairJson(texto);
   const exercicio = {};
   for (const campo of ["titulo", "enunciado", "dica", "resposta"]) {
@@ -149,7 +179,7 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (request.method !== "POST") return responder({ erro: "Use POST." }, 405, cors);
     if (!permitidas.includes(origem)) return responder({ erro: "Origem não permitida." }, 403, cors);
-    if (!env.ANTHROPIC_API_KEY) return responder({ erro: "Servidor sem chave configurada." }, 500, cors);
+    if (!env.ANTHROPIC_API_KEY && !env.AI) return responder({ erro: "Servidor sem IA configurada." }, 500, cors);
 
     let corpo;
     try {
