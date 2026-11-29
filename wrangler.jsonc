@@ -1,0 +1,11 @@
+{
+  "name": "apc-2",
+  "main": "worker.js",
+  "compatibility_date": "2025-06-01",
+  "ai": {
+    "binding": "AI"
+  },
+  "vars": {
+    "ORIGENS_PERMITIDAS": "https://elisapena.github.io"
+  }
+}
