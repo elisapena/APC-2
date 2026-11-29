@@ -44,7 +44,7 @@ EXERCICIOS = ["Exercício 1", "Exercício 2", "Exercício 3"]
 # Endereço do servidor de IA (o worker.js publicado no Cloudflare), ex.: "https://meu-worker.meuusuario.workers.dev"
 # Enquanto estiver vazio ("") o site funciona normalmente, só sem o campo "Sua resposta"
 # e sem o botão "Gerar outro exercício".
-API_URL = ""
+API_URL = "https://apc-2.aelisapatota.workers.dev"
 
 
 def carregar_json(nome, descricao):
