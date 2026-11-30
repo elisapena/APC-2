@@ -402,5 +402,409 @@
         "resposta": "# entrada\nv0 = 20\ng = 10\n\n# processamento\ntempo_subida = v0 / g\naltura_maxima = v0 ** 2 / (2 * g)\n\n# saída\nprint(f\"Tempo de subida: {tempo_subida:.0f} s\")\nprint(f\"Altura máxima: {altura_maxima:.0f} m\")"
       }
     ]
+  },
+  "strings": {
+    "Português": [
+      {
+        "titulo": "Maiúsculas e iniciais",
+        "enunciado": "O título de um livro está em minúsculas: titulo = \"dom casmurro\". Mostre o título todo em MAIÚSCULAS e, em outra linha, com a primeira letra de cada palavra maiúscula.",
+        "dica": "Os métodos são .upper() e .title().",
+        "resposta": "titulo = \"dom casmurro\"\nprint(titulo.upper())\nprint(titulo.title())"
+      },
+      {
+        "titulo": "Letras e palavras",
+        "enunciado": "Dada a frase \"A língua é um organismo vivo\", mostre quantos caracteres ela tem (contando espaços) e quantas palavras (dica: palavras = espaços + 1).",
+        "dica": "len(frase) conta os caracteres e frase.count(\" \") conta os espaços.",
+        "resposta": "frase = \"A língua é um organismo vivo\"\ncaracteres = len(frase)\npalavras = frase.count(\" \") + 1\nprint(f\"{caracteres} caracteres e {palavras} palavras\")"
+      },
+      {
+        "titulo": "Limpando uma frase",
+        "enunciado": "A frase digitada veio com espaços sobrando e sem formatação: \"  o professor chegou cedo  \". Retire os espaços das pontas, deixe a primeira letra maiúscula e acrescente um ponto final.",
+        "dica": "Encadeie os métodos .strip() e .capitalize() e some o \".\" no fim.",
+        "resposta": "texto = \"  o professor chegou cedo  \"\nlimpo = texto.strip().capitalize() + \".\"\nprint(limpo)"
+      }
+    ],
+    "Filosofia": [
+      {
+        "titulo": "Citação formatada",
+        "enunciado": "Guarde pensador = \"sócrates\" e frase = \"só sei que nada sei\". Mostre no formato: Sócrates: \"Só sei que nada sei.\" (nome com iniciais maiúsculas, frase com a primeira letra maiúscula e ponto final).",
+        "dica": "Use pensador.title() e frase.capitalize(). Para as aspas dentro do texto, envolva-o com aspas simples.",
+        "resposta": "pensador = \"sócrates\"\nfrase = \"só sei que nada sei\"\nprint(f'{pensador.title()}: \"{frase.capitalize()}.\"')"
+      },
+      {
+        "titulo": "Nome em pedaços",
+        "enunciado": "Dado nome = \"Immanuel Kant\", mostre o tamanho do nome (com o espaço), o primeiro nome e o sobrenome, usando fatiamento.",
+        "dica": "nome[0:8] pega do índice 0 até o 7. O sobrenome começa no índice 9: nome[9:].",
+        "resposta": "nome = \"Immanuel Kant\"\nprint(f\"Tamanho: {len(nome)}\")\nprint(f\"Primeiro nome: {nome[0:8]}\")\nprint(f\"Sobrenome: {nome[9:]}\")"
+      },
+      {
+        "titulo": "Montando um argumento",
+        "enunciado": "Guarde premissa = \"todo homem é mortal\" e conclusao = \"sócrates é mortal\". Monte o texto \"todo homem é mortal. Logo, sócrates é mortal.\" juntando as partes, mostre-o em MAIÚSCULAS e mostre quantos caracteres ele tem.",
+        "dica": "Junte com + (ou f-string), depois use .upper() e len().",
+        "resposta": "premissa = \"todo homem é mortal\"\nconclusao = \"sócrates é mortal\"\nargumento = premissa + \". Logo, \" + conclusao + \".\"\nprint(argumento.upper())\nprint(len(argumento))"
+      }
+    ],
+    "História": [
+      {
+        "titulo": "Ficha de personagem",
+        "enunciado": "O nome está em minúsculas: nome = \"getúlio vargas\". Mostre \"Personagem: Getúlio Vargas\" e, em outra linha, quantas letras o nome tem (contando o espaço).",
+        "dica": "Use nome.title() e len(nome).",
+        "resposta": "nome = \"getúlio vargas\"\nprint(f\"Personagem: {nome.title()}\")\nprint(f\"Tamanho do nome: {len(nome)}\")"
+      },
+      {
+        "titulo": "Quebrando uma data",
+        "enunciado": "A Independência do Brasil foi em \"07/09/1822\". Usando fatiamento, mostre o dia, o mês e o ano separados.",
+        "dica": "data[0:2] é o dia, data[3:5] é o mês e data[6:10] é o ano.",
+        "resposta": "data = \"07/09/1822\"\ndia = data[0:2]\nmes = data[3:5]\nano = data[6:10]\nprint(f\"Dia {dia}, mês {mes}, ano {ano}\")"
+      },
+      {
+        "titulo": "Completando uma data",
+        "enunciado": "Dada a frase texto = \"A Proclamação da República ocorreu em 1889.\", troque \"1889\" por \"15 de novembro de 1889\" e mostre a nova frase.",
+        "dica": "texto.replace(\"1889\", \"15 de novembro de 1889\")",
+        "resposta": "texto = \"A Proclamação da República ocorreu em 1889.\"\nnovo = texto.replace(\"1889\", \"15 de novembro de 1889\")\nprint(novo)"
+      }
+    ],
+    "Matemática": [
+      {
+        "titulo": "Expressão e resultado",
+        "enunciado": "Guarde expressao = \"2 + 3\" (um texto) e calcule o resultado separadamente. Mostre: Expressão: 2 + 3 = 5 (dica: str(5) transforma o número em texto).",
+        "dica": "Junte os textos com +: \"Expressão: \" + expressao + \" = \" + str(resultado).",
+        "resposta": "expressao = \"2 + 3\"\nresultado = 2 + 3\nprint(\"Expressão: \" + expressao + \" = \" + str(resultado))"
+      },
+      {
+        "titulo": "Contando símbolos",
+        "enunciado": "Dada expressao = \"(3 + 4) * (2 + 5)\", mostre quantos caracteres ela tem e quantos parênteses de abertura \"(\" ela contém.",
+        "dica": "len(expressao) e expressao.count(\"(\")",
+        "resposta": "expressao = \"(3 + 4) * (2 + 5)\"\nprint(f\"Caracteres: {len(expressao)}\")\nprint(f\"Parênteses de abertura: {expressao.count('(')}\")"
+      },
+      {
+        "titulo": "Dígitos de um número",
+        "enunciado": "Transforme numero = 123456 em texto e mostre quantos dígitos ele tem, o primeiro dígito e o último (dica: texto[-1] é o último caractere).",
+        "dica": "texto = str(numero). Depois use len(texto), texto[0] e texto[-1].",
+        "resposta": "numero = 123456\ntexto = str(numero)\nprint(f\"{len(texto)} dígitos, começa com {texto[0]} e termina com {texto[-1]}\")"
+      }
+    ],
+    "Biologia": [
+      {
+        "titulo": "Nome científico",
+        "enunciado": "Guarde genero = \"homo\" e especie = \"sapiens\". Mostre o nome científico no formato correto: gênero com inicial maiúscula e espécie em minúsculas (Homo sapiens).",
+        "dica": "genero.capitalize() + \" \" + especie",
+        "resposta": "genero = \"homo\"\nespecie = \"sapiens\"\nprint(genero.capitalize() + \" \" + especie)"
+      },
+      {
+        "titulo": "Contando bases do DNA",
+        "enunciado": "Dada a sequência dna = \"ATGCGTACGA\", mostre o tamanho dela e quantas vezes aparece cada base: A, T, G e C.",
+        "dica": "dna.count(\"A\") conta as bases A. Repita para T, G e C.",
+        "resposta": "dna = \"ATGCGTACGA\"\nprint(f\"Tamanho: {len(dna)}\")\nprint(f\"A: {dna.count('A')}\")\nprint(f\"T: {dna.count('T')}\")\nprint(f\"G: {dna.count('G')}\")\nprint(f\"C: {dna.count('C')}\")"
+      },
+      {
+        "titulo": "Do DNA para o RNA",
+        "enunciado": "Na transcrição (versão simplificada), o RNA tem U no lugar de T. Dada dna = \"ATGCTA\", mostre a sequência de RNA.",
+        "dica": "dna.replace(\"T\", \"U\")",
+        "resposta": "dna = \"ATGCTA\"\nrna = dna.replace(\"T\", \"U\")\nprint(rna)"
+      }
+    ],
+    "Química": [
+      {
+        "titulo": "Elemento e símbolo",
+        "enunciado": "Guarde elemento = \"ferro\" e simbolo = \"fe\". Mostre no formato Ferro (Fe).",
+        "dica": "Use .capitalize() nos dois textos e junte com f-string.",
+        "resposta": "elemento = \"ferro\"\nsimbolo = \"fe\"\nprint(f\"{elemento.capitalize()} ({simbolo.capitalize()})\")"
+      },
+      {
+        "titulo": "Fórmula com subscrito",
+        "enunciado": "Fórmulas químicas usam números pequenos embaixo. Dada formula = \"H2SO4\", troque \"2\" por \"₂\" e \"4\" por \"₄\" e mostre o resultado (H₂SO₄).",
+        "dica": "Encadeie dois .replace(): formula.replace(\"2\", \"₂\").replace(\"4\", \"₄\")",
+        "resposta": "formula = \"H2SO4\"\nbonita = formula.replace(\"2\", \"₂\").replace(\"4\", \"₄\")\nprint(bonita)"
+      },
+      {
+        "titulo": "Equação em texto",
+        "enunciado": "Guarde reagentes = \"2H2 + O2\" e produtos = \"2H2O\". Monte a equação com uma seta no meio (2H2 + O2 -> 2H2O) e mostre-a junto com o número de caracteres dela.",
+        "dica": "Junte: reagentes + \" -> \" + produtos. Depois use len().",
+        "resposta": "reagentes = \"2H2 + O2\"\nprodutos = \"2H2O\"\nequacao = reagentes + \" -> \" + produtos\nprint(equacao)\nprint(len(equacao))"
+      }
+    ],
+    "Geografia": [
+      {
+        "titulo": "Cidade e estado",
+        "enunciado": "Guarde cidade = \"são paulo\" e estado = \"sp\". Mostre no formato São Paulo - SP.",
+        "dica": "cidade.title() e estado.upper()",
+        "resposta": "cidade = \"são paulo\"\nestado = \"sp\"\nprint(f\"{cidade.title()} - {estado.upper()}\")"
+      },
+      {
+        "titulo": "Partes de um CEP",
+        "enunciado": "Um CEP tem 5 dígitos, um hífen e 3 dígitos. Dado cep = \"70040-010\", mostre a região (os 5 primeiros dígitos) e o sufixo (os 3 últimos).",
+        "dica": "cep[0:5] e cep[6:9]",
+        "resposta": "cep = \"70040-010\"\nregiao = cep[0:5]\nsufixo = cep[6:9]\nprint(f\"Região: {regiao}, sufixo: {sufixo}\")"
+      },
+      {
+        "titulo": "Sigla do país",
+        "enunciado": "Dado pais = \"brasil\", crie uma sigla com as 3 primeiras letras em maiúsculas e mostre: BRASIL (BRA).",
+        "dica": "pais[0:3].upper() é a sigla e pais.upper() é o nome em maiúsculas.",
+        "resposta": "pais = \"brasil\"\nsigla = pais[0:3].upper()\nprint(f\"{pais.upper()} ({sigla})\")"
+      }
+    ],
+    "Artes": [
+      {
+        "titulo": "Legenda de uma obra",
+        "enunciado": "Guarde obra = \"as duas fridas\", artista = \"frida kahlo\" e ano = 1939. Mostre a legenda: As Duas Fridas, Frida Kahlo, 1939.",
+        "dica": "Use .title() no nome da obra e no do artista, e junte tudo em uma f-string.",
+        "resposta": "obra = \"as duas fridas\"\nartista = \"frida kahlo\"\nano = 1939\nprint(f\"{obra.title()}, {artista.title()}, {ano}\")"
+      },
+      {
+        "titulo": "Título centralizado",
+        "enunciado": "Guarde titulo = \"Noite estrelada\" e mostre-o em MAIÚSCULAS, centralizado em 30 posições e preenchido com hífens (dica: .center(30, \"-\")).",
+        "dica": "titulo.upper().center(30, \"-\")",
+        "resposta": "titulo = \"Noite estrelada\"\nprint(titulo.upper().center(30, \"-\"))"
+      },
+      {
+        "titulo": "Paleta de cores",
+        "enunciado": "Dada cores = \"vermelho, azul, amarelo\", mostre quantas cores há (vírgulas + 1) e a lista com \" | \" no lugar de \", \".",
+        "dica": "cores.count(\",\") + 1 e cores.replace(\", \", \" | \")",
+        "resposta": "cores = \"vermelho, azul, amarelo\"\nquantidade = cores.count(\",\") + 1\nprint(f\"{quantidade} cores\")\nprint(cores.replace(\", \", \" | \"))"
+      }
+    ],
+    "Música": [
+      {
+        "titulo": "Montando uma cifra",
+        "enunciado": "Guarde raiz = \"g\", tipo = \"7\" e baixo = \"b\". Monte a cifra do acorde com baixo: G7/B.",
+        "dica": "raiz.upper() + tipo + \"/\" + baixo.upper()",
+        "resposta": "raiz = \"g\"\ntipo = \"7\"\nbaixo = \"b\"\ncifra = raiz.upper() + tipo + \"/\" + baixo.upper()\nprint(cifra)"
+      },
+      {
+        "titulo": "Título da música",
+        "enunciado": "Guarde titulo = \"garota de ipanema\". Mostre o título com iniciais maiúsculas e, em outra linha, quantos caracteres ele tem.",
+        "dica": "titulo.title() e len(titulo)",
+        "resposta": "titulo = \"garota de ipanema\"\nprint(titulo.title())\nprint(len(titulo))"
+      },
+      {
+        "titulo": "Progressão de acordes",
+        "enunciado": "Dada progressao = \"C-Am-F-G\", mostre quantos acordes ela tem (hífens + 1) e a progressão com \" | \" no lugar de \"-\".",
+        "dica": "progressao.count(\"-\") + 1 e progressao.replace(\"-\", \" | \")",
+        "resposta": "progressao = \"C-Am-F-G\"\nacordes = progressao.count(\"-\") + 1\nprint(f\"{acordes} acordes\")\nprint(progressao.replace(\"-\", \" | \"))"
+      }
+    ],
+    "Física": [
+      {
+        "titulo": "Grandeza com unidade",
+        "enunciado": "Guarde grandeza = \"velocidade\", valor = 20 e unidade = \"m/s\". Mostre no formato Velocidade: 20 m/s.",
+        "dica": "grandeza.capitalize() e uma f-string com {valor} e {unidade}.",
+        "resposta": "grandeza = \"velocidade\"\nvalor = 20\nunidade = \"m/s\"\nprint(f\"{grandeza.capitalize()}: {valor} {unidade}\")"
+      },
+      {
+        "titulo": "Fórmula com símbolo",
+        "enunciado": "Dada formula = \"F = m * a\", troque o \"*\" pelo símbolo \"×\" e mostre o resultado, junto com o número de caracteres da fórmula original.",
+        "dica": "formula.replace(\"*\", \"×\") e len(formula)",
+        "resposta": "formula = \"F = m * a\"\nprint(formula.replace(\"*\", \"×\"))\nprint(len(formula))"
+      },
+      {
+        "titulo": "Notação científica",
+        "enunciado": "A velocidade da luz é 300000000 m/s. Transforme o número em texto e mostre em notação científica no formato 3 x 10^8 (o primeiro dígito e o expoente, que é o número de dígitos menos 1).",
+        "dica": "texto = str(numero). Primeiro dígito: texto[0]. Expoente: len(texto) - 1.",
+        "resposta": "numero = 300000000\ntexto = str(numero)\nprint(f\"{texto[0]} x 10^{len(texto) - 1}\")"
+      }
+    ]
+  },
+  "funcao": {
+    "Português": [
+      {
+        "titulo": "Função que saúda",
+        "enunciado": "Crie uma função saudar(nome) que devolve o texto \"Olá, <nome>!\". Chame-a para \"Ana\" e para \"Beatriz\" e mostre os resultados.",
+        "dica": "def saudar(nome): e, dentro, return \"Olá, \" + nome + \"!\"",
+        "resposta": "def saudar(nome):\n    return \"Olá, \" + nome + \"!\"\n\nprint(saudar(\"Ana\"))\nprint(saudar(\"Beatriz\"))"
+      },
+      {
+        "titulo": "Contando palavras",
+        "enunciado": "Crie uma função contar_palavras(frase) que devolve o número de palavras (espaços + 1). Use-a na frase \"A língua é um organismo vivo\".",
+        "dica": "return frase.count(\" \") + 1",
+        "resposta": "def contar_palavras(frase):\n    return frase.count(\" \") + 1\n\nprint(contar_palavras(\"A língua é um organismo vivo\"))"
+      },
+      {
+        "titulo": "Nota final com pesos",
+        "enunciado": "Crie uma função nota_final(conteudo, gramatica) que devolve a média ponderada com peso 0.6 para o conteúdo e 0.4 para a gramática. Mostre o resultado para (8, 6) e para (9, 7) com uma casa decimal.",
+        "dica": "return conteudo * 0.6 + gramatica * 0.4",
+        "resposta": "def nota_final(conteudo, gramatica):\n    return conteudo * 0.6 + gramatica * 0.4\n\nprint(f\"{nota_final(8, 6):.1f}\")\nprint(f\"{nota_final(9, 7):.1f}\")"
+      }
+    ],
+    "Filosofia": [
+      {
+        "titulo": "Função de citação",
+        "enunciado": "Crie uma função citar(pensador, frase) que devolve o texto no formato: Descartes: \"Penso, logo existo\". Use-a com esses valores.",
+        "dica": "Use uma f-string com aspas simples por fora: f'{pensador}: \"{frase}\"'.",
+        "resposta": "def citar(pensador, frase):\n    return f'{pensador}: \"{frase}\"'\n\nprint(citar(\"Descartes\", \"Penso, logo existo\"))"
+      },
+      {
+        "titulo": "Montando argumentos",
+        "enunciado": "Crie uma função argumento(p1, p2, conclusao) que junta as partes no formato: <p1>. <p2>. Logo, <conclusao>. Use com: \"Todo ser humano é mortal\", \"Sócrates é humano\" e \"Sócrates é mortal\".",
+        "dica": "return p1 + \". \" + p2 + \". Logo, \" + conclusao + \".\"",
+        "resposta": "def argumento(p1, p2, conclusao):\n    return p1 + \". \" + p2 + \". Logo, \" + conclusao + \".\"\n\nprint(argumento(\"Todo ser humano é mortal\", \"Sócrates é humano\", \"Sócrates é mortal\"))"
+      },
+      {
+        "titulo": "Tempo de fala no debate",
+        "enunciado": "Crie uma função tempo_por_orador(duracao, reservado, oradores) que devolve o tempo de fala de cada um, descontado o tempo reservado. Mostre para (60, 12, 3) e para (90, 18, 4).",
+        "dica": "return (duracao - reservado) / oradores",
+        "resposta": "def tempo_por_orador(duracao, reservado, oradores):\n    return (duracao - reservado) / oradores\n\nprint(f\"{tempo_por_orador(60, 12, 3):.0f} minutos\")\nprint(f\"{tempo_por_orador(90, 18, 4):.0f} minutos\")"
+      }
+    ],
+    "História": [
+      {
+        "titulo": "Anos desde um fato",
+        "enunciado": "Crie uma função anos_desde(ano, ano_atual) que devolve quantos anos se passaram. Mostre para a Independência (1822) com ano atual 2026.",
+        "dica": "return ano_atual - ano",
+        "resposta": "def anos_desde(ano, ano_atual):\n    return ano_atual - ano\n\nprint(anos_desde(1822, 2026))"
+      },
+      {
+        "titulo": "Século de um ano",
+        "enunciado": "Crie uma função seculo(ano) que devolve o século. Mostre os séculos de 1500, 1822 e 1889.",
+        "dica": "return (ano - 1) // 100 + 1",
+        "resposta": "def seculo(ano):\n    return (ano - 1) // 100 + 1\n\nprint(seculo(1500))\nprint(seculo(1822))\nprint(seculo(1889))"
+      },
+      {
+        "titulo": "Descrevendo um marco",
+        "enunciado": "Crie uma função descrever(evento, ano, ano_atual) que devolve o texto: <evento> (<ano>): há <N> anos. Use com (\"Independência\", 1822, 2026) e (\"República\", 1889, 2026).",
+        "dica": "Calcule ano_atual - ano dentro da f-string.",
+        "resposta": "def descrever(evento, ano, ano_atual):\n    return f\"{evento} ({ano}): há {ano_atual - ano} anos\"\n\nprint(descrever(\"Independência\", 1822, 2026))\nprint(descrever(\"República\", 1889, 2026))"
+      }
+    ],
+    "Matemática": [
+      {
+        "titulo": "Área do retângulo",
+        "enunciado": "Crie uma função area_retangulo(base, altura) que devolve a área. Mostre para (8, 5) e para (12, 5).",
+        "dica": "return base * altura",
+        "resposta": "def area_retangulo(base, altura):\n    return base * altura\n\nprint(area_retangulo(8, 5))\nprint(area_retangulo(12, 5))"
+      },
+      {
+        "titulo": "Média de três notas",
+        "enunciado": "Crie uma função media(a, b, c) que devolve a média aritmética. Mostre a média de (6, 8.5, 7) com 2 casas decimais.",
+        "dica": "return (a + b + c) / 3",
+        "resposta": "def media(a, b, c):\n    return (a + b + c) / 3\n\nprint(f\"{media(6, 8.5, 7):.2f}\")"
+      },
+      {
+        "titulo": "Hipotenusa",
+        "enunciado": "Crie uma função hipotenusa(c1, c2) que devolve a hipotenusa de um triângulo retângulo. Mostre para os catetos (3, 4) e (5, 12).",
+        "dica": "return (c1 ** 2 + c2 ** 2) ** 0.5",
+        "resposta": "def hipotenusa(c1, c2):\n    return (c1 ** 2 + c2 ** 2) ** 0.5\n\nprint(hipotenusa(3, 4))\nprint(hipotenusa(5, 12))"
+      }
+    ],
+    "Biologia": [
+      {
+        "titulo": "Calculando o IMC",
+        "enunciado": "Crie uma função imc(peso, altura) que devolve o IMC (peso dividido pela altura ao quadrado). Mostre para (68, 1.70) e (55, 1.60) com 1 casa decimal.",
+        "dica": "return peso / altura ** 2",
+        "resposta": "def imc(peso, altura):\n    return peso / altura ** 2\n\nprint(f\"{imc(68, 1.70):.1f}\")\nprint(f\"{imc(55, 1.60):.1f}\")"
+      },
+      {
+        "titulo": "Frequência cardíaca máxima",
+        "enunciado": "Crie uma função fc_maxima(idade) que devolve 220 menos a idade (estimativa simples). Mostre para 17 e para 40 anos.",
+        "dica": "return 220 - idade",
+        "resposta": "def fc_maxima(idade):\n    return 220 - idade\n\nprint(fc_maxima(17))\nprint(fc_maxima(40))"
+      },
+      {
+        "titulo": "Crescimento de uma população",
+        "enunciado": "Crie uma função crescer(populacao, taxa, anos) que devolve a população depois de alguns anos de crescimento a uma taxa fixa por ano (populacao * (1 + taxa) ** anos). Mostre para (500, 0.10, 2), sem casas decimais.",
+        "dica": "Defina os três parâmetros e devolva populacao * (1 + taxa) ** anos.",
+        "resposta": "def crescer(populacao, taxa, anos):\n    return populacao * (1 + taxa) ** anos\n\nprint(f\"{crescer(500, 0.10, 2):.0f}\")"
+      }
+    ],
+    "Química": [
+      {
+        "titulo": "Número de mols",
+        "enunciado": "Crie uma função mols(massa, massa_molar) que devolve o número de mols. Mostre para (36, 18) e para (9, 18).",
+        "dica": "return massa / massa_molar",
+        "resposta": "def mols(massa, massa_molar):\n    return massa / massa_molar\n\nprint(mols(36, 18))\nprint(mols(9, 18))"
+      },
+      {
+        "titulo": "Densidade",
+        "enunciado": "Crie uma função densidade(massa, volume) que devolve a densidade. Mostre para (54, 20) e para (78, 10).",
+        "dica": "return massa / volume",
+        "resposta": "def densidade(massa, volume):\n    return massa / volume\n\nprint(densidade(54, 20))\nprint(densidade(78, 10))"
+      },
+      {
+        "titulo": "Diluição",
+        "enunciado": "Crie uma função diluir(c1, v1, v2) que devolve a nova concentração (c1 * v1 / v2). Mostre para (2, 0.1, 0.5) e para (1, 0.2, 1).",
+        "dica": "return c1 * v1 / v2",
+        "resposta": "def diluir(c1, v1, v2):\n    return c1 * v1 / v2\n\nprint(diluir(2, 0.1, 0.5))\nprint(diluir(1, 0.2, 1))"
+      }
+    ],
+    "Geografia": [
+      {
+        "titulo": "Densidade demográfica",
+        "enunciado": "Crie uma função densidade(populacao, area) que devolve habitantes por km². Mostre para (120000, 60) e para (90000, 30).",
+        "dica": "return populacao / area",
+        "resposta": "def densidade(populacao, area):\n    return populacao / area\n\nprint(densidade(120000, 60))\nprint(densidade(90000, 30))"
+      },
+      {
+        "titulo": "Celsius para Fahrenheit",
+        "enunciado": "Crie uma função para_fahrenheit(c) que converte a temperatura (F = C * 9 / 5 + 32). Mostre para 30 e para 0.",
+        "dica": "return c * 9 / 5 + 32",
+        "resposta": "def para_fahrenheit(c):\n    return c * 9 / 5 + 32\n\nprint(para_fahrenheit(30))\nprint(para_fahrenheit(0))"
+      },
+      {
+        "titulo": "Distância real em um mapa",
+        "enunciado": "Crie uma função distancia_real_km(cm_no_mapa, escala) que devolve a distância real em km (1 km = 100000 cm). Mostre para (4, 500000) e para (6, 250000).",
+        "dica": "return cm_no_mapa * escala / 100000",
+        "resposta": "def distancia_real_km(cm_no_mapa, escala):\n    return cm_no_mapa * escala / 100000\n\nprint(distancia_real_km(4, 500000))\nprint(distancia_real_km(6, 250000))"
+      }
+    ],
+    "Artes": [
+      {
+        "titulo": "Área da tela",
+        "enunciado": "Crie uma função area_tela(largura, altura) que devolve a área em cm². Mostre para (60, 40).",
+        "dica": "return largura * altura",
+        "resposta": "def area_tela(largura, altura):\n    return largura * altura\n\nprint(area_tela(60, 40))"
+      },
+      {
+        "titulo": "Área da moldura",
+        "enunciado": "Crie uma função area_moldura(largura, altura, espessura) que devolve a área ocupada só pela moldura (área externa menos a área do quadro). Mostre para (50, 70, 5).",
+        "dica": "A medida externa é largura + 2 * espessura (e o mesmo para a altura).",
+        "resposta": "def area_moldura(largura, altura, espessura):\n    externa = (largura + 2 * espessura) * (altura + 2 * espessura)\n    return externa - largura * altura\n\nprint(area_moldura(50, 70, 5))"
+      },
+      {
+        "titulo": "Legenda de obra",
+        "enunciado": "Crie uma função legenda(obra, artista, ano) que devolve o texto no formato: Obra, Artista, ano (com iniciais maiúsculas na obra e no artista). Use com (\"as duas fridas\", \"frida kahlo\", 1939) e (\"noite estrelada\", \"vincent van gogh\", 1889).",
+        "dica": "Use .title() dentro da f-string.",
+        "resposta": "def legenda(obra, artista, ano):\n    return f\"{obra.title()}, {artista.title()}, {ano}\"\n\nprint(legenda(\"as duas fridas\", \"frida kahlo\", 1939))\nprint(legenda(\"noite estrelada\", \"vincent van gogh\", 1889))"
+      }
+    ],
+    "Música": [
+      {
+        "titulo": "Duração de uma batida",
+        "enunciado": "Crie uma função duracao_batida(bpm) que devolve quantos segundos dura cada batida. Mostre para 60, 120 e 90 (esta com 2 casas decimais).",
+        "dica": "return 60 / bpm",
+        "resposta": "def duracao_batida(bpm):\n    return 60 / bpm\n\nprint(duracao_batida(60))\nprint(duracao_batida(120))\nprint(f\"{duracao_batida(90):.2f}\")"
+      },
+      {
+        "titulo": "Transposição",
+        "enunciado": "No padrão MIDI, o Dó central é 60. Crie uma função transpor(nota, semitons) que devolve a nota transposta. Mostre a transposição de 60 para 2 semitons acima e para 3 semitons abaixo.",
+        "dica": "Para descer, use um valor negativo: transpor(60, -3).",
+        "resposta": "def transpor(nota, semitons):\n    return nota + semitons\n\nprint(transpor(60, 2))\nprint(transpor(60, -3))"
+      },
+      {
+        "titulo": "Cifra com baixo",
+        "enunciado": "Crie uma função cifra(raiz, tipo, baixo) que devolve a cifra com baixo, como G7/B. Mostre para (\"c\", \"\", \"e\") e para (\"g\", \"7\", \"b\").",
+        "dica": "return raiz.upper() + tipo + \"/\" + baixo.upper()",
+        "resposta": "def cifra(raiz, tipo, baixo):\n    return raiz.upper() + tipo + \"/\" + baixo.upper()\n\nprint(cifra(\"c\", \"\", \"e\"))\nprint(cifra(\"g\", \"7\", \"b\"))"
+      }
+    ],
+    "Física": [
+      {
+        "titulo": "Velocidade média",
+        "enunciado": "Crie uma função velocidade(distancia, tempo) que devolve a velocidade média. Mostre para (150, 2) e para (240, 3).",
+        "dica": "return distancia / tempo",
+        "resposta": "def velocidade(distancia, tempo):\n    return distancia / tempo\n\nprint(velocidade(150, 2))\nprint(velocidade(240, 3))"
+      },
+      {
+        "titulo": "Energia cinética",
+        "enunciado": "Crie uma função energia_cinetica(m, v) que devolve m * v ** 2 / 2. Mostre para (2, 3) e para (10, 5).",
+        "dica": "return m * v ** 2 / 2",
+        "resposta": "def energia_cinetica(m, v):\n    return m * v ** 2 / 2\n\nprint(energia_cinetica(2, 3))\nprint(energia_cinetica(10, 5))"
+      },
+      {
+        "titulo": "Queda livre",
+        "enunciado": "Crie uma função altura_queda(t, g) que devolve a altura percorrida em queda livre (g * t ** 2 / 2). Mostre para (3, 9.8) com 1 casa decimal e para (2, 10).",
+        "dica": "return g * t ** 2 / 2",
+        "resposta": "def altura_queda(t, g):\n    return g * t ** 2 / 2\n\nprint(f\"{altura_queda(3, 9.8):.1f}\")\nprint(altura_queda(2, 10))"
+      }
+    ]
   }
 }
