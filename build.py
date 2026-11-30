@@ -44,7 +44,7 @@ EXERCICIOS = ["Exercício 1", "Exercício 2", "Exercício 3"]
 # Endereço do servidor de IA (o worker.js publicado no Cloudflare), ex.: "https://meu-worker.meuusuario.workers.dev"
 # Enquanto estiver vazio ("") o site funciona normalmente, só sem o campo "Sua resposta"
 # e sem o botão "Gerar outro exercício".
-API_URL = "https://apc-2.aelisapatota.workers.dev"
+API_URL = ""
 
 
 def carregar_json(nome, descricao):
@@ -101,6 +101,92 @@ PAGINAS = {
         "paragrafos": [
             "Um algoritmo é uma sequência de passos para resolver um problema.",
             "Exemplo: para calcular a média, some as notas e divida pela quantidade.",
+        ],
+    },
+    "strings.html": {
+        "titulo": "Strings",
+        "exercicios": True,
+        "msg_areas": True,
+        "paragrafos": [
+            'Uma string é um texto. Em Python, ela fica entre aspas, por exemplo <code>titulo = "Dom Casmurro"</code>.',
+            "Dá para juntar textos com <code>+</code>, medir o tamanho com <code>len(titulo)</code> "
+            "e trocar maiúsculas e minúsculas com <code>.upper()</code> e <code>.lower()</code>.",
+            "Também dá para pegar um pedaço do texto: <code>titulo[0:3]</code> devolve as 3 primeiras letras.",
+        ],
+    },
+    "funcao.html": {
+        "titulo": "Função",
+        "exercicios": True,
+        "msg_areas": True,
+        "paragrafos": [
+            "Uma função é um bloco de código com um nome: você escreve uma vez e usa quantas vezes quiser.",
+            "Ela começa com <code>def</code>, recebe valores entre parênteses (os parâmetros) e devolve um resultado "
+            "com <code>return</code>. Exemplo: <code>def dobro(n):</code> e, na linha de baixo, com recuo, "
+            "<code>return n * 2</code>.",
+            "Para usar a função, chame o nome com os valores: <code>dobro(5)</code> devolve 10.",
+        ],
+    },
+    "iteracao.html": {
+        "titulo": "Iteração",
+        "exercicios": True,
+        "msg_areas": True,
+        "paragrafos": [
+            "Iteração é repetir um bloco de código. Em vez de escrever a mesma coisa várias vezes, "
+            "você escreve uma vez e manda o computador repetir.",
+            'O <code>for</code> repete uma quantidade conhecida de vezes: <code>for i in range(3):</code> e, '
+            'na linha de baixo, com recuo, <code>print("Olá")</code> mostra "Olá" 3 vezes.',
+            "O <code>while</code> repete enquanto uma condição for verdadeira, como <code>while contador &lt; 5:</code>. "
+            "Um acumulador guarda um total que cresce a cada volta: <code>soma = soma + nota</code>.",
+        ],
+    },
+    "condicionais.html": {
+        "titulo": "Condicionais",
+        "exercicios": True,
+        "msg_areas": True,
+        "paragrafos": [
+            "Condicionais permitem que o programa tome decisões: um trecho só é executado se uma condição for verdadeira.",
+            'Exemplo: <code>if nota &gt;= 6:</code> e, na linha de baixo, com recuo, <code>print("Aprovado")</code>. '
+            "Se a condição for falsa, o trecho é ignorado. Use <code>else:</code> para o caso contrário "
+            "e <code>elif</code> para outras opções.",
+            "Para comparar, use <code>==</code> (igual), <code>!=</code> (diferente), <code>&gt;</code>, <code>&lt;</code>, "
+            "<code>&gt;=</code> e <code>&lt;=</code>. Para combinar condições, use <code>and</code>, "
+            "<code>or</code> e <code>not</code>.",
+        ],
+    },
+    "listas-tuplas.html": {
+        "titulo": "Listas e Tuplas",
+        "exercicios": True,
+        "msg_areas": True,
+        "paragrafos": [
+            "Uma lista guarda vários valores em uma só variável, em ordem: <code>notas = [7, 8.5, 6]</code>.",
+            "Cada item tem uma posição (índice) que começa em 0: <code>notas[0]</code> é 7. "
+            "Dá para acrescentar com <code>notas.append(9)</code>, contar com <code>len(notas)</code> "
+            "e somar com <code>sum(notas)</code>.",
+            "Uma tupla parece uma lista, mas usa parênteses e não muda depois de criada: <code>data = (7, 9, 1822)</code>.",
+        ],
+    },
+    "dicionarios.html": {
+        "titulo": "Dicionários",
+        "exercicios": True,
+        "msg_areas": True,
+        "paragrafos": [
+            'Um dicionário guarda pares de chave e valor, como uma ficha: <code>aluno = {"nome": "Ana", "faltas": 3}</code>.',
+            'Para ler um valor, use a chave: <code>aluno["nome"]</code> devolve "Ana". '
+            'Para alterar ou criar, atribua: <code>aluno["faltas"] = 4</code>.',
+            "Diferente da lista, você encontra o valor pelo nome da chave, e não pela posição. "
+            "Dá para percorrer todos os pares com <code>aluno.items()</code>.",
+        ],
+    },
+    "recursividade.html": {
+        "titulo": "Recursividade",
+        "exercicios": True,
+        "msg_areas": True,
+        "paragrafos": [
+            "Recursividade é quando uma função chama a si mesma para resolver um problema em partes menores.",
+            "Toda função recursiva precisa de um caso base (a parada) e de um caso recursivo (a chamada a si mesma). "
+            "Sem o caso base, ela nunca para.",
+            "Exemplo: o fatorial. <code>fatorial(4)</code> é <code>4 * fatorial(3)</code>, e assim por diante, "
+            "até <code>fatorial(0)</code>, que devolve 1.",
         ],
     },
 }
@@ -208,6 +294,7 @@ SCRIPT_EXERCICIOS = """<script>
       if (!dadosEl || !caixa) return;
       var dados = JSON.parse(dadosEl.textContent);
       var conteudo = caixa.dataset.conteudo;
+      var tituloConteudo = caixa.dataset.titulo || conteudo;
       var apiUrl = window.API_URL || "";
       var VEREDITOS = { correta: "Correta", quase: "Quase lá", ajustar: "Precisa de ajustes" };
 
@@ -248,7 +335,48 @@ SCRIPT_EXERCICIOS = """<script>
         });
       }
 
-      // Campo "Sua resposta" + botão "Enviar para correção"
+      // Opção sem custo (sem servidor de IA): abre o Claude e copia o pedido para o professor colar lá
+      function levarAoClaude(texto, aviso) {
+        window.open("https://claude.ai/new", "_blank", "noopener");
+        var copiado = (navigator.clipboard && navigator.clipboard.writeText)
+          ? navigator.clipboard.writeText(texto).then(function () { return true; }, function () { return false; })
+          : Promise.resolve(false);
+        return copiado.then(function (ok) {
+          limpar(aviso);
+          if (ok) {
+            aviso.appendChild(document.createTextNode("Copiei o pedido. Na janela do Claude que abriu, cole com Ctrl+V e envie."));
+          } else {
+            aviso.appendChild(document.createTextNode("Não consegui copiar sozinho. Copie o texto abaixo e cole no Claude:"));
+            var caixaTexto = criar("textarea", "exercicio__campo");
+            caixaTexto.readOnly = true;
+            caixaTexto.rows = 6;
+            caixaTexto.value = texto;
+            aviso.appendChild(caixaTexto);
+            caixaTexto.select();
+          }
+        });
+      }
+
+      function pedidoCorrecao(area, ex, resposta) {
+        return "Você é um tutor de programação em Python, paciente e acolhedor. Estou aprendendo lógica de programação " +
+          "como professor(a) de " + area + " (conteúdo: " + tituloConteudo + ").\\n\\n" +
+          "Exercício: " + ex.titulo + "\\nEnunciado: " + ex.enunciado + "\\n\\n" +
+          "Gabarito (só referência; outras soluções corretas também valem):\\n" + ex.resposta + "\\n\\n" +
+          "Minha resposta:\\n" + resposta + "\\n\\n" +
+          "Corrija minha resposta em português: diga se está correta, quase correta ou se precisa de ajustes; " +
+          "explique em poucas frases o que está certo e onde está o erro (se houver); e dê uma pista " +
+          "sem escrever o código completo.";
+      }
+
+      function pedidoNovo(area, ex, n) {
+        return "Crie 1 exercício de Python sobre \\"" + tituloConteudo + "\\" para professores de " + area +
+          ", iniciantes em programação. Nível " + (n + 1) + " de 3 (1 é simples, 3 é um pouco mais desafiador), " +
+          "diferente do exercício \\"" + ex.titulo + "\\". Use uma situação real e correta da área, sem inventar fatos. " +
+          "Entregue: título, enunciado e uma dica. Só mostre a resposta em código depois que eu tentar resolver " +
+          "e te enviar a minha.";
+      }
+
+      // Campo "Sua resposta" + botão de correção (por IA no site, ou levando o pedido ao Claude)
       function montarEnvio(area, ex) {
         var envio = criar("div", "exercicio__envio");
         var rotulo = criar("label", "exercicio__rotulo", "Sua resposta (código Python)");
@@ -256,7 +384,7 @@ SCRIPT_EXERCICIOS = """<script>
         campo.rows = 6;
         campo.spellcheck = false;
         rotulo.appendChild(campo);
-        var botao = criar("button", "botao exercicio__enviar", "✨ Corrigir com IA");
+        var botao = criar("button", "botao exercicio__enviar", apiUrl ? "✨ Corrigir com IA" : "✨ Pedir correção ao Claude");
         botao.type = "button";
         var retorno = criar("div", "exercicio__retorno");
         retorno.setAttribute("aria-live", "polite");
@@ -264,6 +392,7 @@ SCRIPT_EXERCICIOS = """<script>
         botao.addEventListener("click", function () {
           var texto = campo.value.trim();
           if (!texto) { retorno.textContent = "Escreva sua resposta antes de enviar."; return; }
+          if (!apiUrl) { levarAoClaude(pedidoCorrecao(area, ex, texto), retorno); return; }
           botao.disabled = true;
           retorno.textContent = "Corrigindo...";
           chamarApi({
@@ -284,24 +413,21 @@ SCRIPT_EXERCICIOS = """<script>
 
         envio.appendChild(rotulo);
         envio.appendChild(botao);
-        if (apiUrl) {
-          envio.appendChild(criar("p", "exercicio__nota", "A correção é feita por IA e pode errar: use como apoio."));
-        } else {
-          botao.disabled = true;
-          envio.appendChild(criar("p", "exercicio__nota", "A correção por IA será ativada em breve. Por enquanto, escreva sua resposta e compare com a resposta abaixo."));
-        }
+        envio.appendChild(criar("p", "exercicio__nota", apiUrl
+          ? "A correção é feita por IA e pode errar: use como apoio."
+          : "Sem custo: o pedido é copiado e o Claude abre em outra aba (é preciso ter uma conta no Claude). A correção pode errar: use como apoio."));
         envio.appendChild(retorno);
         return envio;
       }
 
-      // Botão "Gerar outro exercício" (a IA cria um novo e ele troca o atual)
+      // Botão "Gerar outro exercício" (IA do site, ou levando o pedido ao Claude)
       function montarNovo(bloco, area, ex, n) {
         var acoes = criar("div", "exercicio__acoes");
-        var botao = criar("button", "botao botao--secundario", "✨ Gerar outro exercício com IA");
+        var botao = criar("button", "botao botao--secundario", apiUrl ? "✨ Gerar outro exercício com IA" : "✨ Gerar outro exercício no Claude");
         botao.type = "button";
-        if (!apiUrl) botao.disabled = true;
-        var aviso = criar("p", "exercicio__aviso");
+        var aviso = criar("div", "exercicio__aviso");
         botao.addEventListener("click", function () {
+          if (!apiUrl) { levarAoClaude(pedidoNovo(area, ex, n), aviso); return; }
           botao.disabled = true;
           aviso.textContent = "Gerando um novo exercício...";
           chamarApi({ acao: "novo", conteudo: conteudo, area: area, nivel: n + 1, anterior: ex.titulo })
@@ -531,7 +657,7 @@ def pagina_html(arquivo, dados):
         chave = arquivo.removesuffix(".html")
         secao_exercicio = (
             '        <section class="exercicio-aberto" id="exercicio-aberto" '
-            f'data-conteudo="{escape(chave)}" hidden></section>\n'
+            f'data-conteudo="{escape(chave)}" data-titulo="{escape(titulo)}" hidden></section>\n'
         )
         dados_json = json.dumps(EXERCICIOS_DADOS.get(chave, {}), ensure_ascii=False)
         dados_json = dados_json.replace("</", "<\\/")  # evita fechar o <script> sem querer
