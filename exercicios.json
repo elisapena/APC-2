@@ -200,5 +200,207 @@
         "resposta": "g = 9.8\nt = 3\nvelocidade = g * t\naltura = g * t ** 2 / 2\nprint(f\"Velocidade: {velocidade:.1f} m/s\")\nprint(f\"Altura: {altura:.1f} m\")"
       }
     ]
+  },
+  "algoritmos": {
+    "Português": [
+      {
+        "titulo": "Plano de leitura",
+        "enunciado": "Um livro tem 240 páginas e você quer terminá-lo em 8 dias. Escreva um algoritmo que calcule quantas páginas ler por dia. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Na entrada ficam os dados (paginas e dias). No processamento, uma divisão. Na saída, o print.",
+        "resposta": "# entrada\npaginas = 240\ndias = 8\n\n# processamento\npor_dia = paginas / dias\n\n# saída\nprint(f\"Leia {por_dia:.0f} páginas por dia\")"
+      },
+      {
+        "titulo": "Nota final da redação",
+        "enunciado": "Uma redação é avaliada em dois critérios: conteúdo (nota 8, peso 60%) e gramática (nota 6, peso 40%). Calcule a nota final, que é a média ponderada. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Multiplique cada nota pelo seu peso (0.6 e 0.4) e some os resultados.",
+        "resposta": "# entrada\nnota_conteudo = 8\nnota_gramatica = 6\npeso_conteudo = 0.6\npeso_gramatica = 0.4\n\n# processamento\nnota_final = nota_conteudo * peso_conteudo + nota_gramatica * peso_gramatica\n\n# saída\nprint(f\"Nota final: {nota_final:.1f}\")"
+      },
+      {
+        "titulo": "Tempo de leitura",
+        "enunciado": "Um livro tem 52500 palavras e você lê 150 palavras por minuto. Calcule quantas horas e quantos minutos levará para ler tudo (use // para a divisão inteira e % para o resto). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Primeiro calcule o total de minutos. Depois, horas = minutos // 60 e minutos que sobram = minutos % 60.",
+        "resposta": "# entrada\npalavras = 52500\npalavras_por_minuto = 150\n\n# processamento\ntotal_minutos = palavras / palavras_por_minuto\nhoras = int(total_minutos) // 60\nminutos = int(total_minutos) % 60\n\n# saída\nprint(f\"Tempo de leitura: {horas} h e {minutos} min\")"
+      }
+    ],
+    "História": [
+      {
+        "titulo": "Duração do Império do Brasil",
+        "enunciado": "O Império do Brasil começou em 1822 e terminou em 1889. Calcule quantos anos ele durou. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "duracao = fim - inicio",
+        "resposta": "# entrada\ninicio = 1822\nfim = 1889\n\n# processamento\nduracao = fim - inicio\n\n# saída\nprint(f\"O Império durou {duracao} anos\")"
+      },
+      {
+        "titulo": "Século de um acontecimento",
+        "enunciado": "A Independência do Brasil aconteceu em 1822. Descubra em que século isso ocorreu (os anos 1801 a 1900 são o século 19). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "século = (ano - 1) // 100 + 1. O // faz a divisão e descarta a parte decimal.",
+        "resposta": "# entrada\nano = 1822\n\n# processamento\nseculo = (ano - 1) // 100 + 1\n\n# saída\nprint(f\"{ano} pertence ao século {seculo}\")"
+      },
+      {
+        "titulo": "Linha do tempo",
+        "enunciado": "Considere três marcos: 1500 (chegada dos portugueses), 1822 (Independência) e 1889 (Proclamação da República). Calcule os intervalos entre eles e o total, de 1500 a 1889. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Guarde os três anos em variáveis e calcule cada intervalo em uma variável própria.",
+        "resposta": "# entrada\nchegada = 1500\nindependencia = 1822\nrepublica = 1889\n\n# processamento\nintervalo1 = independencia - chegada\nintervalo2 = republica - independencia\ntotal = republica - chegada\n\n# saída\nprint(f\"Da chegada à Independência: {intervalo1} anos\")\nprint(f\"Da Independência à República: {intervalo2} anos\")\nprint(f\"Total: {total} anos\")"
+      }
+    ],
+    "Matemática": [
+      {
+        "titulo": "Perímetro e área",
+        "enunciado": "Um terreno retangular mede 12 m de base e 5 m de altura. Calcule o perímetro e a área. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Perímetro = 2 * (base + altura). Área = base * altura.",
+        "resposta": "# entrada\nbase = 12\naltura = 5\n\n# processamento\nperimetro = 2 * (base + altura)\narea = base * altura\n\n# saída\nprint(f\"Perímetro: {perimetro} m\")\nprint(f\"Área: {area} m²\")"
+      },
+      {
+        "titulo": "Desconto na compra",
+        "enunciado": "Um livro custa R$ 80 e tem 15% de desconto. Calcule o valor do desconto e o preço final. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "desconto = preco * 0.15 e preco_final = preco - desconto.",
+        "resposta": "# entrada\npreco = 80\npercentual = 15\n\n# processamento\ndesconto = preco * percentual / 100\npreco_final = preco - desconto\n\n# saída\nprint(f\"Desconto: R$ {desconto:.2f}\")\nprint(f\"Preço final: R$ {preco_final:.2f}\")"
+      },
+      {
+        "titulo": "Hipotenusa",
+        "enunciado": "Um triângulo retângulo tem catetos 3 e 4. Calcule a hipotenusa com o teorema de Pitágoras. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "hipotenusa = (cateto1 ** 2 + cateto2 ** 2) ** 0.5. Elevar a 0.5 é tirar a raiz quadrada.",
+        "resposta": "# entrada\ncateto1 = 3\ncateto2 = 4\n\n# processamento\nhipotenusa = (cateto1 ** 2 + cateto2 ** 2) ** 0.5\n\n# saída\nprint(f\"Hipotenusa: {hipotenusa}\")"
+      }
+    ],
+    "Biologia": [
+      {
+        "titulo": "Taxa de germinação",
+        "enunciado": "Em um experimento, 200 sementes foram plantadas e 156 germinaram. Calcule a taxa de germinação em porcentagem. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "taxa = germinadas / plantadas * 100",
+        "resposta": "# entrada\nplantadas = 200\ngerminadas = 156\n\n# processamento\ntaxa = germinadas / plantadas * 100\n\n# saída\nprint(f\"Taxa de germinação: {taxa:.0f}%\")"
+      },
+      {
+        "titulo": "Crescimento de uma população",
+        "enunciado": "Uma população tem 500 indivíduos e cresce 10% ao ano. Calcule o tamanho dela depois de 1 ano e depois de 2 anos. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Para crescer 10%, multiplique por 1.10. O valor do segundo ano parte do valor do primeiro.",
+        "resposta": "# entrada\npopulacao = 500\ntaxa = 0.10\n\n# processamento\nano1 = populacao * (1 + taxa)\nano2 = ano1 * (1 + taxa)\n\n# saída\nprint(f\"Depois de 1 ano: {ano1:.0f}\")\nprint(f\"Depois de 2 anos: {ano2:.0f}\")"
+      },
+      {
+        "titulo": "Regra dos 10%",
+        "enunciado": "Em uma cadeia alimentar, a regra dos 10% (uma simplificação dos livros) diz que só 10% da energia passa de um nível para o seguinte. Se os produtores têm 10000 kJ, calcule a energia que chega aos consumidores primários e aos secundários. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Multiplique por 0.10 uma vez para o primeiro nível e outra vez para o segundo.",
+        "resposta": "# entrada\nprodutores = 10000\nfracao = 0.10\n\n# processamento\nprimarios = produtores * fracao\nsecundarios = primarios * fracao\n\n# saída\nprint(f\"Consumidores primários: {primarios:.0f} kJ\")\nprint(f\"Consumidores secundários: {secundarios:.0f} kJ\")"
+      }
+    ],
+    "Química": [
+      {
+        "titulo": "Concentração comum",
+        "enunciado": "Foram dissolvidos 20 g de sal em água até completar 0,5 L de solução. Calcule a concentração comum em g/L. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "concentracao = massa / volume",
+        "resposta": "# entrada\nmassa = 20\nvolume = 0.5\n\n# processamento\nconcentracao = massa / volume\n\n# saída\nprint(f\"Concentração: {concentracao} g/L\")"
+      },
+      {
+        "titulo": "Diluição",
+        "enunciado": "Você tem 0,1 L de uma solução de 2 mol/L e acrescenta água até 0,5 L. Calcule a nova concentração (C1 * V1 = C2 * V2). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "c2 = c1 * v1 / v2",
+        "resposta": "# entrada\nc1 = 2\nv1 = 0.1\nv2 = 0.5\n\n# processamento\nc2 = c1 * v1 / v2\n\n# saída\nprint(f\"Nova concentração: {c2} mol/L\")"
+      },
+      {
+        "titulo": "Massa molar do CO2",
+        "enunciado": "O carbono (C) tem massa atômica 12 e o oxigênio (O) tem 16. Calcule a massa molar do CO2 e quantos mols há em 88 g dessa substância. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "O CO2 tem 1 carbono e 2 oxigênios. Depois, mols = massa / massa_molar.",
+        "resposta": "# entrada\nmassa_c = 12\nmassa_o = 16\nmassa_amostra = 88\n\n# processamento\nmassa_molar = massa_c + 2 * massa_o\nmols = massa_amostra / massa_molar\n\n# saída\nprint(f\"Massa molar do CO2: {massa_molar} g/mol\")\nprint(f\"Mols em {massa_amostra} g: {mols}\")"
+      }
+    ],
+    "Geografia": [
+      {
+        "titulo": "Crescimento populacional",
+        "enunciado": "Uma cidade tinha 80000 habitantes em 2010 e 92000 em 2020. Calcule o crescimento absoluto e o crescimento percentual. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Absoluto = depois - antes. Percentual = absoluto / antes * 100.",
+        "resposta": "# entrada\npop_2010 = 80000\npop_2020 = 92000\n\n# processamento\nabsoluto = pop_2020 - pop_2010\npercentual = absoluto / pop_2010 * 100\n\n# saída\nprint(f\"Cresceu {absoluto} habitantes ({percentual:.0f}%)\")"
+      },
+      {
+        "titulo": "Fuso horário",
+        "enunciado": "O horário de Brasília é UTC-3 e o de Tóquio é UTC+9. Se são 15 horas em Brasília, que horas são em Tóquio? (use % 24 para voltar ao começo do dia). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "A diferença é 9 - (-3) = 12 horas. Some à hora de Brasília e use % 24.",
+        "resposta": "# entrada\nhora_brasilia = 15\nfuso_brasilia = -3\nfuso_toquio = 9\n\n# processamento\ndiferenca = fuso_toquio - fuso_brasilia\nhora_toquio = (hora_brasilia + diferenca) % 24\n\n# saída\nprint(f\"Em Tóquio são {hora_toquio} horas (do dia seguinte)\")"
+      },
+      {
+        "titulo": "Distância no mapa",
+        "enunciado": "Dois portos estão a 30 km de distância real. Em um mapa de escala 1:200000, qual deve ser a distância entre eles em centímetros? (1 km = 100000 cm). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Converta km para cm e divida pela escala.",
+        "resposta": "# entrada\ndistancia_km = 30\nescala = 200000\n\n# processamento\ndistancia_cm = distancia_km * 100000\nno_mapa = distancia_cm / escala\n\n# saída\nprint(f\"No mapa: {no_mapa} cm\")"
+      }
+    ],
+    "Filosofia": [
+      {
+        "titulo": "Tempo de fala no debate",
+        "enunciado": "Um debate dura 60 minutos. Abertura e encerramento ocupam 12 minutos no total, e o restante é dividido igualmente entre 3 oradores. Calcule o tempo de fala de cada um. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "(total - abertura_e_encerramento) / oradores",
+        "resposta": "# entrada\nduracao = 60\nabertura_encerramento = 12\noradores = 3\n\n# processamento\ntempo_por_orador = (duracao - abertura_encerramento) / oradores\n\n# saída\nprint(f\"Cada orador fala {tempo_por_orador:.0f} minutos\")"
+      },
+      {
+        "titulo": "Nota do ensaio",
+        "enunciado": "Um ensaio filosófico recebe notas de clareza (8), argumentação (7) e originalidade (9). A argumentação tem peso 2 e os outros critérios têm peso 1. Calcule a média ponderada. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Some as notas vezes os pesos e divida pela soma dos pesos (1 + 2 + 1).",
+        "resposta": "# entrada\nclareza = 8\nargumentacao = 7\noriginalidade = 9\n\n# processamento\nsoma = clareza * 1 + argumentacao * 2 + originalidade * 1\nmedia = soma / 4\n\n# saída\nprint(f\"Média ponderada: {media}\")"
+      },
+      {
+        "titulo": "Plano de leitura de um clássico",
+        "enunciado": "Um texto tem 12 capítulos. Você lê 2 capítulos por sessão e faz 3 sessões por semana. Calcule quantas sessões e quantas semanas serão necessárias. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "sessoes = capitulos / por_sessao e semanas = sessoes / sessoes_por_semana",
+        "resposta": "# entrada\ncapitulos = 12\npor_sessao = 2\nsessoes_por_semana = 3\n\n# processamento\nsessoes = capitulos / por_sessao\nsemanas = sessoes / sessoes_por_semana\n\n# saída\nprint(f\"{sessoes:.0f} sessões, ou {semanas:.0f} semanas\")"
+      }
+    ],
+    "Artes": [
+      {
+        "titulo": "Tinta para um mural",
+        "enunciado": "Um mural mede 4 m de largura por 3 m de altura. Cada litro de tinta rende 6 m². Calcule a área e quantos litros de tinta são necessários. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Área = largura * altura. Litros = área / rendimento.",
+        "resposta": "# entrada\nlargura = 4\naltura = 3\nrendimento = 6\n\n# processamento\narea = largura * altura\nlitros = area / rendimento\n\n# saída\nprint(f\"Área: {area} m²\")\nprint(f\"Tinta necessária: {litros:.0f} litros\")"
+      },
+      {
+        "titulo": "Mistura de cores",
+        "enunciado": "Você quer 500 ml de tinta verde misturando azul e amarelo na proporção de 3 partes de azul para 2 partes de amarelo. Calcule quantos ml de cada cor usar. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "O total tem 3 + 2 = 5 partes. Cada parte vale total / 5.",
+        "resposta": "# entrada\ntotal = 500\npartes_azul = 3\npartes_amarelo = 2\n\n# processamento\nvalor_da_parte = total / (partes_azul + partes_amarelo)\nazul = valor_da_parte * partes_azul\namarelo = valor_da_parte * partes_amarelo\n\n# saída\nprint(f\"Azul: {azul:.0f} ml\")\nprint(f\"Amarelo: {amarelo:.0f} ml\")"
+      },
+      {
+        "titulo": "Moldura de um quadro",
+        "enunciado": "Um quadro mede 50 cm por 70 cm e ganha uma moldura de 5 cm em cada lado. Calcule as medidas externas e a área ocupada só pela moldura. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "As medidas externas somam 2 vezes a espessura (cada lado). Área da moldura = área externa - área do quadro.",
+        "resposta": "# entrada\nlargura = 50\naltura = 70\nespessura = 5\n\n# processamento\nlargura_total = largura + 2 * espessura\naltura_total = altura + 2 * espessura\narea_moldura = largura_total * altura_total - largura * altura\n\n# saída\nprint(f\"Medidas externas: {largura_total} x {altura_total} cm\")\nprint(f\"Área da moldura: {area_moldura} cm²\")"
+      }
+    ],
+    "Música": [
+      {
+        "titulo": "Batidas de um trecho",
+        "enunciado": "Um trecho tem 8 compassos de 4 tempos cada. Calcule quantas batidas ele tem. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "batidas = compassos * tempos_por_compasso",
+        "resposta": "# entrada\ncompassos = 8\ntempos_por_compasso = 4\n\n# processamento\nbatidas = compassos * tempos_por_compasso\n\n# saída\nprint(f\"O trecho tem {batidas} batidas\")"
+      },
+      {
+        "titulo": "Duração do trecho",
+        "enunciado": "Esse trecho de 32 batidas é tocado a 120 bpm (batidas por minuto). Calcule quantos segundos ele dura. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "segundos = batidas * 60 / bpm",
+        "resposta": "# entrada\nbatidas = 32\nbpm = 120\n\n# processamento\nsegundos = batidas * 60 / bpm\n\n# saída\nprint(f\"Duração: {segundos:.0f} segundos\")"
+      },
+      {
+        "titulo": "Duração da música",
+        "enunciado": "Uma música tem 64 compassos de 4 tempos e é tocada a 120 bpm. Calcule a duração em minutos e segundos (use // e %). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Primeiro calcule os segundos totais. Depois, minutos = segundos // 60 e segundos que sobram = segundos % 60.",
+        "resposta": "# entrada\ncompassos = 64\ntempos_por_compasso = 4\nbpm = 120\n\n# processamento\nbatidas = compassos * tempos_por_compasso\ntotal_segundos = batidas * 60 // bpm\nminutos = total_segundos // 60\nsegundos = total_segundos % 60\n\n# saída\nprint(f\"Duração: {minutos} min {segundos} s\")"
+      }
+    ],
+    "Física": [
+      {
+        "titulo": "Tempo de viagem",
+        "enunciado": "Um carro percorre 240 km a 80 km/h. Calcule quanto tempo leva a viagem. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "tempo = distancia / velocidade",
+        "resposta": "# entrada\ndistancia = 240\nvelocidade = 80\n\n# processamento\ntempo = distancia / velocidade\n\n# saída\nprint(f\"Tempo de viagem: {tempo:.0f} horas\")"
+      },
+      {
+        "titulo": "Energia cinética",
+        "enunciado": "Um objeto de 2 kg se move a 3 m/s. Calcule a energia cinética (Ec = massa * velocidade² / 2). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Use velocidade ** 2 para o quadrado.",
+        "resposta": "# entrada\nmassa = 2\nvelocidade = 3\n\n# processamento\nenergia = massa * velocidade ** 2 / 2\n\n# saída\nprint(f\"Energia cinética: {energia:.0f} J\")"
+      },
+      {
+        "titulo": "Lançamento para cima",
+        "enunciado": "Uma bola é lançada para cima a 20 m/s. Com g = 10 m/s², calcule o tempo de subida (v0 / g) e a altura máxima (v0² / (2 * g)). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Guarde v0 e g em variáveis. A altura usa v0 ** 2 dividido por (2 * g).",
+        "resposta": "# entrada\nv0 = 20\ng = 10\n\n# processamento\ntempo_subida = v0 / g\naltura_maxima = v0 ** 2 / (2 * g)\n\n# saída\nprint(f\"Tempo de subida: {tempo_subida:.0f} s\")\nprint(f\"Altura máxima: {altura_maxima:.0f} m\")"
+      }
+    ]
   }
 }
