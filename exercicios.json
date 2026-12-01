@@ -1,203 +1,1011 @@
-{
-  "iteracao": {
+    {
+  "variaveis": {
     "Português": [
       {
-        "titulo": "Soletrando",
-        "enunciado": "Dada palavra = \"poesia\", use um for para mostrar cada letra em uma linha.",
-        "dica": "for letra in palavra: percorre o texto letra por letra.",
-        "resposta": "palavra = \"poesia\"\nfor letra in palavra:\n    print(letra)"
+        "titulo": "Ficha do livro",
+        "enunciado": "Crie as variáveis titulo, autor e ano com os dados de um livro que você conhece (ex.: Dom Casmurro, Machado de Assis, 1899) e mostre na tela a frase: Dom Casmurro, de Machado de Assis (1899).",
+        "dica": "Textos ficam entre aspas; números não. Use f\"...{variavel}...\" para juntar tudo no print.",
+        "resposta": "titulo = \"Dom Casmurro\"\nautor = \"Machado de Assis\"\nano = 1899\nprint(f\"{titulo}, de {autor} ({ano})\")"
       },
       {
-        "titulo": "Páginas lidas por dia",
-        "enunciado": "Você lê 20 páginas por dia durante 5 dias. Use um for e uma variável acumuladora para mostrar, a cada dia, o total de páginas já lidas.",
-        "dica": "Comece com total = 0 e, dentro do laço, faça total = total + 20. Use range(1, 6) para os dias.",
-        "resposta": "total = 0\nfor dia in range(1, 6):\n    total = total + 20\n    print(f\"Dia {dia}: {total} páginas lidas\")"
+        "titulo": "Meta de leitura",
+        "enunciado": "Você quer ler um livro de 200 páginas e já leu 40. Guarde esses valores em variáveis e calcule quantas páginas faltam.",
+        "dica": "Subtraia uma variável da outra e guarde o resultado em uma terceira variável.",
+        "resposta": "paginas_total = 200\npaginas_lidas = 40\nfaltam = paginas_total - paginas_lidas\nprint(f\"Faltam {faltam} páginas\")"
       },
       {
-        "titulo": "Revisão em rodadas",
-        "enunciado": "Você vai revisar um texto em 4 rodadas. Use um while com contador para mostrar: Rodada 1: releia o parágrafo (até a rodada 4).",
-        "dica": "Crie rodada = 1, repita enquanto rodada <= 4 e some 1 ao contador no fim de cada volta.",
-        "resposta": "rodada = 1\nwhile rodada <= 4:\n    print(f\"Rodada {rodada}: releia o parágrafo\")\n    rodada = rodada + 1"
+        "titulo": "Reescrevendo a redação",
+        "enunciado": "A nota de uma redação é 7.0. Depois da reescrita, ela ganhou 1.5 ponto. Mostre a nota antes e depois, usando a mesma variável.",
+        "dica": "Uma variável pode receber um novo valor calculado a partir do valor antigo: nota = nota + 1.5.",
+        "resposta": "nota = 7.0\nprint(f\"Nota antes: {nota}\")\nnota = nota + 1.5\nprint(f\"Nota depois: {nota}\")"
       }
     ],
     "História": [
       {
-        "titulo": "Primeiro Reinado",
-        "enunciado": "O Primeiro Reinado foi de 1822 a 1831. Use um for com range para mostrar todos os anos desse período, um por linha.",
-        "dica": "range(1822, 1832) vai de 1822 até 1831 (o final não entra).",
-        "resposta": "for ano in range(1822, 1832):\n    print(ano)"
+        "titulo": "Ficha do acontecimento",
+        "enunciado": "Crie variáveis para o evento, o ano e o local de um fato histórico (ex.: Proclamação da República, 1889, Rio de Janeiro) e mostre uma frase com todas as informações.",
+        "dica": "Use três variáveis: evento (texto), ano (número) e local (texto).",
+        "resposta": "evento = \"Proclamação da República\"\nano = 1889\nlocal = \"Rio de Janeiro\"\nprint(f\"{evento} aconteceu em {ano}, no {local}.\")"
       },
       {
-        "titulo": "Séculos em passos de 100",
-        "enunciado": "Mostre os anos de 1500 a 2000, de 100 em 100, cada um com o seu século (século = (ano - 1) // 100 + 1).",
-        "dica": "range(1500, 2001, 100): o terceiro valor é o passo.",
-        "resposta": "for ano in range(1500, 2001, 100):\n    print(f\"{ano}: século {(ano - 1) // 100 + 1}\")"
+        "titulo": "Quanto tempo se passou?",
+        "enunciado": "A Independência do Brasil foi em 1822. Guarde esse ano e o ano atual em variáveis e calcule quantos anos se passaram.",
+        "dica": "anos_passados = ano_atual - ano_evento",
+        "resposta": "ano_evento = 1822\nano_atual = 2026\nanos_passados = ano_atual - ano_evento\nprint(f\"Já se passaram {anos_passados} anos da Independência.\")"
       },
       {
-        "titulo": "Anos de eleição",
-        "enunciado": "As eleições presidenciais acontecem de 4 em 4 anos. Começando em 2026, use um while para mostrar os anos de eleição até 2038.",
-        "dica": "Crie ano = 2026, repita enquanto ano <= 2038 e some 4 a cada volta.",
-        "resposta": "ano = 2026\nwhile ano <= 2038:\n    print(f\"Eleição em {ano}\")\n    ano = ano + 4"
+        "titulo": "Duração de um período",
+        "enunciado": "A ditadura militar brasileira começou em 1964 e terminou em 1985. Guarde o início e o fim em variáveis e calcule a duração do período.",
+        "dica": "Crie inicio, fim e duracao. Depois mostre as três no print.",
+        "resposta": "inicio = 1964\nfim = 1985\nduracao = fim - inicio\nprint(f\"O período durou {duracao} anos ({inicio} a {fim}).\")"
+      }
+    ],
+    "Matemática": [
+      {
+        "titulo": "Área do retângulo",
+        "enunciado": "Um retângulo tem base 8 e altura 5. Guarde esses valores em variáveis e calcule a área.",
+        "dica": "Área = base * altura.",
+        "resposta": "base = 8\naltura = 5\narea = base * altura\nprint(f\"A área é {area}\")"
+      },
+      {
+        "titulo": "Média das notas",
+        "enunciado": "Guarde três notas (6, 8.5 e 7) em variáveis e calcule a média aritmética.",
+        "dica": "Some as três variáveis entre parênteses e divida por 3.",
+        "resposta": "n1 = 6\nn2 = 8.5\nn3 = 7\nmedia = (n1 + n2 + n3) / 3\nprint(f\"Média: {media:.2f}\")"
+      },
+      {
+        "titulo": "Trocando valores",
+        "enunciado": "Duas variáveis: a = 10 e b = 25. Troque os valores para que a fique com 25 e b com 10, sem perder nenhum.",
+        "dica": "Use uma variável auxiliar para guardar um dos valores enquanto troca.",
+        "resposta": "a = 10\nb = 25\nauxiliar = a\na = b\nb = auxiliar\nprint(f\"a = {a}, b = {b}\")"
+      }
+    ],
+    "Biologia": [
+      {
+        "titulo": "Calculando o IMC",
+        "enunciado": "Uma pessoa tem 68 kg e 1.70 m de altura. Guarde os valores em variáveis e calcule o IMC (peso dividido pela altura ao quadrado).",
+        "dica": "Em Python, altura ao quadrado é altura ** 2.",
+        "resposta": "peso = 68\naltura = 1.70\nimc = peso / altura ** 2\nprint(f\"IMC: {imc:.1f}\")"
+      },
+      {
+        "titulo": "Frequência cardíaca máxima",
+        "enunciado": "Uma fórmula simples estima a frequência cardíaca máxima como 220 menos a idade. Guarde a idade 17 em uma variável e calcule o resultado.",
+        "dica": "fc_maxima = 220 - idade",
+        "resposta": "idade = 17\nfc_maxima = 220 - idade\nprint(f\"Frequência cardíaca máxima estimada: {fc_maxima} bpm\")"
+      },
+      {
+        "titulo": "Crescimento de bactérias",
+        "enunciado": "Uma colônia começa com 100 bactérias e a população dobra a cada hora. Usando só a variável populacao, mostre o valor inicial e depois de 3 horas.",
+        "dica": "Atualize a variável 3 vezes: populacao = populacao * 2.",
+        "resposta": "populacao = 100\nprint(f\"Hora 0: {populacao}\")\npopulacao = populacao * 2\nprint(f\"Hora 1: {populacao}\")\npopulacao = populacao * 2\nprint(f\"Hora 2: {populacao}\")\npopulacao = populacao * 2\nprint(f\"Hora 3: {populacao}\")"
+      }
+    ],
+    "Geografia": [
+      {
+        "titulo": "Densidade demográfica",
+        "enunciado": "Uma cidade tem 120000 habitantes em uma área de 60 km². Guarde os valores em variáveis e calcule a densidade demográfica (habitantes por km²).",
+        "dica": "densidade = populacao / area",
+        "resposta": "populacao = 120000\narea = 60\ndensidade = populacao / area\nprint(f\"Densidade: {densidade} hab/km²\")"
+      },
+      {
+        "titulo": "Distância no mapa",
+        "enunciado": "Em um mapa de escala 1:500000, dois pontos estão a 4 cm um do outro. Guarde a distância e a escala em variáveis e calcule a distância real em km (1 km = 100000 cm).",
+        "dica": "distancia_real_cm = distancia_mapa * escala. Depois divida por 100000.",
+        "resposta": "distancia_mapa = 4\nescala = 500000\ndistancia_real_cm = distancia_mapa * escala\ndistancia_real_km = distancia_real_cm / 100000\nprint(f\"Distância real: {distancia_real_km} km\")"
+      },
+      {
+        "titulo": "Graus Celsius para Fahrenheit",
+        "enunciado": "A temperatura em uma cidade é 30 °C. Converta para Fahrenheit usando a fórmula F = C * 9/5 + 32.",
+        "dica": "Guarde a temperatura em Celsius em uma variável e o resultado em outra.",
+        "resposta": "celsius = 30\nfahrenheit = celsius * 9 / 5 + 32\nprint(f\"{celsius} °C = {fahrenheit} °F\")"
+      }
+    ],
+    "Filosofia": [
+      {
+        "titulo": "Quem disse?",
+        "enunciado": "Guarde em variáveis o nome de um pensador e uma frase dele (ex.: Descartes e \"Penso, logo existo\") e mostre: Descartes disse: \"Penso, logo existo\".",
+        "dica": "Para usar aspas dentro do texto, envolva o texto com aspas simples: f'{pensador} disse: \"{frase}\"'.",
+        "resposta": "pensador = \"Descartes\"\nfrase = \"Penso, logo existo\"\nprint(f'{pensador} disse: \"{frase}\"')"
+      },
+      {
+        "titulo": "Premissas e conclusão",
+        "enunciado": "Crie variáveis para as premissas e a conclusão do argumento clássico: Todo ser humano é mortal / Sócrates é humano / Logo, Sócrates é mortal. Crie também uma variável argumento_valido com True ou False e mostre tudo.",
+        "dica": "True e False (sem aspas) são valores booleanos.",
+        "resposta": "premissa1 = \"Todo ser humano é mortal\"\npremissa2 = \"Sócrates é humano\"\nconclusao = \"Sócrates é mortal\"\nargumento_valido = True\nprint(premissa1)\nprint(premissa2)\nprint(f\"Logo: {conclusao}\")\nprint(f\"Argumento válido? {argumento_valido}\")"
+      },
+      {
+        "titulo": "Mudando de posição",
+        "enunciado": "Guarde a sua posição em um debate (ex.: \"concordo\") em uma variável. Depois do debate, mude o valor para \"discordo\". Mostre a posição antes e depois, e também o tipo da variável com type().",
+        "dica": "O tipo de uma variável aparece com print(type(posicao)).",
+        "resposta": "posicao = \"concordo\"\nprint(f\"Antes do debate: {posicao}\")\nposicao = \"discordo\"\nprint(f\"Depois do debate: {posicao}\")\nprint(type(posicao))"
+      }
+    ],
+    "Artes": [
+      {
+        "titulo": "Ficha da obra",
+        "enunciado": "Guarde em variáveis o nome de uma obra, o artista e o ano (ex.: Abaporu, Tarsila do Amaral, 1928) e mostre uma frase com os dados.",
+        "dica": "obra e artista são textos; ano é número.",
+        "resposta": "obra = \"Abaporu\"\nartista = \"Tarsila do Amaral\"\nano = 1928\nprint(f\"{obra}, de {artista}, {ano}\")"
+      },
+      {
+        "titulo": "Tamanho da tela",
+        "enunciado": "Uma tela de pintura mede 60 cm de largura por 40 cm de altura. Calcule a área da tela em cm².",
+        "dica": "area = largura * altura",
+        "resposta": "largura = 60\naltura = 40\narea = largura * altura\nprint(f\"Área da tela: {area} cm²\")"
+      },
+      {
+        "titulo": "Invertendo as cores",
+        "enunciado": "Seu desenho tem cor_fundo = \"branco\" e cor_traco = \"preto\". Inverta as cores usando as mesmas variáveis e mostre o resultado.",
+        "dica": "Em Python dá para trocar duas variáveis de uma vez: x, y = y, x.",
+        "resposta": "cor_fundo = \"branco\"\ncor_traco = \"preto\"\ncor_fundo, cor_traco = cor_traco, cor_fundo\nprint(f\"Fundo: {cor_fundo} | Traço: {cor_traco}\")"
+      }
+    ],
+    "Música": [
+      {
+        "titulo": "Ficha da música",
+        "enunciado": "Guarde em variáveis o nome de uma música, o compositor e o andamento em bpm (ex.: Asa Branca, Luiz Gonzaga, 90) e mostre uma frase com os dados.",
+        "dica": "bpm é um número; nome e compositor são textos.",
+        "resposta": "musica = \"Asa Branca\"\ncompositor = \"Luiz Gonzaga\"\nbpm = 90\nprint(f\"{musica}, de {compositor}, a {bpm} bpm\")"
+      },
+      {
+        "titulo": "Duração de uma batida",
+        "enunciado": "Um andamento de 120 bpm significa 120 batidas por minuto. Guarde o bpm em uma variável e calcule quantos segundos dura cada batida.",
+        "dica": "duracao = 60 / bpm",
+        "resposta": "bpm = 120\nduracao = 60 / bpm\nprint(f\"Cada batida dura {duracao} segundos\")"
+      },
+      {
+        "titulo": "Transposição",
+        "enunciado": "No padrão MIDI, o Dó central é o número 60. Guarde esse valor em uma variável e transponha a nota 2 semitons acima (um tom). Mostre a nota original e a transposta.",
+        "dica": "Crie uma variável semitons = 2 e some à nota.",
+        "resposta": "nota = 60\nsemitons = 2\nnota_transposta = nota + semitons\nprint(f\"Original: {nota} | Transposta: {nota_transposta}\")"
+      }
+    ],
+    "Química": [
+      {
+        "titulo": "Ficha da substância",
+        "enunciado": "Guarde em variáveis o nome, a fórmula e a massa molar aproximada da água (H2O, 18 g/mol) e mostre uma frase com os dados.",
+        "dica": "massa_molar é um número; nome e formula são textos.",
+        "resposta": "nome = \"Água\"\nformula = \"H2O\"\nmassa_molar = 18\nprint(f\"{nome} ({formula}): {massa_molar} g/mol\")"
+      },
+      {
+        "titulo": "Número de mols",
+        "enunciado": "Você tem 36 g de água, cuja massa molar é 18 g/mol. Calcule o número de mols (n = massa / massa molar).",
+        "dica": "Guarde massa e massa_molar em variáveis e o resultado em n.",
+        "resposta": "massa = 36\nmassa_molar = 18\nn = massa / massa_molar\nprint(f\"Número de mols: {n}\")"
+      },
+      {
+        "titulo": "Densidade",
+        "enunciado": "Um bloco de metal tem massa de 54 g e volume de 20 cm³. Calcule a densidade (massa dividida pelo volume).",
+        "dica": "densidade = massa / volume",
+        "resposta": "massa = 54\nvolume = 20\ndensidade = massa / volume\nprint(f\"Densidade: {densidade} g/cm³\")"
+      }
+    ],
+    "Física": [
+      {
+        "titulo": "Velocidade média",
+        "enunciado": "Um carro percorre 150 km em 2 horas. Guarde a distância e o tempo em variáveis e calcule a velocidade média.",
+        "dica": "velocidade = distancia / tempo",
+        "resposta": "distancia = 150\ntempo = 2\nvelocidade = distancia / tempo\nprint(f\"Velocidade média: {velocidade} km/h\")"
+      },
+      {
+        "titulo": "Segunda lei de Newton",
+        "enunciado": "Um objeto de 10 kg recebe uma aceleração de 3 m/s². Calcule a força (F = m * a).",
+        "dica": "Guarde massa e aceleracao em variáveis e o resultado em forca.",
+        "resposta": "massa = 10\naceleracao = 3\nforca = massa * aceleracao\nprint(f\"Força: {forca} N\")"
+      },
+      {
+        "titulo": "Queda livre",
+        "enunciado": "Um objeto cai por 3 segundos. Com g = 9.8 m/s², calcule a velocidade final (v = g * t) e a altura percorrida (h = g * t² / 2).",
+        "dica": "Crie as variáveis g e t. Use t ** 2 para o quadrado.",
+        "resposta": "g = 9.8\nt = 3\nvelocidade = g * t\naltura = g * t ** 2 / 2\nprint(f\"Velocidade: {velocidade:.1f} m/s\")\nprint(f\"Altura: {altura:.1f} m\")"
+      }
+    ]
+  },
+  "algoritmos": {
+    "Português": [
+      {
+        "titulo": "Plano de leitura",
+        "enunciado": "Um livro tem 240 páginas e você quer terminá-lo em 8 dias. Escreva um algoritmo que calcule quantas páginas ler por dia. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Na entrada ficam os dados (paginas e dias). No processamento, uma divisão. Na saída, o print.",
+        "resposta": "# entrada\npaginas = 240\ndias = 8\n\n# processamento\npor_dia = paginas / dias\n\n# saída\nprint(f\"Leia {por_dia:.0f} páginas por dia\")"
+      },
+      {
+        "titulo": "Nota final da redação",
+        "enunciado": "Uma redação é avaliada em dois critérios: conteúdo (nota 8, peso 60%) e gramática (nota 6, peso 40%). Calcule a nota final, que é a média ponderada. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Multiplique cada nota pelo seu peso (0.6 e 0.4) e some os resultados.",
+        "resposta": "# entrada\nnota_conteudo = 8\nnota_gramatica = 6\npeso_conteudo = 0.6\npeso_gramatica = 0.4\n\n# processamento\nnota_final = nota_conteudo * peso_conteudo + nota_gramatica * peso_gramatica\n\n# saída\nprint(f\"Nota final: {nota_final:.1f}\")"
+      },
+      {
+        "titulo": "Tempo de leitura",
+        "enunciado": "Um livro tem 52500 palavras e você lê 150 palavras por minuto. Calcule quantas horas e quantos minutos levará para ler tudo (use // para a divisão inteira e % para o resto). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Primeiro calcule o total de minutos. Depois, horas = minutos // 60 e minutos que sobram = minutos % 60.",
+        "resposta": "# entrada\npalavras = 52500\npalavras_por_minuto = 150\n\n# processamento\ntotal_minutos = palavras / palavras_por_minuto\nhoras = int(total_minutos) // 60\nminutos = int(total_minutos) % 60\n\n# saída\nprint(f\"Tempo de leitura: {horas} h e {minutos} min\")"
+      }
+    ],
+    "História": [
+      {
+        "titulo": "Duração do Império do Brasil",
+        "enunciado": "O Império do Brasil começou em 1822 e terminou em 1889. Calcule quantos anos ele durou. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "duracao = fim - inicio",
+        "resposta": "# entrada\ninicio = 1822\nfim = 1889\n\n# processamento\nduracao = fim - inicio\n\n# saída\nprint(f\"O Império durou {duracao} anos\")"
+      },
+      {
+        "titulo": "Século de um acontecimento",
+        "enunciado": "A Independência do Brasil aconteceu em 1822. Descubra em que século isso ocorreu (os anos 1801 a 1900 são o século 19). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "século = (ano - 1) // 100 + 1. O // faz a divisão e descarta a parte decimal.",
+        "resposta": "# entrada\nano = 1822\n\n# processamento\nseculo = (ano - 1) // 100 + 1\n\n# saída\nprint(f\"{ano} pertence ao século {seculo}\")"
+      },
+      {
+        "titulo": "Linha do tempo",
+        "enunciado": "Considere três marcos: 1500 (chegada dos portugueses), 1822 (Independência) e 1889 (Proclamação da República). Calcule os intervalos entre eles e o total, de 1500 a 1889. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Guarde os três anos em variáveis e calcule cada intervalo em uma variável própria.",
+        "resposta": "# entrada\nchegada = 1500\nindependencia = 1822\nrepublica = 1889\n\n# processamento\nintervalo1 = independencia - chegada\nintervalo2 = republica - independencia\ntotal = republica - chegada\n\n# saída\nprint(f\"Da chegada à Independência: {intervalo1} anos\")\nprint(f\"Da Independência à República: {intervalo2} anos\")\nprint(f\"Total: {total} anos\")"
+      }
+    ],
+    "Matemática": [
+      {
+        "titulo": "Perímetro e área",
+        "enunciado": "Um terreno retangular mede 12 m de base e 5 m de altura. Calcule o perímetro e a área. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Perímetro = 2 * (base + altura). Área = base * altura.",
+        "resposta": "# entrada\nbase = 12\naltura = 5\n\n# processamento\nperimetro = 2 * (base + altura)\narea = base * altura\n\n# saída\nprint(f\"Perímetro: {perimetro} m\")\nprint(f\"Área: {area} m²\")"
+      },
+      {
+        "titulo": "Desconto na compra",
+        "enunciado": "Um livro custa R$ 80 e tem 15% de desconto. Calcule o valor do desconto e o preço final. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "desconto = preco * 0.15 e preco_final = preco - desconto.",
+        "resposta": "# entrada\npreco = 80\npercentual = 15\n\n# processamento\ndesconto = preco * percentual / 100\npreco_final = preco - desconto\n\n# saída\nprint(f\"Desconto: R$ {desconto:.2f}\")\nprint(f\"Preço final: R$ {preco_final:.2f}\")"
+      },
+      {
+        "titulo": "Hipotenusa",
+        "enunciado": "Um triângulo retângulo tem catetos 3 e 4. Calcule a hipotenusa com o teorema de Pitágoras. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "hipotenusa = (cateto1 ** 2 + cateto2 ** 2) ** 0.5. Elevar a 0.5 é tirar a raiz quadrada.",
+        "resposta": "# entrada\ncateto1 = 3\ncateto2 = 4\n\n# processamento\nhipotenusa = (cateto1 ** 2 + cateto2 ** 2) ** 0.5\n\n# saída\nprint(f\"Hipotenusa: {hipotenusa}\")"
+      }
+    ],
+    "Biologia": [
+      {
+        "titulo": "Taxa de germinação",
+        "enunciado": "Em um experimento, 200 sementes foram plantadas e 156 germinaram. Calcule a taxa de germinação em porcentagem. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "taxa = germinadas / plantadas * 100",
+        "resposta": "# entrada\nplantadas = 200\ngerminadas = 156\n\n# processamento\ntaxa = germinadas / plantadas * 100\n\n# saída\nprint(f\"Taxa de germinação: {taxa:.0f}%\")"
+      },
+      {
+        "titulo": "Crescimento de uma população",
+        "enunciado": "Uma população tem 500 indivíduos e cresce 10% ao ano. Calcule o tamanho dela depois de 1 ano e depois de 2 anos. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Para crescer 10%, multiplique por 1.10. O valor do segundo ano parte do valor do primeiro.",
+        "resposta": "# entrada\npopulacao = 500\ntaxa = 0.10\n\n# processamento\nano1 = populacao * (1 + taxa)\nano2 = ano1 * (1 + taxa)\n\n# saída\nprint(f\"Depois de 1 ano: {ano1:.0f}\")\nprint(f\"Depois de 2 anos: {ano2:.0f}\")"
+      },
+      {
+        "titulo": "Regra dos 10%",
+        "enunciado": "Em uma cadeia alimentar, a regra dos 10% (uma simplificação dos livros) diz que só 10% da energia passa de um nível para o seguinte. Se os produtores têm 10000 kJ, calcule a energia que chega aos consumidores primários e aos secundários. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Multiplique por 0.10 uma vez para o primeiro nível e outra vez para o segundo.",
+        "resposta": "# entrada\nprodutores = 10000\nfracao = 0.10\n\n# processamento\nprimarios = produtores * fracao\nsecundarios = primarios * fracao\n\n# saída\nprint(f\"Consumidores primários: {primarios:.0f} kJ\")\nprint(f\"Consumidores secundários: {secundarios:.0f} kJ\")"
+      }
+    ],
+    "Química": [
+      {
+        "titulo": "Concentração comum",
+        "enunciado": "Foram dissolvidos 20 g de sal em água até completar 0,5 L de solução. Calcule a concentração comum em g/L. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "concentracao = massa / volume",
+        "resposta": "# entrada\nmassa = 20\nvolume = 0.5\n\n# processamento\nconcentracao = massa / volume\n\n# saída\nprint(f\"Concentração: {concentracao} g/L\")"
+      },
+      {
+        "titulo": "Diluição",
+        "enunciado": "Você tem 0,1 L de uma solução de 2 mol/L e acrescenta água até 0,5 L. Calcule a nova concentração (C1 * V1 = C2 * V2). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "c2 = c1 * v1 / v2",
+        "resposta": "# entrada\nc1 = 2\nv1 = 0.1\nv2 = 0.5\n\n# processamento\nc2 = c1 * v1 / v2\n\n# saída\nprint(f\"Nova concentração: {c2} mol/L\")"
+      },
+      {
+        "titulo": "Massa molar do CO2",
+        "enunciado": "O carbono (C) tem massa atômica 12 e o oxigênio (O) tem 16. Calcule a massa molar do CO2 e quantos mols há em 88 g dessa substância. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "O CO2 tem 1 carbono e 2 oxigênios. Depois, mols = massa / massa_molar.",
+        "resposta": "# entrada\nmassa_c = 12\nmassa_o = 16\nmassa_amostra = 88\n\n# processamento\nmassa_molar = massa_c + 2 * massa_o\nmols = massa_amostra / massa_molar\n\n# saída\nprint(f\"Massa molar do CO2: {massa_molar} g/mol\")\nprint(f\"Mols em {massa_amostra} g: {mols}\")"
+      }
+    ],
+    "Geografia": [
+      {
+        "titulo": "Crescimento populacional",
+        "enunciado": "Uma cidade tinha 80000 habitantes em 2010 e 92000 em 2020. Calcule o crescimento absoluto e o crescimento percentual. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Absoluto = depois - antes. Percentual = absoluto / antes * 100.",
+        "resposta": "# entrada\npop_2010 = 80000\npop_2020 = 92000\n\n# processamento\nabsoluto = pop_2020 - pop_2010\npercentual = absoluto / pop_2010 * 100\n\n# saída\nprint(f\"Cresceu {absoluto} habitantes ({percentual:.0f}%)\")"
+      },
+      {
+        "titulo": "Fuso horário",
+        "enunciado": "O horário de Brasília é UTC-3 e o de Tóquio é UTC+9. Se são 15 horas em Brasília, que horas são em Tóquio? (use % 24 para voltar ao começo do dia). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "A diferença é 9 - (-3) = 12 horas. Some à hora de Brasília e use % 24.",
+        "resposta": "# entrada\nhora_brasilia = 15\nfuso_brasilia = -3\nfuso_toquio = 9\n\n# processamento\ndiferenca = fuso_toquio - fuso_brasilia\nhora_toquio = (hora_brasilia + diferenca) % 24\n\n# saída\nprint(f\"Em Tóquio são {hora_toquio} horas (do dia seguinte)\")"
+      },
+      {
+        "titulo": "Distância no mapa",
+        "enunciado": "Dois portos estão a 30 km de distância real. Em um mapa de escala 1:200000, qual deve ser a distância entre eles em centímetros? (1 km = 100000 cm). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Converta km para cm e divida pela escala.",
+        "resposta": "# entrada\ndistancia_km = 30\nescala = 200000\n\n# processamento\ndistancia_cm = distancia_km * 100000\nno_mapa = distancia_cm / escala\n\n# saída\nprint(f\"No mapa: {no_mapa} cm\")"
+      }
+    ],
+    "Filosofia": [
+      {
+        "titulo": "Tempo de fala no debate",
+        "enunciado": "Um debate dura 60 minutos. Abertura e encerramento ocupam 12 minutos no total, e o restante é dividido igualmente entre 3 oradores. Calcule o tempo de fala de cada um. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "(total - abertura_e_encerramento) / oradores",
+        "resposta": "# entrada\nduracao = 60\nabertura_encerramento = 12\noradores = 3\n\n# processamento\ntempo_por_orador = (duracao - abertura_encerramento) / oradores\n\n# saída\nprint(f\"Cada orador fala {tempo_por_orador:.0f} minutos\")"
+      },
+      {
+        "titulo": "Nota do ensaio",
+        "enunciado": "Um ensaio filosófico recebe notas de clareza (8), argumentação (7) e originalidade (9). A argumentação tem peso 2 e os outros critérios têm peso 1. Calcule a média ponderada. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Some as notas vezes os pesos e divida pela soma dos pesos (1 + 2 + 1).",
+        "resposta": "# entrada\nclareza = 8\nargumentacao = 7\noriginalidade = 9\n\n# processamento\nsoma = clareza * 1 + argumentacao * 2 + originalidade * 1\nmedia = soma / 4\n\n# saída\nprint(f\"Média ponderada: {media}\")"
+      },
+      {
+        "titulo": "Plano de leitura de um clássico",
+        "enunciado": "Um texto tem 12 capítulos. Você lê 2 capítulos por sessão e faz 3 sessões por semana. Calcule quantas sessões e quantas semanas serão necessárias. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "sessoes = capitulos / por_sessao e semanas = sessoes / sessoes_por_semana",
+        "resposta": "# entrada\ncapitulos = 12\npor_sessao = 2\nsessoes_por_semana = 3\n\n# processamento\nsessoes = capitulos / por_sessao\nsemanas = sessoes / sessoes_por_semana\n\n# saída\nprint(f\"{sessoes:.0f} sessões, ou {semanas:.0f} semanas\")"
+      }
+    ],
+    "Artes": [
+      {
+        "titulo": "Tinta para um mural",
+        "enunciado": "Um mural mede 4 m de largura por 3 m de altura. Cada litro de tinta rende 6 m². Calcule a área e quantos litros de tinta são necessários. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Área = largura * altura. Litros = área / rendimento.",
+        "resposta": "# entrada\nlargura = 4\naltura = 3\nrendimento = 6\n\n# processamento\narea = largura * altura\nlitros = area / rendimento\n\n# saída\nprint(f\"Área: {area} m²\")\nprint(f\"Tinta necessária: {litros:.0f} litros\")"
+      },
+      {
+        "titulo": "Mistura de cores",
+        "enunciado": "Você quer 500 ml de tinta verde misturando azul e amarelo na proporção de 3 partes de azul para 2 partes de amarelo. Calcule quantos ml de cada cor usar. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "O total tem 3 + 2 = 5 partes. Cada parte vale total / 5.",
+        "resposta": "# entrada\ntotal = 500\npartes_azul = 3\npartes_amarelo = 2\n\n# processamento\nvalor_da_parte = total / (partes_azul + partes_amarelo)\nazul = valor_da_parte * partes_azul\namarelo = valor_da_parte * partes_amarelo\n\n# saída\nprint(f\"Azul: {azul:.0f} ml\")\nprint(f\"Amarelo: {amarelo:.0f} ml\")"
+      },
+      {
+        "titulo": "Moldura de um quadro",
+        "enunciado": "Um quadro mede 50 cm por 70 cm e ganha uma moldura de 5 cm em cada lado. Calcule as medidas externas e a área ocupada só pela moldura. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "As medidas externas somam 2 vezes a espessura (cada lado). Área da moldura = área externa - área do quadro.",
+        "resposta": "# entrada\nlargura = 50\naltura = 70\nespessura = 5\n\n# processamento\nlargura_total = largura + 2 * espessura\naltura_total = altura + 2 * espessura\narea_moldura = largura_total * altura_total - largura * altura\n\n# saída\nprint(f\"Medidas externas: {largura_total} x {altura_total} cm\")\nprint(f\"Área da moldura: {area_moldura} cm²\")"
+      }
+    ],
+    "Música": [
+      {
+        "titulo": "Batidas de um trecho",
+        "enunciado": "Um trecho tem 8 compassos de 4 tempos cada. Calcule quantas batidas ele tem. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "batidas = compassos * tempos_por_compasso",
+        "resposta": "# entrada\ncompassos = 8\ntempos_por_compasso = 4\n\n# processamento\nbatidas = compassos * tempos_por_compasso\n\n# saída\nprint(f\"O trecho tem {batidas} batidas\")"
+      },
+      {
+        "titulo": "Duração do trecho",
+        "enunciado": "Esse trecho de 32 batidas é tocado a 120 bpm (batidas por minuto). Calcule quantos segundos ele dura. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "segundos = batidas * 60 / bpm",
+        "resposta": "# entrada\nbatidas = 32\nbpm = 120\n\n# processamento\nsegundos = batidas * 60 / bpm\n\n# saída\nprint(f\"Duração: {segundos:.0f} segundos\")"
+      },
+      {
+        "titulo": "Duração da música",
+        "enunciado": "Uma música tem 64 compassos de 4 tempos e é tocada a 120 bpm. Calcule a duração em minutos e segundos (use // e %). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Primeiro calcule os segundos totais. Depois, minutos = segundos // 60 e segundos que sobram = segundos % 60.",
+        "resposta": "# entrada\ncompassos = 64\ntempos_por_compasso = 4\nbpm = 120\n\n# processamento\nbatidas = compassos * tempos_por_compasso\ntotal_segundos = batidas * 60 // bpm\nminutos = total_segundos // 60\nsegundos = total_segundos % 60\n\n# saída\nprint(f\"Duração: {minutos} min {segundos} s\")"
+      }
+    ],
+    "Física": [
+      {
+        "titulo": "Tempo de viagem",
+        "enunciado": "Um carro percorre 240 km a 80 km/h. Calcule quanto tempo leva a viagem. Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "tempo = distancia / velocidade",
+        "resposta": "# entrada\ndistancia = 240\nvelocidade = 80\n\n# processamento\ntempo = distancia / velocidade\n\n# saída\nprint(f\"Tempo de viagem: {tempo:.0f} horas\")"
+      },
+      {
+        "titulo": "Energia cinética",
+        "enunciado": "Um objeto de 2 kg se move a 3 m/s. Calcule a energia cinética (Ec = massa * velocidade² / 2). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Use velocidade ** 2 para o quadrado.",
+        "resposta": "# entrada\nmassa = 2\nvelocidade = 3\n\n# processamento\nenergia = massa * velocidade ** 2 / 2\n\n# saída\nprint(f\"Energia cinética: {energia:.0f} J\")"
+      },
+      {
+        "titulo": "Lançamento para cima",
+        "enunciado": "Uma bola é lançada para cima a 20 m/s. Com g = 10 m/s², calcule o tempo de subida (v0 / g) e a altura máxima (v0² / (2 * g)). Organize o código em três partes comentadas: entrada, processamento e saída.",
+        "dica": "Guarde v0 e g em variáveis. A altura usa v0 ** 2 dividido por (2 * g).",
+        "resposta": "# entrada\nv0 = 20\ng = 10\n\n# processamento\ntempo_subida = v0 / g\naltura_maxima = v0 ** 2 / (2 * g)\n\n# saída\nprint(f\"Tempo de subida: {tempo_subida:.0f} s\")\nprint(f\"Altura máxima: {altura_maxima:.0f} m\")"
+      }
+    ]
+  },
+  "strings": {
+    "Português": [
+      {
+        "titulo": "Maiúsculas e iniciais",
+        "enunciado": "O título de um livro está em minúsculas: titulo = \"dom casmurro\". Mostre o título todo em MAIÚSCULAS e, em outra linha, com a primeira letra de cada palavra maiúscula.",
+        "dica": "Os métodos são .upper() e .title().",
+        "resposta": "titulo = \"dom casmurro\"\nprint(titulo.upper())\nprint(titulo.title())"
+      },
+      {
+        "titulo": "Letras e palavras",
+        "enunciado": "Dada a frase \"A língua é um organismo vivo\", mostre quantos caracteres ela tem (contando espaços) e quantas palavras (dica: palavras = espaços + 1).",
+        "dica": "len(frase) conta os caracteres e frase.count(\" \") conta os espaços.",
+        "resposta": "frase = \"A língua é um organismo vivo\"\ncaracteres = len(frase)\npalavras = frase.count(\" \") + 1\nprint(f\"{caracteres} caracteres e {palavras} palavras\")"
+      },
+      {
+        "titulo": "Limpando uma frase",
+        "enunciado": "A frase digitada veio com espaços sobrando e sem formatação: \"  o professor chegou cedo  \". Retire os espaços das pontas, deixe a primeira letra maiúscula e acrescente um ponto final.",
+        "dica": "Encadeie os métodos .strip() e .capitalize() e some o \".\" no fim.",
+        "resposta": "texto = \"  o professor chegou cedo  \"\nlimpo = texto.strip().capitalize() + \".\"\nprint(limpo)"
+      }
+    ],
+    "Filosofia": [
+      {
+        "titulo": "Citação formatada",
+        "enunciado": "Guarde pensador = \"sócrates\" e frase = \"só sei que nada sei\". Mostre no formato: Sócrates: \"Só sei que nada sei.\" (nome com iniciais maiúsculas, frase com a primeira letra maiúscula e ponto final).",
+        "dica": "Use pensador.title() e frase.capitalize(). Para as aspas dentro do texto, envolva-o com aspas simples.",
+        "resposta": "pensador = \"sócrates\"\nfrase = \"só sei que nada sei\"\nprint(f'{pensador.title()}: \"{frase.capitalize()}.\"')"
+      },
+      {
+        "titulo": "Nome em pedaços",
+        "enunciado": "Dado nome = \"Immanuel Kant\", mostre o tamanho do nome (com o espaço), o primeiro nome e o sobrenome, usando fatiamento.",
+        "dica": "nome[0:8] pega do índice 0 até o 7. O sobrenome começa no índice 9: nome[9:].",
+        "resposta": "nome = \"Immanuel Kant\"\nprint(f\"Tamanho: {len(nome)}\")\nprint(f\"Primeiro nome: {nome[0:8]}\")\nprint(f\"Sobrenome: {nome[9:]}\")"
+      },
+      {
+        "titulo": "Montando um argumento",
+        "enunciado": "Guarde premissa = \"todo homem é mortal\" e conclusao = \"sócrates é mortal\". Monte o texto \"todo homem é mortal. Logo, sócrates é mortal.\" juntando as partes, mostre-o em MAIÚSCULAS e mostre quantos caracteres ele tem.",
+        "dica": "Junte com + (ou f-string), depois use .upper() e len().",
+        "resposta": "premissa = \"todo homem é mortal\"\nconclusao = \"sócrates é mortal\"\nargumento = premissa + \". Logo, \" + conclusao + \".\"\nprint(argumento.upper())\nprint(len(argumento))"
+      }
+    ],
+    "História": [
+      {
+        "titulo": "Ficha de personagem",
+        "enunciado": "O nome está em minúsculas: nome = \"getúlio vargas\". Mostre \"Personagem: Getúlio Vargas\" e, em outra linha, quantas letras o nome tem (contando o espaço).",
+        "dica": "Use nome.title() e len(nome).",
+        "resposta": "nome = \"getúlio vargas\"\nprint(f\"Personagem: {nome.title()}\")\nprint(f\"Tamanho do nome: {len(nome)}\")"
+      },
+      {
+        "titulo": "Quebrando uma data",
+        "enunciado": "A Independência do Brasil foi em \"07/09/1822\". Usando fatiamento, mostre o dia, o mês e o ano separados.",
+        "dica": "data[0:2] é o dia, data[3:5] é o mês e data[6:10] é o ano.",
+        "resposta": "data = \"07/09/1822\"\ndia = data[0:2]\nmes = data[3:5]\nano = data[6:10]\nprint(f\"Dia {dia}, mês {mes}, ano {ano}\")"
+      },
+      {
+        "titulo": "Completando uma data",
+        "enunciado": "Dada a frase texto = \"A Proclamação da República ocorreu em 1889.\", troque \"1889\" por \"15 de novembro de 1889\" e mostre a nova frase.",
+        "dica": "texto.replace(\"1889\", \"15 de novembro de 1889\")",
+        "resposta": "texto = \"A Proclamação da República ocorreu em 1889.\"\nnovo = texto.replace(\"1889\", \"15 de novembro de 1889\")\nprint(novo)"
+      }
+    ],
+    "Matemática": [
+      {
+        "titulo": "Expressão e resultado",
+        "enunciado": "Guarde expressao = \"2 + 3\" (um texto) e calcule o resultado separadamente. Mostre: Expressão: 2 + 3 = 5 (dica: str(5) transforma o número em texto).",
+        "dica": "Junte os textos com +: \"Expressão: \" + expressao + \" = \" + str(resultado).",
+        "resposta": "expressao = \"2 + 3\"\nresultado = 2 + 3\nprint(\"Expressão: \" + expressao + \" = \" + str(resultado))"
+      },
+      {
+        "titulo": "Contando símbolos",
+        "enunciado": "Dada expressao = \"(3 + 4) * (2 + 5)\", mostre quantos caracteres ela tem e quantos parênteses de abertura \"(\" ela contém.",
+        "dica": "len(expressao) e expressao.count(\"(\")",
+        "resposta": "expressao = \"(3 + 4) * (2 + 5)\"\nprint(f\"Caracteres: {len(expressao)}\")\nprint(f\"Parênteses de abertura: {expressao.count('(')}\")"
+      },
+      {
+        "titulo": "Dígitos de um número",
+        "enunciado": "Transforme numero = 123456 em texto e mostre quantos dígitos ele tem, o primeiro dígito e o último (dica: texto[-1] é o último caractere).",
+        "dica": "texto = str(numero). Depois use len(texto), texto[0] e texto[-1].",
+        "resposta": "numero = 123456\ntexto = str(numero)\nprint(f\"{len(texto)} dígitos, começa com {texto[0]} e termina com {texto[-1]}\")"
+      }
+    ],
+    "Biologia": [
+      {
+        "titulo": "Nome científico",
+        "enunciado": "Guarde genero = \"homo\" e especie = \"sapiens\". Mostre o nome científico no formato correto: gênero com inicial maiúscula e espécie em minúsculas (Homo sapiens).",
+        "dica": "genero.capitalize() + \" \" + especie",
+        "resposta": "genero = \"homo\"\nespecie = \"sapiens\"\nprint(genero.capitalize() + \" \" + especie)"
+      },
+      {
+        "titulo": "Contando bases do DNA",
+        "enunciado": "Dada a sequência dna = \"ATGCGTACGA\", mostre o tamanho dela e quantas vezes aparece cada base: A, T, G e C.",
+        "dica": "dna.count(\"A\") conta as bases A. Repita para T, G e C.",
+        "resposta": "dna = \"ATGCGTACGA\"\nprint(f\"Tamanho: {len(dna)}\")\nprint(f\"A: {dna.count('A')}\")\nprint(f\"T: {dna.count('T')}\")\nprint(f\"G: {dna.count('G')}\")\nprint(f\"C: {dna.count('C')}\")"
+      },
+      {
+        "titulo": "Do DNA para o RNA",
+        "enunciado": "Na transcrição (versão simplificada), o RNA tem U no lugar de T. Dada dna = \"ATGCTA\", mostre a sequência de RNA.",
+        "dica": "dna.replace(\"T\", \"U\")",
+        "resposta": "dna = \"ATGCTA\"\nrna = dna.replace(\"T\", \"U\")\nprint(rna)"
+      }
+    ],
+    "Química": [
+      {
+        "titulo": "Elemento e símbolo",
+        "enunciado": "Guarde elemento = \"ferro\" e simbolo = \"fe\". Mostre no formato Ferro (Fe).",
+        "dica": "Use .capitalize() nos dois textos e junte com f-string.",
+        "resposta": "elemento = \"ferro\"\nsimbolo = \"fe\"\nprint(f\"{elemento.capitalize()} ({simbolo.capitalize()})\")"
+      },
+      {
+        "titulo": "Fórmula com subscrito",
+        "enunciado": "Fórmulas químicas usam números pequenos embaixo. Dada formula = \"H2SO4\", troque \"2\" por \"₂\" e \"4\" por \"₄\" e mostre o resultado (H₂SO₄).",
+        "dica": "Encadeie dois .replace(): formula.replace(\"2\", \"₂\").replace(\"4\", \"₄\")",
+        "resposta": "formula = \"H2SO4\"\nbonita = formula.replace(\"2\", \"₂\").replace(\"4\", \"₄\")\nprint(bonita)"
+      },
+      {
+        "titulo": "Equação em texto",
+        "enunciado": "Guarde reagentes = \"2H2 + O2\" e produtos = \"2H2O\". Monte a equação com uma seta no meio (2H2 + O2 -> 2H2O) e mostre-a junto com o número de caracteres dela.",
+        "dica": "Junte: reagentes + \" -> \" + produtos. Depois use len().",
+        "resposta": "reagentes = \"2H2 + O2\"\nprodutos = \"2H2O\"\nequacao = reagentes + \" -> \" + produtos\nprint(equacao)\nprint(len(equacao))"
+      }
+    ],
+    "Geografia": [
+      {
+        "titulo": "Cidade e estado",
+        "enunciado": "Guarde cidade = \"são paulo\" e estado = \"sp\". Mostre no formato São Paulo - SP.",
+        "dica": "cidade.title() e estado.upper()",
+        "resposta": "cidade = \"são paulo\"\nestado = \"sp\"\nprint(f\"{cidade.title()} - {estado.upper()}\")"
+      },
+      {
+        "titulo": "Partes de um CEP",
+        "enunciado": "Um CEP tem 5 dígitos, um hífen e 3 dígitos. Dado cep = \"70040-010\", mostre a região (os 5 primeiros dígitos) e o sufixo (os 3 últimos).",
+        "dica": "cep[0:5] e cep[6:9]",
+        "resposta": "cep = \"70040-010\"\nregiao = cep[0:5]\nsufixo = cep[6:9]\nprint(f\"Região: {regiao}, sufixo: {sufixo}\")"
+      },
+      {
+        "titulo": "Sigla do país",
+        "enunciado": "Dado pais = \"brasil\", crie uma sigla com as 3 primeiras letras em maiúsculas e mostre: BRASIL (BRA).",
+        "dica": "pais[0:3].upper() é a sigla e pais.upper() é o nome em maiúsculas.",
+        "resposta": "pais = \"brasil\"\nsigla = pais[0:3].upper()\nprint(f\"{pais.upper()} ({sigla})\")"
+      }
+    ],
+    "Artes": [
+      {
+        "titulo": "Legenda de uma obra",
+        "enunciado": "Guarde obra = \"as duas fridas\", artista = \"frida kahlo\" e ano = 1939. Mostre a legenda: As Duas Fridas, Frida Kahlo, 1939.",
+        "dica": "Use .title() no nome da obra e no do artista, e junte tudo em uma f-string.",
+        "resposta": "obra = \"as duas fridas\"\nartista = \"frida kahlo\"\nano = 1939\nprint(f\"{obra.title()}, {artista.title()}, {ano}\")"
+      },
+      {
+        "titulo": "Título centralizado",
+        "enunciado": "Guarde titulo = \"Noite estrelada\" e mostre-o em MAIÚSCULAS, centralizado em 30 posições e preenchido com hífens (dica: .center(30, \"-\")).",
+        "dica": "titulo.upper().center(30, \"-\")",
+        "resposta": "titulo = \"Noite estrelada\"\nprint(titulo.upper().center(30, \"-\"))"
+      },
+      {
+        "titulo": "Paleta de cores",
+        "enunciado": "Dada cores = \"vermelho, azul, amarelo\", mostre quantas cores há (vírgulas + 1) e a lista com \" | \" no lugar de \", \".",
+        "dica": "cores.count(\",\") + 1 e cores.replace(\", \", \" | \")",
+        "resposta": "cores = \"vermelho, azul, amarelo\"\nquantidade = cores.count(\",\") + 1\nprint(f\"{quantidade} cores\")\nprint(cores.replace(\", \", \" | \"))"
+      }
+    ],
+    "Música": [
+      {
+        "titulo": "Montando uma cifra",
+        "enunciado": "Guarde raiz = \"g\", tipo = \"7\" e baixo = \"b\". Monte a cifra do acorde com baixo: G7/B.",
+        "dica": "raiz.upper() + tipo + \"/\" + baixo.upper()",
+        "resposta": "raiz = \"g\"\ntipo = \"7\"\nbaixo = \"b\"\ncifra = raiz.upper() + tipo + \"/\" + baixo.upper()\nprint(cifra)"
+      },
+      {
+        "titulo": "Título da música",
+        "enunciado": "Guarde titulo = \"garota de ipanema\". Mostre o título com iniciais maiúsculas e, em outra linha, quantos caracteres ele tem.",
+        "dica": "titulo.title() e len(titulo)",
+        "resposta": "titulo = \"garota de ipanema\"\nprint(titulo.title())\nprint(len(titulo))"
+      },
+      {
+        "titulo": "Progressão de acordes",
+        "enunciado": "Dada progressao = \"C-Am-F-G\", mostre quantos acordes ela tem (hífens + 1) e a progressão com \" | \" no lugar de \"-\".",
+        "dica": "progressao.count(\"-\") + 1 e progressao.replace(\"-\", \" | \")",
+        "resposta": "progressao = \"C-Am-F-G\"\nacordes = progressao.count(\"-\") + 1\nprint(f\"{acordes} acordes\")\nprint(progressao.replace(\"-\", \" | \"))"
+      }
+    ],
+    "Física": [
+      {
+        "titulo": "Grandeza com unidade",
+        "enunciado": "Guarde grandeza = \"velocidade\", valor = 20 e unidade = \"m/s\". Mostre no formato Velocidade: 20 m/s.",
+        "dica": "grandeza.capitalize() e uma f-string com {valor} e {unidade}.",
+        "resposta": "grandeza = \"velocidade\"\nvalor = 20\nunidade = \"m/s\"\nprint(f\"{grandeza.capitalize()}: {valor} {unidade}\")"
+      },
+      {
+        "titulo": "Fórmula com símbolo",
+        "enunciado": "Dada formula = \"F = m * a\", troque o \"*\" pelo símbolo \"×\" e mostre o resultado, junto com o número de caracteres da fórmula original.",
+        "dica": "formula.replace(\"*\", \"×\") e len(formula)",
+        "resposta": "formula = \"F = m * a\"\nprint(formula.replace(\"*\", \"×\"))\nprint(len(formula))"
+      },
+      {
+        "titulo": "Notação científica",
+        "enunciado": "A velocidade da luz é 300000000 m/s. Transforme o número em texto e mostre em notação científica no formato 3 x 10^8 (o primeiro dígito e o expoente, que é o número de dígitos menos 1).",
+        "dica": "texto = str(numero). Primeiro dígito: texto[0]. Expoente: len(texto) - 1.",
+        "resposta": "numero = 300000000\ntexto = str(numero)\nprint(f\"{texto[0]} x 10^{len(texto) - 1}\")"
+      }
+    ]
+  },
+  "funcao": {
+    "Português": [
+      {
+        "titulo": "Função que saúda",
+        "enunciado": "Crie uma função saudar(nome) que devolve o texto \"Olá, <nome>!\". Chame-a para \"Ana\" e para \"Beatriz\" e mostre os resultados.",
+        "dica": "def saudar(nome): e, dentro, return \"Olá, \" + nome + \"!\"",
+        "resposta": "def saudar(nome):\n    return \"Olá, \" + nome + \"!\"\n\nprint(saudar(\"Ana\"))\nprint(saudar(\"Beatriz\"))"
+      },
+      {
+        "titulo": "Contando palavras",
+        "enunciado": "Crie uma função contar_palavras(frase) que devolve o número de palavras (espaços + 1). Use-a na frase \"A língua é um organismo vivo\".",
+        "dica": "return frase.count(\" \") + 1",
+        "resposta": "def contar_palavras(frase):\n    return frase.count(\" \") + 1\n\nprint(contar_palavras(\"A língua é um organismo vivo\"))"
+      },
+      {
+        "titulo": "Nota final com pesos",
+        "enunciado": "Crie uma função nota_final(conteudo, gramatica) que devolve a média ponderada com peso 0.6 para o conteúdo e 0.4 para a gramática. Mostre o resultado para (8, 6) e para (9, 7) com uma casa decimal.",
+        "dica": "return conteudo * 0.6 + gramatica * 0.4",
+        "resposta": "def nota_final(conteudo, gramatica):\n    return conteudo * 0.6 + gramatica * 0.4\n\nprint(f\"{nota_final(8, 6):.1f}\")\nprint(f\"{nota_final(9, 7):.1f}\")"
+      }
+    ],
+    "Filosofia": [
+      {
+        "titulo": "Função de citação",
+        "enunciado": "Crie uma função citar(pensador, frase) que devolve o texto no formato: Descartes: \"Penso, logo existo\". Use-a com esses valores.",
+        "dica": "Use uma f-string com aspas simples por fora: f'{pensador}: \"{frase}\"'.",
+        "resposta": "def citar(pensador, frase):\n    return f'{pensador}: \"{frase}\"'\n\nprint(citar(\"Descartes\", \"Penso, logo existo\"))"
+      },
+      {
+        "titulo": "Montando argumentos",
+        "enunciado": "Crie uma função argumento(p1, p2, conclusao) que junta as partes no formato: <p1>. <p2>. Logo, <conclusao>. Use com: \"Todo ser humano é mortal\", \"Sócrates é humano\" e \"Sócrates é mortal\".",
+        "dica": "return p1 + \". \" + p2 + \". Logo, \" + conclusao + \".\"",
+        "resposta": "def argumento(p1, p2, conclusao):\n    return p1 + \". \" + p2 + \". Logo, \" + conclusao + \".\"\n\nprint(argumento(\"Todo ser humano é mortal\", \"Sócrates é humano\", \"Sócrates é mortal\"))"
+      },
+      {
+        "titulo": "Tempo de fala no debate",
+        "enunciado": "Crie uma função tempo_por_orador(duracao, reservado, oradores) que devolve o tempo de fala de cada um, descontado o tempo reservado. Mostre para (60, 12, 3) e para (90, 18, 4).",
+        "dica": "return (duracao - reservado) / oradores",
+        "resposta": "def tempo_por_orador(duracao, reservado, oradores):\n    return (duracao - reservado) / oradores\n\nprint(f\"{tempo_por_orador(60, 12, 3):.0f} minutos\")\nprint(f\"{tempo_por_orador(90, 18, 4):.0f} minutos\")"
+      }
+    ],
+    "História": [
+      {
+        "titulo": "Anos desde um fato",
+        "enunciado": "Crie uma função anos_desde(ano, ano_atual) que devolve quantos anos se passaram. Mostre para a Independência (1822) com ano atual 2026.",
+        "dica": "return ano_atual - ano",
+        "resposta": "def anos_desde(ano, ano_atual):\n    return ano_atual - ano\n\nprint(anos_desde(1822, 2026))"
+      },
+      {
+        "titulo": "Século de um ano",
+        "enunciado": "Crie uma função seculo(ano) que devolve o século. Mostre os séculos de 1500, 1822 e 1889.",
+        "dica": "return (ano - 1) // 100 + 1",
+        "resposta": "def seculo(ano):\n    return (ano - 1) // 100 + 1\n\nprint(seculo(1500))\nprint(seculo(1822))\nprint(seculo(1889))"
+      },
+      {
+        "titulo": "Descrevendo um marco",
+        "enunciado": "Crie uma função descrever(evento, ano, ano_atual) que devolve o texto: <evento> (<ano>): há <N> anos. Use com (\"Independência\", 1822, 2026) e (\"República\", 1889, 2026).",
+        "dica": "Calcule ano_atual - ano dentro da f-string.",
+        "resposta": "def descrever(evento, ano, ano_atual):\n    return f\"{evento} ({ano}): há {ano_atual - ano} anos\"\n\nprint(descrever(\"Independência\", 1822, 2026))\nprint(descrever(\"República\", 1889, 2026))"
+      }
+    ],
+    "Matemática": [
+      {
+        "titulo": "Área do retângulo",
+        "enunciado": "Crie uma função area_retangulo(base, altura) que devolve a área. Mostre para (8, 5) e para (12, 5).",
+        "dica": "return base * altura",
+        "resposta": "def area_retangulo(base, altura):\n    return base * altura\n\nprint(area_retangulo(8, 5))\nprint(area_retangulo(12, 5))"
+      },
+      {
+        "titulo": "Média de três notas",
+        "enunciado": "Crie uma função media(a, b, c) que devolve a média aritmética. Mostre a média de (6, 8.5, 7) com 2 casas decimais.",
+        "dica": "return (a + b + c) / 3",
+        "resposta": "def media(a, b, c):\n    return (a + b + c) / 3\n\nprint(f\"{media(6, 8.5, 7):.2f}\")"
+      },
+      {
+        "titulo": "Hipotenusa",
+        "enunciado": "Crie uma função hipotenusa(c1, c2) que devolve a hipotenusa de um triângulo retângulo. Mostre para os catetos (3, 4) e (5, 12).",
+        "dica": "return (c1 ** 2 + c2 ** 2) ** 0.5",
+        "resposta": "def hipotenusa(c1, c2):\n    return (c1 ** 2 + c2 ** 2) ** 0.5\n\nprint(hipotenusa(3, 4))\nprint(hipotenusa(5, 12))"
+      }
+    ],
+    "Biologia": [
+      {
+        "titulo": "Calculando o IMC",
+        "enunciado": "Crie uma função imc(peso, altura) que devolve o IMC (peso dividido pela altura ao quadrado). Mostre para (68, 1.70) e (55, 1.60) com 1 casa decimal.",
+        "dica": "return peso / altura ** 2",
+        "resposta": "def imc(peso, altura):\n    return peso / altura ** 2\n\nprint(f\"{imc(68, 1.70):.1f}\")\nprint(f\"{imc(55, 1.60):.1f}\")"
+      },
+      {
+        "titulo": "Frequência cardíaca máxima",
+        "enunciado": "Crie uma função fc_maxima(idade) que devolve 220 menos a idade (estimativa simples). Mostre para 17 e para 40 anos.",
+        "dica": "return 220 - idade",
+        "resposta": "def fc_maxima(idade):\n    return 220 - idade\n\nprint(fc_maxima(17))\nprint(fc_maxima(40))"
+      },
+      {
+        "titulo": "Crescimento de uma população",
+        "enunciado": "Crie uma função crescer(populacao, taxa, anos) que devolve a população depois de alguns anos de crescimento a uma taxa fixa por ano (populacao * (1 + taxa) ** anos). Mostre para (500, 0.10, 2), sem casas decimais.",
+        "dica": "Defina os três parâmetros e devolva populacao * (1 + taxa) ** anos.",
+        "resposta": "def crescer(populacao, taxa, anos):\n    return populacao * (1 + taxa) ** anos\n\nprint(f\"{crescer(500, 0.10, 2):.0f}\")"
+      }
+    ],
+    "Química": [
+      {
+        "titulo": "Número de mols",
+        "enunciado": "Crie uma função mols(massa, massa_molar) que devolve o número de mols. Mostre para (36, 18) e para (9, 18).",
+        "dica": "return massa / massa_molar",
+        "resposta": "def mols(massa, massa_molar):\n    return massa / massa_molar\n\nprint(mols(36, 18))\nprint(mols(9, 18))"
+      },
+      {
+        "titulo": "Densidade",
+        "enunciado": "Crie uma função densidade(massa, volume) que devolve a densidade. Mostre para (54, 20) e para (78, 10).",
+        "dica": "return massa / volume",
+        "resposta": "def densidade(massa, volume):\n    return massa / volume\n\nprint(densidade(54, 20))\nprint(densidade(78, 10))"
+      },
+      {
+        "titulo": "Diluição",
+        "enunciado": "Crie uma função diluir(c1, v1, v2) que devolve a nova concentração (c1 * v1 / v2). Mostre para (2, 0.1, 0.5) e para (1, 0.2, 1).",
+        "dica": "return c1 * v1 / v2",
+        "resposta": "def diluir(c1, v1, v2):\n    return c1 * v1 / v2\n\nprint(diluir(2, 0.1, 0.5))\nprint(diluir(1, 0.2, 1))"
+      }
+    ],
+    "Geografia": [
+      {
+        "titulo": "Densidade demográfica",
+        "enunciado": "Crie uma função densidade(populacao, area) que devolve habitantes por km². Mostre para (120000, 60) e para (90000, 30).",
+        "dica": "return populacao / area",
+        "resposta": "def densidade(populacao, area):\n    return populacao / area\n\nprint(densidade(120000, 60))\nprint(densidade(90000, 30))"
+      },
+      {
+        "titulo": "Celsius para Fahrenheit",
+        "enunciado": "Crie uma função para_fahrenheit(c) que converte a temperatura (F = C * 9 / 5 + 32). Mostre para 30 e para 0.",
+        "dica": "return c * 9 / 5 + 32",
+        "resposta": "def para_fahrenheit(c):\n    return c * 9 / 5 + 32\n\nprint(para_fahrenheit(30))\nprint(para_fahrenheit(0))"
+      },
+      {
+        "titulo": "Distância real em um mapa",
+        "enunciado": "Crie uma função distancia_real_km(cm_no_mapa, escala) que devolve a distância real em km (1 km = 100000 cm). Mostre para (4, 500000) e para (6, 250000).",
+        "dica": "return cm_no_mapa * escala / 100000",
+        "resposta": "def distancia_real_km(cm_no_mapa, escala):\n    return cm_no_mapa * escala / 100000\n\nprint(distancia_real_km(4, 500000))\nprint(distancia_real_km(6, 250000))"
+      }
+    ],
+    "Artes": [
+      {
+        "titulo": "Área da tela",
+        "enunciado": "Crie uma função area_tela(largura, altura) que devolve a área em cm². Mostre para (60, 40).",
+        "dica": "return largura * altura",
+        "resposta": "def area_tela(largura, altura):\n    return largura * altura\n\nprint(area_tela(60, 40))"
+      },
+      {
+        "titulo": "Área da moldura",
+        "enunciado": "Crie uma função area_moldura(largura, altura, espessura) que devolve a área ocupada só pela moldura (área externa menos a área do quadro). Mostre para (50, 70, 5).",
+        "dica": "A medida externa é largura + 2 * espessura (e o mesmo para a altura).",
+        "resposta": "def area_moldura(largura, altura, espessura):\n    externa = (largura + 2 * espessura) * (altura + 2 * espessura)\n    return externa - largura * altura\n\nprint(area_moldura(50, 70, 5))"
+      },
+      {
+        "titulo": "Legenda de obra",
+        "enunciado": "Crie uma função legenda(obra, artista, ano) que devolve o texto no formato: Obra, Artista, ano (com iniciais maiúsculas na obra e no artista). Use com (\"as duas fridas\", \"frida kahlo\", 1939) e (\"noite estrelada\", \"vincent van gogh\", 1889).",
+        "dica": "Use .title() dentro da f-string.",
+        "resposta": "def legenda(obra, artista, ano):\n    return f\"{obra.title()}, {artista.title()}, {ano}\"\n\nprint(legenda(\"as duas fridas\", \"frida kahlo\", 1939))\nprint(legenda(\"noite estrelada\", \"vincent van gogh\", 1889))"
+      }
+    ],
+    "Música": [
+      {
+        "titulo": "Duração de uma batida",
+        "enunciado": "Crie uma função duracao_batida(bpm) que devolve quantos segundos dura cada batida. Mostre para 60, 120 e 90 (esta com 2 casas decimais).",
+        "dica": "return 60 / bpm",
+        "resposta": "def duracao_batida(bpm):\n    return 60 / bpm\n\nprint(duracao_batida(60))\nprint(duracao_batida(120))\nprint(f\"{duracao_batida(90):.2f}\")"
+      },
+      {
+        "titulo": "Transposição",
+        "enunciado": "No padrão MIDI, o Dó central é 60. Crie uma função transpor(nota, semitons) que devolve a nota transposta. Mostre a transposição de 60 para 2 semitons acima e para 3 semitons abaixo.",
+        "dica": "Para descer, use um valor negativo: transpor(60, -3).",
+        "resposta": "def transpor(nota, semitons):\n    return nota + semitons\n\nprint(transpor(60, 2))\nprint(transpor(60, -3))"
+      },
+      {
+        "titulo": "Cifra com baixo",
+        "enunciado": "Crie uma função cifra(raiz, tipo, baixo) que devolve a cifra com baixo, como G7/B. Mostre para (\"c\", \"\", \"e\") e para (\"g\", \"7\", \"b\").",
+        "dica": "return raiz.upper() + tipo + \"/\" + baixo.upper()",
+        "resposta": "def cifra(raiz, tipo, baixo):\n    return raiz.upper() + tipo + \"/\" + baixo.upper()\n\nprint(cifra(\"c\", \"\", \"e\"))\nprint(cifra(\"g\", \"7\", \"b\"))"
+      }
+    ],
+    "Física": [
+      {
+        "titulo": "Velocidade média",
+        "enunciado": "Crie uma função velocidade(distancia, tempo) que devolve a velocidade média. Mostre para (150, 2) e para (240, 3).",
+        "dica": "return distancia / tempo",
+        "resposta": "def velocidade(distancia, tempo):\n    return distancia / tempo\n\nprint(velocidade(150, 2))\nprint(velocidade(240, 3))"
+      },
+      {
+        "titulo": "Energia cinética",
+        "enunciado": "Crie uma função energia_cinetica(m, v) que devolve m * v ** 2 / 2. Mostre para (2, 3) e para (10, 5).",
+        "dica": "return m * v ** 2 / 2",
+        "resposta": "def energia_cinetica(m, v):\n    return m * v ** 2 / 2\n\nprint(energia_cinetica(2, 3))\nprint(energia_cinetica(10, 5))"
+      },
+      {
+        "titulo": "Queda livre",
+        "enunciado": "Crie uma função altura_queda(t, g) que devolve a altura percorrida em queda livre (g * t ** 2 / 2). Mostre para (3, 9.8) com 1 casa decimal e para (2, 10).",
+        "dica": "return g * t ** 2 / 2",
+        "resposta": "def altura_queda(t, g):\n    return g * t ** 2 / 2\n\nprint(f\"{altura_queda(3, 9.8):.1f}\")\nprint(altura_queda(2, 10))"
+      }
+    ]
+  },
+  "iteracao": {
+    "Português": [
+      {
+        "titulo": "Numerando as páginas",
+        "enunciado": "Use um for com range para mostrar \"Página 1\", \"Página 2\" até \"Página 5\", uma por linha.",
+        "dica": "range(1, 6) começa em 1 e para antes do 6.",
+        "resposta": "for pagina in range(1, 6):\n    print(f\"Página {pagina}\")"
+      },
+      {
+        "titulo": "Páginas lidas por dia",
+        "enunciado": "Você lê 20 páginas por dia durante 7 dias. Com um acumulador, mostre ao fim de cada dia o total lido: \"Dia 1: 20\", \"Dia 2: 40\" e assim por diante.",
+        "dica": "Comece com total = 0 e, dentro do for, faça total = total + 20.",
+        "resposta": "total = 0\nfor dia in range(1, 8):\n    total = total + 20\n    print(f\"Dia {dia}: {total}\")"
+      },
+      {
+        "titulo": "Letra por letra",
+        "enunciado": "Dada palavra = \"língua\", mostre cada letra em uma linha e, no fim, quantas letras ela tem, contando com uma variável acumuladora (sem usar len).",
+        "dica": "Um for pode percorrer um texto: for letra in palavra. A cada volta, some 1 ao contador.",
+        "resposta": "palavra = \"língua\"\ncontador = 0\nfor letra in palavra:\n    print(letra)\n    contador = contador + 1\nprint(f\"Total: {contador} letras\")"
+      }
+    ],
+    "Filosofia": [
+      {
+        "titulo": "Repetindo a pergunta",
+        "enunciado": "Mostre a pergunta \"O que é a verdade?\" 3 vezes usando um for.",
+        "dica": "for i in range(3): repete 3 vezes.",
+        "resposta": "for i in range(3):\n    print(\"O que é a verdade?\")"
+      },
+      {
+        "titulo": "Rodadas de debate",
+        "enunciado": "Um debate tem 4 rodadas de 5 minutos. Mostre, ao fim de cada rodada, o tempo total acumulado: \"Rodada 1: 5 minutos\", \"Rodada 2: 10 minutos\"...",
+        "dica": "Use um acumulador: total = total + 5 dentro do for.",
+        "resposta": "total = 0\nfor rodada in range(1, 5):\n    total = total + 5\n    print(f\"Rodada {rodada}: {total} minutos\")"
+      },
+      {
+        "titulo": "Contagem regressiva",
+        "enunciado": "Um orador tem 5 minutos. Com um while, mostre \"5 min restantes\", \"4 min restantes\" até \"1 min restantes\" e, no fim, \"Tempo esgotado\".",
+        "dica": "Repita enquanto tempo > 0 e diminua 1 a cada volta: tempo = tempo - 1.",
+        "resposta": "tempo = 5\nwhile tempo > 0:\n    print(f\"{tempo} min restantes\")\n    tempo = tempo - 1\nprint(\"Tempo esgotado\")"
+      }
+    ],
+    "História": [
+      {
+        "titulo": "Década a década",
+        "enunciado": "Mostre os anos de 1500 a 1590, de 10 em 10, um por linha.",
+        "dica": "O terceiro número do range é o passo: range(1500, 1600, 10).",
+        "resposta": "for ano in range(1500, 1600, 10):\n    print(ano)"
+      },
+      {
+        "titulo": "Anos de Independência",
+        "enunciado": "Mostre, de 1822 a 1830, quantos anos se passaram desde a Independência, no formato \"1822: 0 anos\", \"1823: 1 anos\"...",
+        "dica": "range(1822, 1831) e a conta ano - 1822.",
+        "resposta": "for ano in range(1822, 1831):\n    print(f\"{ano}: {ano - 1822} anos\")"
+      },
+      {
+        "titulo": "Quantas décadas?",
+        "enunciado": "Começando em 1822 e somando 10 anos por vez, com um while, descubra quantas somas são necessárias até o ano passar de 1900. Mostre a quantidade de somas e o ano alcançado.",
+        "dica": "Repita enquanto ano < 1900: some 10 ao ano e 1 ao contador.",
+        "resposta": "ano = 1822\nsomas = 0\nwhile ano < 1900:\n    ano = ano + 10\n    somas = somas + 1\nprint(f\"{somas} somas, chegando a {ano}\")"
       }
     ],
     "Matemática": [
       {
         "titulo": "Tabuada do 7",
-        "enunciado": "Use um for para mostrar a tabuada do 7, de 7 x 1 até 7 x 10.",
-        "dica": "for i in range(1, 11): e dentro use {7 * i} na f-string.",
-        "resposta": "for i in range(1, 11):\n    print(f\"7 x {i} = {7 * i}\")"
+        "enunciado": "Mostre a tabuada do 7, de 7 x 1 a 7 x 10, uma linha para cada conta, no formato \"7 x 1 = 7\".",
+        "dica": "range(1, 11) e uma f-string com {7 * n}.",
+        "resposta": "for n in range(1, 11):\n    print(f\"7 x {n} = {7 * n}\")"
       },
       {
         "titulo": "Soma de 1 a 100",
-        "enunciado": "Calcule a soma de todos os números de 1 a 100 usando um for e um acumulador.",
-        "dica": "soma = 0 antes do laço; dentro, soma = soma + n. Mostre só no final, fora do laço.",
-        "resposta": "soma = 0\nfor n in range(1, 101):\n    soma = soma + n\nprint(f\"Soma: {soma}\")"
+        "enunciado": "Calcule a soma de todos os números de 1 a 100 com um acumulador e mostre o resultado.",
+        "dica": "total = 0 e, dentro do for, total = total + n. Lembre que range(1, 101) vai até 100.",
+        "resposta": "total = 0\nfor n in range(1, 101):\n    total = total + n\nprint(total)"
       },
       {
-        "titulo": "Fatorial",
-        "enunciado": "Calcule o fatorial de 5 (5 x 4 x 3 x 2 x 1) usando um while.",
-        "dica": "Comece com resultado = 1. Enquanto n > 1, multiplique resultado por n e diminua n em 1.",
-        "resposta": "n = 5\nresultado = 1\nwhile n > 1:\n    resultado = resultado * n\n    n = n - 1\nprint(f\"Fatorial: {resultado}\")"
+        "titulo": "Fatorial de 6",
+        "enunciado": "Calcule o fatorial de 6 (6 x 5 x 4 x 3 x 2 x 1) com um for e mostre o resultado.",
+        "dica": "Comece com resultado = 1 e multiplique: resultado = resultado * n, de 1 a 6.",
+        "resposta": "resultado = 1\nfor n in range(1, 7):\n    resultado = resultado * n\nprint(resultado)"
       }
     ],
     "Biologia": [
       {
-        "titulo": "Crescimento de bactérias",
-        "enunciado": "Uma colônia começa com 100 bactérias e dobra a cada hora. Use um for para mostrar a população da hora 0 até a hora 5.",
-        "dica": "Mostre a população e depois dobre: populacao = populacao * 2.",
-        "resposta": "populacao = 100\nfor hora in range(0, 6):\n    print(f\"Hora {hora}: {populacao}\")\n    populacao = populacao * 2"
+        "titulo": "Bactérias que dobram",
+        "enunciado": "Uma colônia começa com 100 bactérias e dobra a cada hora. Mostre a população ao fim de cada uma das 5 primeiras horas.",
+        "dica": "populacao = populacao * 2 dentro do for.",
+        "resposta": "populacao = 100\nfor hora in range(1, 6):\n    populacao = populacao * 2\n    print(f\"Hora {hora}: {populacao}\")"
       },
       {
-        "titulo": "Lendo o DNA",
-        "enunciado": "Dada dna = \"ATGCGT\", mostre cada base com sua posição (começando em 1), usando range(len(dna)).",
-        "dica": "dna[i] pega a base no índice i; a posição é i + 1.",
-        "resposta": "dna = \"ATGCGT\"\nfor i in range(len(dna)):\n    print(f\"Posição {i + 1}: {dna[i]}\")"
+        "titulo": "Crescimento de 10% ao ano",
+        "enunciado": "Uma população de 500 indivíduos cresce 10% ao ano. Mostre o tamanho dela ao fim de cada um dos 3 primeiros anos, sem casas decimais.",
+        "dica": "Multiplique por 1.10 a cada volta e use :.0f na f-string.",
+        "resposta": "populacao = 500\nfor ano in range(1, 4):\n    populacao = populacao * 1.10\n    print(f\"Ano {ano}: {populacao:.0f}\")"
       },
       {
-        "titulo": "Meia-vida de um medicamento",
-        "enunciado": "Uma pessoa toma 80 mg de um medicamento e a quantidade no corpo cai pela metade a cada hora. Use um while para mostrar a dose a cada hora enquanto ela for maior que 5 mg e, no fim, quantas horas se passaram.",
-        "dica": "Dentro do laço: mostre, divida a dose por 2 e some 1 ao contador de horas.",
-        "resposta": "dose = 80\nhoras = 0\nwhile dose > 5:\n    print(f\"Hora {horas}: {dose} mg\")\n    dose = dose / 2\n    horas = horas + 1\nprint(f\"Após {horas} horas, restam {dose} mg\")"
-      }
-    ],
-    "Geografia": [
-      {
-        "titulo": "Crescimento de uma cidade",
-        "enunciado": "Uma cidade tem 100000 habitantes e cresce 2% ao ano. Use um for para mostrar a população nos próximos 5 anos, sem casas decimais.",
-        "dica": "Multiplique por 1.02 a cada volta e use :.0f no print.",
-        "resposta": "populacao = 100000\nfor ano in range(1, 6):\n    populacao = populacao * 1.02\n    print(f\"Ano {ano}: {populacao:.0f} habitantes\")"
-      },
-      {
-        "titulo": "Tabela de fusos",
-        "enunciado": "Quando são 12 horas em UTC, que horas são nos fusos de -3 a +3? Use um for e % 24 para voltar ao começo do dia.",
-        "dica": "range(-3, 4) vai de -3 até 3. Hora local = (12 + fuso) % 24.",
-        "resposta": "for fuso in range(-3, 4):\n    print(f\"UTC{fuso:+}: {(12 + fuso) % 24}h\")"
-      },
-      {
-        "titulo": "Temperatura e altitude",
-        "enunciado": "A cada 100 m de altitude, a temperatura cai 0,6 °C. Partindo de 30 °C no nível do mar, mostre a temperatura de 0 a 1000 m, de 200 em 200 m.",
-        "dica": "temperatura = 30 - altitude / 100 * 0.6",
-        "resposta": "for altitude in range(0, 1001, 200):\n    temperatura = 30 - altitude / 100 * 0.6\n    print(f\"{altitude} m: {temperatura:.1f} °C\")"
-      }
-    ],
-    "Filosofia": [
-      {
-        "titulo": "Eterno retorno",
-        "enunciado": "Mostre 3 vezes a frase \"Penso, logo existo\", numerando cada repetição.",
-        "dica": "for i in range(1, 4): repete 3 vezes.",
-        "resposta": "for i in range(1, 4):\n    print(f\"{i}: Penso, logo existo\")"
-      },
-      {
-        "titulo": "Plano de leitura",
-        "enunciado": "Um texto tem 12 capítulos e você lê 2 por dia. Use um while para mostrar, a cada dia, quantos capítulos já leu, até terminar.",
-        "dica": "Repita enquanto lidos < 12; some 2 aos capítulos lidos e 1 aos dias.",
-        "resposta": "lidos = 0\ndias = 0\nwhile lidos < 12:\n    lidos = lidos + 2\n    dias = dias + 1\n    print(f\"Dia {dias}: {lidos} capítulos lidos\")"
-      },
-      {
-        "titulo": "Dúvida em cadeia",
-        "enunciado": "Suponha que cada resposta gere 2 novas perguntas. Começando com 1 pergunta, mostre quantas perguntas existem ao fim de cada uma das 5 primeiras rodadas.",
-        "dica": "A cada volta: perguntas = perguntas * 2.",
-        "resposta": "perguntas = 1\nfor rodada in range(1, 6):\n    perguntas = perguntas * 2\n    print(f\"Rodada {rodada}: {perguntas} perguntas\")"
-      }
-    ],
-    "Artes": [
-      {
-        "titulo": "Pirâmide de quadrados",
-        "enunciado": "Use um for para desenhar uma pirâmide: a linha 1 com 1 símbolo \"■\", a linha 2 com 2, até a linha 5.",
-        "dica": "\"■\" * 3 repete o símbolo 3 vezes.",
-        "resposta": "for i in range(1, 6):\n    print(\"■\" * i)"
-      },
-      {
-        "titulo": "Camadas de tinta",
-        "enunciado": "Você tem 10 litros de tinta e cada camada gasta 1,5 litro. Use um while para contar quantas camadas dá para pintar e quanta tinta sobra.",
-        "dica": "Repita enquanto tinta >= 1.5; subtraia 1.5 e some 1 ao contador.",
-        "resposta": "tinta = 10\ncamadas = 0\nwhile tinta >= 1.5:\n    tinta = tinta - 1.5\n    camadas = camadas + 1\nprint(f\"{camadas} camadas, sobram {tinta} litros\")"
-      },
-      {
-        "titulo": "Molduras de espessuras diferentes",
-        "enunciado": "Um quadro tem 50 cm de largura. Mostre a largura total com moldura de espessura 2, 4, 6, 8 e 10 cm (os dois lados).",
-        "dica": "range(2, 11, 2) e largura_total = 50 + 2 * espessura.",
-        "resposta": "for espessura in range(2, 11, 2):\n    largura_total = 50 + 2 * espessura\n    print(f\"Moldura de {espessura} cm: {largura_total} cm de largura\")"
-      }
-    ],
-    "Música": [
-      {
-        "titulo": "Contando compassos",
-        "enunciado": "Use um for para mostrar os compassos de 1 a 8, no formato: Compasso 1: 1 2 3 4.",
-        "dica": "range(1, 9) e uma f-string com o número do compasso.",
-        "resposta": "for compasso in range(1, 9):\n    print(f\"Compasso {compasso}: 1 2 3 4\")"
-      },
-      {
-        "titulo": "Escala cromática",
-        "enunciado": "No padrão MIDI, o Dó central é 60. Mostre todas as notas de 60 a 72 (uma oitava completa).",
-        "dica": "range(60, 73)",
-        "resposta": "for nota in range(60, 73):\n    print(nota)"
-      },
-      {
-        "titulo": "Acelerando",
-        "enunciado": "Uma música começa a 60 bpm e acelera 10 bpm a cada trecho, até 120 bpm. Use um while para mostrar cada andamento.",
-        "dica": "Repita enquanto bpm <= 120 e some 10 a cada volta.",
-        "resposta": "bpm = 60\nwhile bpm <= 120:\n    print(f\"{bpm} bpm\")\n    bpm = bpm + 10"
+        "titulo": "Colônia em declínio",
+        "enunciado": "Uma colônia de 640 bactérias perde metade da população a cada hora. Com um while, descubra quantas horas levam até restarem 10 ou menos, e quantas sobram.",
+        "dica": "Repita enquanto populacao > 10: divida por 2 e some 1 às horas.",
+        "resposta": "populacao = 640\nhoras = 0\nwhile populacao > 10:\n    populacao = populacao / 2\n    horas = horas + 1\nprint(f\"{horas} horas, restam {populacao:.0f}\")"
       }
     ],
     "Química": [
       {
         "titulo": "Tabela de mols",
-        "enunciado": "Para uma substância de massa molar 18 g/mol, mostre quantos mols há em 18, 36, 54, 72 e 90 g.",
-        "dica": "range(18, 91, 18) e mols = massa / 18.",
-        "resposta": "for massa in range(18, 91, 18):\n    print(f\"{massa} g = {massa / 18:.0f} mol\")"
+        "enunciado": "A massa molar da água é 18 g/mol. Mostre a massa de 1 a 5 mols no formato \"1 mol = 18 g\".",
+        "dica": "range(1, 6) e a conta mols * 18.",
+        "resposta": "for mols in range(1, 6):\n    print(f\"{mols} mol = {mols * 18} g\")"
+      },
+      {
+        "titulo": "Diluições sucessivas",
+        "enunciado": "Uma solução de 1 mol/L é diluída pela metade 4 vezes seguidas. Mostre a concentração depois de cada diluição.",
+        "dica": "concentracao = concentracao / 2 dentro do for.",
+        "resposta": "concentracao = 1.0\nfor vez in range(1, 5):\n    concentracao = concentracao / 2\n    print(f\"Diluição {vez}: {concentracao} mol/L\")"
       },
       {
         "titulo": "Aquecendo a água",
-        "enunciado": "A água está a 20 °C e esquenta 10 °C por minuto. Use um while para mostrar a temperatura a cada minuto até chegar a 100 °C.",
-        "dica": "Repita enquanto temperatura < 100; some 10 e conte os minutos.",
-        "resposta": "temperatura = 20\nminutos = 0\nwhile temperatura < 100:\n    temperatura = temperatura + 10\n    minutos = minutos + 1\n    print(f\"Minuto {minutos}: {temperatura} °C\")"
+        "enunciado": "A água está a 20 °C e esquenta 10 °C por minuto. Com um while, descubra em quantos minutos ela chega a 100 °C.",
+        "dica": "Repita enquanto temperatura < 100, somando 10 à temperatura e 1 aos minutos.",
+        "resposta": "temperatura = 20\nminutos = 0\nwhile temperatura < 100:\n    temperatura = temperatura + 10\n    minutos = minutos + 1\nprint(f\"{minutos} minutos para chegar a {temperatura} °C\")"
+      }
+    ],
+    "Geografia": [
+      {
+        "titulo": "Viagem de ônibus",
+        "enunciado": "Um ônibus anda a 80 km/h. Mostre a distância percorrida ao fim de cada hora, de 1 a 5, no formato \"Após 1 h: 80 km\".",
+        "dica": "Dentro do for, a distância é 80 * hora.",
+        "resposta": "for hora in range(1, 6):\n    print(f\"Após {hora} h: {80 * hora} km\")"
       },
       {
-        "titulo": "Decaimento radioativo",
-        "enunciado": "Uma amostra tem 100 g e sua meia-vida é de 5 anos (a massa cai pela metade a cada 5 anos). Mostre a massa em 0, 5, 10, 15 e 20 anos.",
-        "dica": "range(5) dá 5 voltas; os anos são periodo * 5. Divida a massa por 2 a cada volta.",
-        "resposta": "massa = 100\nfor periodo in range(5):\n    print(f\"Após {periodo * 5} anos: {massa} g\")\n    massa = massa / 2"
+        "titulo": "Crescimento da cidade",
+        "enunciado": "Uma cidade tem 100000 habitantes e cresce 2% ao ano. Mostre a população ao fim de cada um dos 5 primeiros anos, sem casas decimais.",
+        "dica": "populacao = populacao * 1.02 dentro do for.",
+        "resposta": "populacao = 100000\nfor ano in range(1, 6):\n    populacao = populacao * 1.02\n    print(f\"Ano {ano}: {populacao:.0f}\")"
+      },
+      {
+        "titulo": "Temperatura e altitude",
+        "enunciado": "A temperatura cai, em média, 6,5 °C a cada 1000 m de altitude. Partindo de 30 °C ao nível do mar, mostre a temperatura a 0, 1000, 2000, 3000 e 4000 m.",
+        "dica": "range(0, 4001, 1000) e a conta 30 - 6.5 * (altitude / 1000).",
+        "resposta": "for altitude in range(0, 4001, 1000):\n    temperatura = 30 - 6.5 * (altitude / 1000)\n    print(f\"{altitude} m: {temperatura} °C\")"
+      }
+    ],
+    "Artes": [
+      {
+        "titulo": "Triângulo de asteriscos",
+        "enunciado": "Desenhe com asteriscos um triângulo de 5 linhas: 1 asterisco na primeira, 2 na segunda, até 5 na última.",
+        "dica": "Em Python, \"*\" * 3 repete o texto 3 vezes. Use \"*\" * linha.",
+        "resposta": "for linha in range(1, 6):\n    print(\"*\" * linha)"
+      },
+      {
+        "titulo": "Degradê de cinza",
+        "enunciado": "Os tons de cinza vão de 0 (preto) a 255 (branco). Mostre os tons de 51 em 51, de 0 a 255, um por linha.",
+        "dica": "range(0, 256, 51)",
+        "resposta": "for tom in range(0, 256, 51):\n    print(f\"Tom {tom}\")"
+      },
+      {
+        "titulo": "Tinta que acaba",
+        "enunciado": "Você tem 500 ml de tinta e cada quadro gasta 120 ml. Com um while, descubra quantos quadros consegue pintar e quanta tinta sobra.",
+        "dica": "Repita enquanto tinta >= 120: subtraia 120 e some 1 aos quadros.",
+        "resposta": "tinta = 500\nquadros = 0\nwhile tinta >= 120:\n    tinta = tinta - 120\n    quadros = quadros + 1\nprint(f\"{quadros} quadros, sobram {tinta} ml\")"
+      }
+    ],
+    "Música": [
+      {
+        "titulo": "Batidas acumuladas",
+        "enunciado": "Cada compasso tem 4 batidas. Mostre, para os compassos de 1 a 8, quantas batidas já foram tocadas: \"Compasso 1: 4 batidas\", \"Compasso 2: 8 batidas\"...",
+        "dica": "Dentro do for, a conta é compasso * 4.",
+        "resposta": "for compasso in range(1, 9):\n    print(f\"Compasso {compasso}: {compasso * 4} batidas\")"
+      },
+      {
+        "titulo": "Notas MIDI",
+        "enunciado": "No padrão MIDI, o Dó central é 60 e o Dó uma oitava acima é 72. Mostre todas as notas de 60 a 72, uma por linha.",
+        "dica": "range(60, 73)",
+        "resposta": "for nota in range(60, 73):\n    print(nota)"
+      },
+      {
+        "titulo": "Compassos em um minuto",
+        "enunciado": "Cada compasso dura 2 segundos. Com um while, descubra quantos compassos são tocados até completar 60 segundos.",
+        "dica": "Repita enquanto tempo < 60: some 2 ao tempo e 1 aos compassos.",
+        "resposta": "tempo = 0\ncompassos = 0\nwhile tempo < 60:\n    tempo = tempo + 2\n    compassos = compassos + 1\nprint(f\"{compassos} compassos\")"
       }
     ],
     "Física": [
       {
-        "titulo": "Tabela de queda livre",
-        "enunciado": "Com g = 10 m/s², mostre a velocidade (v = g * t) de um objeto em queda nos instantes de 0 a 5 s.",
-        "dica": "for t in range(0, 6): e v = 10 * t.",
-        "resposta": "g = 10\nfor t in range(0, 6):\n    print(f\"t = {t} s: v = {g * t} m/s\")"
+        "titulo": "Velocidade na queda",
+        "enunciado": "Um corpo cai a partir do repouso, com g = 10 m/s². Mostre a velocidade a cada segundo, de 1 a 5, no formato \"t = 1 s: 10 m/s\".",
+        "dica": "v = 10 * t dentro do for.",
+        "resposta": "for t in range(1, 6):\n    print(f\"t = {t} s: {10 * t} m/s\")"
       },
       {
-        "titulo": "Distância acumulada",
-        "enunciado": "Um carro a 80 km/h viaja por 5 horas. Use um for com acumulador para mostrar a distância total percorrida ao fim de cada hora.",
-        "dica": "distancia = distancia + 80 dentro do laço.",
-        "resposta": "distancia = 0\nfor hora in range(1, 6):\n    distancia = distancia + 80\n    print(f\"Hora {hora}: {distancia} km\")"
+        "titulo": "Altura percorrida",
+        "enunciado": "Com g = 10 m/s², a altura percorrida na queda é 5 * t ** 2. Mostre a altura percorrida a cada segundo, de 1 a 4.",
+        "dica": "A conta é 5 * t ** 2 dentro do for.",
+        "resposta": "for t in range(1, 5):\n    print(f\"t = {t} s: {5 * t ** 2} m\")"
       },
       {
-        "titulo": "Frenagem",
-        "enunciado": "Um carro está a 20 m/s e perde 4 m/s a cada segundo ao frear. Use um while para mostrar a velocidade a cada segundo até parar.",
-        "dica": "Repita enquanto velocidade > 0 e subtraia 4 a cada volta.",
-        "resposta": "velocidade = 20\nsegundos = 0\nwhile velocidade > 0:\n    print(f\"{segundos} s: {velocidade} m/s\")\n    velocidade = velocidade - 4\n    segundos = segundos + 1\nprint(f\"Parou após {segundos} s\")"
+        "titulo": "Objeto esfriando",
+        "enunciado": "Um objeto está a 100 °C e esfria 10% por minuto (multiplique a temperatura por 0.9 a cada minuto). Com um while, descubra em quantos minutos ele fica abaixo de 50 °C.",
+        "dica": "Repita enquanto temperatura >= 50: multiplique por 0.9 e some 1 aos minutos.",
+        "resposta": "temperatura = 100\nminutos = 0\nwhile temperatura >= 50:\n    temperatura = temperatura * 0.9\n    minutos = minutos + 1\nprint(f\"{minutos} minutos, {temperatura:.1f} °C\")"
       }
     ]
   },
@@ -205,403 +1013,605 @@
     "Português": [
       {
         "titulo": "Aprovado ou reprovado",
-        "enunciado": "A média para aprovação é 6. Dada nota = 6.5, mostre Aprovado ou Reprovado.",
+        "enunciado": "Com nota = 7.5, mostre \"Aprovado\" se a nota for 6 ou mais; caso contrário, \"Reprovado\". Depois troque a nota para 4.5 e veja o que muda.",
         "dica": "if nota >= 6: ... else: ...",
-        "resposta": "nota = 6.5\nif nota >= 6:\n    print(\"Aprovado\")\nelse:\n    print(\"Reprovado\")"
+        "resposta": "nota = 7.5\nif nota >= 6:\n    print(\"Aprovado\")\nelse:\n    print(\"Reprovado\")"
       },
       {
         "titulo": "Conceito da redação",
-        "enunciado": "Dada a nota de uma redação (nota = 7.5), mostre o conceito: 9 ou mais, Excelente; 7 ou mais, Boa; 5 ou mais, Regular; abaixo disso, Precisa melhorar.",
-        "dica": "Use if, elif, elif e else, começando pela nota mais alta.",
-        "resposta": "nota = 7.5\nif nota >= 9:\n    print(\"Excelente\")\nelif nota >= 7:\n    print(\"Boa\")\nelif nota >= 5:\n    print(\"Regular\")\nelse:\n    print(\"Precisa melhorar\")"
+        "enunciado": "Com nota = 8, mostre o conceito: 9 ou mais, \"Excelente\"; 7 ou mais, \"Bom\"; 5 ou mais, \"Regular\"; abaixo disso, \"Insuficiente\".",
+        "dica": "Use if, elif, elif e else, começando pela maior faixa.",
+        "resposta": "nota = 8\nif nota >= 9:\n    print(\"Excelente\")\nelif nota >= 7:\n    print(\"Bom\")\nelif nota >= 5:\n    print(\"Regular\")\nelse:\n    print(\"Insuficiente\")"
       },
       {
-        "titulo": "Tipo de frase",
-        "enunciado": "Dada frase = \"Você gosta de ler?\", classifique: termina em \"?\" é interrogativa; em \"!\" é exclamativa; senão, declarativa.",
-        "dica": "O último caractere é frase[-1].",
-        "resposta": "frase = \"Você gosta de ler?\"\nif frase[-1] == \"?\":\n    print(\"Frase interrogativa\")\nelif frase[-1] == \"!\":\n    print(\"Frase exclamativa\")\nelse:\n    print(\"Frase declarativa\")"
+        "titulo": "Redação válida?",
+        "enunciado": "Uma redação é válida se tiver entre 20 e 30 linhas (inclusive) e respeitar o tema. Com linhas = 22 e tema_respeitado = True, mostre \"Redação válida\" ou \"Redação inválida\".",
+        "dica": "Combine as condições com and: if 20 <= linhas <= 30 and tema_respeitado:",
+        "resposta": "linhas = 22\ntema_respeitado = True\nif 20 <= linhas <= 30 and tema_respeitado:\n    print(\"Redação válida\")\nelse:\n    print(\"Redação inválida\")"
+      }
+    ],
+    "Filosofia": [
+      {
+        "titulo": "Premissas verdadeiras",
+        "enunciado": "Com premissa1 = True e premissa2 = True, mostre \"A conclusão é verdadeira\" se as duas premissas forem verdadeiras; senão, \"A conclusão não é garantida\".",
+        "dica": "if premissa1 and premissa2:",
+        "resposta": "premissa1 = True\npremissa2 = True\nif premissa1 and premissa2:\n    print(\"A conclusão é verdadeira\")\nelse:\n    print(\"A conclusão não é garantida\")"
+      },
+      {
+        "titulo": "Grau de concordância",
+        "enunciado": "Com valor = 4 (uma nota de 0 a 10 para uma afirmação), mostre: 8 ou mais, \"Concordo totalmente\"; 5 ou mais, \"Concordo em parte\"; 3 ou mais, \"Discordo em parte\"; abaixo disso, \"Discordo totalmente\".",
+        "dica": "Use if, elif, elif e else, da maior faixa para a menor.",
+        "resposta": "valor = 4\nif valor >= 8:\n    print(\"Concordo totalmente\")\nelif valor >= 5:\n    print(\"Concordo em parte\")\nelif valor >= 3:\n    print(\"Discordo em parte\")\nelse:\n    print(\"Discordo totalmente\")"
+      },
+      {
+        "titulo": "Tempo de fala",
+        "enunciado": "O limite de fala é 5 minutos. Com tempo_fala = 7, mostre \"Excedeu em N minutos\" se passar do limite, \"Tempo exato\" se for igual, ou \"Dentro do tempo\" se for menor.",
+        "dica": "Use if, elif e else. O excesso é tempo_fala - limite.",
+        "resposta": "limite = 5\ntempo_fala = 7\nif tempo_fala > limite:\n    print(f\"Excedeu em {tempo_fala - limite} minutos\")\nelif tempo_fala == limite:\n    print(\"Tempo exato\")\nelse:\n    print(\"Dentro do tempo\")"
       }
     ],
     "História": [
       {
         "titulo": "Período do Brasil",
-        "enunciado": "Dado ano = 1850, diga o período: antes de 1822, Colônia; de 1822 até 1888, Império; de 1889 em diante, República.",
-        "dica": "Use if / elif / else comparando com 1822 e 1889.",
+        "enunciado": "Com ano = 1850, mostre \"Colônia\" se for antes de 1822, \"Império\" se for antes de 1889, ou \"República\" nos demais casos.",
+        "dica": "if ano < 1822: ... elif ano < 1889: ... else: ...",
         "resposta": "ano = 1850\nif ano < 1822:\n    print(\"Colônia\")\nelif ano < 1889:\n    print(\"Império\")\nelse:\n    print(\"República\")"
       },
       {
-        "titulo": "Ano bissexto",
-        "enunciado": "Um ano é bissexto se for divisível por 4 e não por 100, ou se for divisível por 400. Teste ano = 2024 e mostre se é bissexto.",
-        "dica": "ano % 4 == 0 and (ano % 100 != 0 or ano % 400 == 0)",
-        "resposta": "ano = 2024\nif ano % 4 == 0 and (ano % 100 != 0 or ano % 400 == 0):\n    print(f\"{ano} é bissexto\")\nelse:\n    print(f\"{ano} não é bissexto\")"
+        "titulo": "Era Vargas",
+        "enunciado": "A Era Vargas foi de 1930 a 1945. Com ano = 1937, mostre \"Era Vargas\" se o ano estiver nesse intervalo (inclusive) e \"Fora da Era Vargas\" caso contrário.",
+        "dica": "if 1930 <= ano <= 1945:",
+        "resposta": "ano = 1937\nif 1930 <= ano <= 1945:\n    print(\"Era Vargas\")\nelse:\n    print(\"Fora da Era Vargas\")"
       },
       {
-        "titulo": "Voto no Brasil",
-        "enunciado": "Dada idade = 17, mostre: abaixo de 16, não pode votar; 16 e 17 ou 70 ou mais, voto facultativo; de 18 a 69, voto obrigatório.",
-        "dica": "Comece por idade < 16; depois use or para 16-17 e 70+.",
-        "resposta": "idade = 17\nif idade < 16:\n    print(\"Não pode votar\")\nelif idade < 18 or idade >= 70:\n    print(\"Voto facultativo\")\nelse:\n    print(\"Voto obrigatório\")"
+        "titulo": "Fases do Império",
+        "enunciado": "Com ano = 1865, mostre: \"Primeiro Reinado\" (1822 a 1830), \"Período Regencial\" (1831 a 1839), \"Segundo Reinado\" (1840 a 1888) ou \"Fora do Império\" (antes de 1822 ou a partir de 1889).",
+        "dica": "Comece pelo caso de fora: if ano < 1822 or ano >= 1889. Depois use elif ano < 1831, elif ano < 1840 e else.",
+        "resposta": "ano = 1865\nif ano < 1822 or ano >= 1889:\n    print(\"Fora do Império\")\nelif ano < 1831:\n    print(\"Primeiro Reinado\")\nelif ano < 1840:\n    print(\"Período Regencial\")\nelse:\n    print(\"Segundo Reinado\")"
       }
     ],
     "Matemática": [
       {
         "titulo": "Par ou ímpar",
-        "enunciado": "Dado numero = 17, mostre se ele é par ou ímpar.",
-        "dica": "Um número é par quando numero % 2 == 0.",
+        "enunciado": "Com numero = 17, mostre \"Par\" se o número for par e \"Ímpar\" caso contrário (dica: o resto da divisão por 2 é numero % 2).",
+        "dica": "if numero % 2 == 0:",
         "resposta": "numero = 17\nif numero % 2 == 0:\n    print(\"Par\")\nelse:\n    print(\"Ímpar\")"
       },
       {
-        "titulo": "Maior de três números",
-        "enunciado": "Dados a = 7, b = 12 e c = 9, mostre qual é o maior.",
-        "dica": "Compare: a >= b and a >= c; senão, b >= c; senão, é c.",
-        "resposta": "a = 7\nb = 12\nc = 9\nif a >= b and a >= c:\n    print(f\"Maior: {a}\")\nelif b >= c:\n    print(f\"Maior: {b}\")\nelse:\n    print(f\"Maior: {c}\")"
+        "titulo": "Tipo de triângulo",
+        "enunciado": "Com lados 5, 5 e 8, mostre \"Equilátero\" se os três lados forem iguais, \"Isósceles\" se dois forem iguais, ou \"Escaleno\" se todos forem diferentes.",
+        "dica": "Teste primeiro os três iguais (a == b and b == c). Depois use or para os pares.",
+        "resposta": "a = 5\nb = 5\nc = 8\nif a == b and b == c:\n    print(\"Equilátero\")\nelif a == b or b == c or a == c:\n    print(\"Isósceles\")\nelse:\n    print(\"Escaleno\")"
       },
       {
-        "titulo": "Raízes da equação do 2º grau",
-        "enunciado": "Para a = 1, b = -3 e c = 2, calcule delta = b ** 2 - 4 * a * c. Se delta > 0, mostre as duas raízes; se for 0, a raiz única; se for negativo, avise que não há raízes reais.",
-        "dica": "x = (-b ± delta ** 0.5) / (2 * a)",
-        "resposta": "a = 1\nb = -3\nc = 2\ndelta = b ** 2 - 4 * a * c\nif delta > 0:\n    x1 = (-b + delta ** 0.5) / (2 * a)\n    x2 = (-b - delta ** 0.5) / (2 * a)\n    print(f\"Raízes: {x1} e {x2}\")\nelif delta == 0:\n    print(f\"Raiz única: {-b / (2 * a)}\")\nelse:\n    print(\"Não há raízes reais\")"
+        "titulo": "Raízes de uma equação",
+        "enunciado": "Para a equação x² - 4x + 3 = 0 (a = 1, b = -4, c = 3), calcule delta = b ** 2 - 4 * a * c e mostre \"Duas raízes reais\" se delta > 0, \"Uma raiz real\" se delta for 0, ou \"Nenhuma raiz real\" se delta < 0. Mostre também o valor de delta.",
+        "dica": "Calcule delta antes do if e use if, elif e else.",
+        "resposta": "a = 1\nb = -4\nc = 3\ndelta = b ** 2 - 4 * a * c\nprint(f\"Delta = {delta}\")\nif delta > 0:\n    print(\"Duas raízes reais\")\nelif delta == 0:\n    print(\"Uma raiz real\")\nelse:\n    print(\"Nenhuma raiz real\")"
       }
     ],
     "Biologia": [
       {
-        "titulo": "Classificação do IMC",
-        "enunciado": "Calcule o IMC de uma pessoa de 68 kg e 1.70 m (peso / altura ** 2) e classifique: abaixo de 18.5, abaixo do peso; até 24.9, normal; até 29.9, sobrepeso; a partir de 30, obesidade.",
-        "dica": "Calcule o imc primeiro e depois use if / elif / else.",
-        "resposta": "peso = 68\naltura = 1.70\nimc = peso / altura ** 2\nif imc < 18.5:\n    classe = \"abaixo do peso\"\nelif imc < 25:\n    classe = \"normal\"\nelif imc < 30:\n    classe = \"sobrepeso\"\nelse:\n    classe = \"obesidade\"\nprint(f\"IMC {imc:.1f}: {classe}\")"
+        "titulo": "Faixa do IMC",
+        "enunciado": "Calcule o IMC de 68 kg e 1.70 m e classifique: abaixo de 18.5, \"Abaixo do peso\"; abaixo de 25, \"Peso normal\"; abaixo de 30, \"Sobrepeso\"; a partir de 30, \"Obesidade\" (faixas usadas para adultos).",
+        "dica": "imc = peso / altura ** 2 e depois if, elif, elif, else.",
+        "resposta": "peso = 68\naltura = 1.70\nimc = peso / altura ** 2\nprint(f\"IMC: {imc:.1f}\")\nif imc < 18.5:\n    print(\"Abaixo do peso\")\nelif imc < 25:\n    print(\"Peso normal\")\nelif imc < 30:\n    print(\"Sobrepeso\")\nelse:\n    print(\"Obesidade\")"
       },
       {
-        "titulo": "Febre",
-        "enunciado": "Dada temperatura = 37.8, mostre: abaixo de 37.5, sem febre; de 37.5 a 39, febre; acima de 39, febre alta.",
-        "dica": "Use if / elif / else.",
-        "resposta": "temperatura = 37.8\nif temperatura < 37.5:\n    print(\"Sem febre\")\nelif temperatura <= 39:\n    print(\"Febre\")\nelse:\n    print(\"Febre alta\")"
+        "titulo": "Qualidade do lote de sementes",
+        "enunciado": "Com taxa de germinação = 78 (%), mostre \"Lote excelente\" se for 90 ou mais, \"Lote bom\" se for 70 ou mais, ou \"Lote fraco\" nos demais casos.",
+        "dica": "Use if, elif e else, da maior faixa para a menor.",
+        "resposta": "taxa = 78\nif taxa >= 90:\n    print(\"Lote excelente\")\nelif taxa >= 70:\n    print(\"Lote bom\")\nelse:\n    print(\"Lote fraco\")"
       },
       {
-        "titulo": "Base complementar",
-        "enunciado": "No DNA, A pareia com T e C com G. Dada base = \"C\", mostre a base complementar (ou \"Base inválida\" se não for A, T, C ou G).",
-        "dica": "Use um if para cada base e um else para o caso inválido.",
-        "resposta": "base = \"C\"\nif base == \"A\":\n    complementar = \"T\"\nelif base == \"T\":\n    complementar = \"A\"\nelif base == \"C\":\n    complementar = \"G\"\nelif base == \"G\":\n    complementar = \"C\"\nelse:\n    complementar = \"Base inválida\"\nprint(complementar)"
-      }
-    ],
-    "Geografia": [
-      {
-        "titulo": "Hemisfério",
-        "enunciado": "A latitude de Brasília é aproximadamente -15.8. Mostre se o ponto está no hemisfério Norte (positiva), Sul (negativa) ou na linha do Equador (zero).",
-        "dica": "Compare latitude com 0.",
-        "resposta": "latitude = -15.8\nif latitude > 0:\n    print(\"Hemisfério Norte\")\nelif latitude < 0:\n    print(\"Hemisfério Sul\")\nelse:\n    print(\"Linha do Equador\")"
-      },
-      {
-        "titulo": "Porte da cidade",
-        "enunciado": "Critério didático: menos de 20000 habitantes, cidade pequena; de 20000 a 99999, média; 100000 ou mais, grande. Classifique habitantes = 120000.",
-        "dica": "Use if / elif / else.",
-        "resposta": "habitantes = 120000\nif habitantes < 20000:\n    print(\"Cidade pequena\")\nelif habitantes < 100000:\n    print(\"Cidade média\")\nelse:\n    print(\"Cidade grande\")"
-      },
-      {
-        "titulo": "Dia seguinte em Tóquio",
-        "enunciado": "Tóquio está 12 horas à frente de Brasília. Se são 15 horas em Brasília, calcule a hora em Tóquio. Se passar de 23, subtraia 24 e avise que é dia seguinte; senão, avise que é o mesmo dia.",
-        "dica": "hora_toquio = hora_brasilia + 12; depois confira se >= 24.",
-        "resposta": "hora_brasilia = 15\nhora_toquio = hora_brasilia + 12\nif hora_toquio >= 24:\n    hora_toquio = hora_toquio - 24\n    dia = \"dia seguinte\"\nelse:\n    dia = \"mesmo dia\"\nprint(f\"Em Tóquio: {hora_toquio}h ({dia})\")"
-      }
-    ],
-    "Filosofia": [
-      {
-        "titulo": "Se P então Q",
-        "enunciado": "Considere a regra: \"se chove, a rua fica molhada\". Com chove = True, mostre \"A rua está molhada\"; senão, \"Não dá para concluir nada sobre a rua\".",
-        "dica": "if chove: ... else: ...",
-        "resposta": "chove = True\nif chove:\n    print(\"A rua está molhada\")\nelse:\n    print(\"Não dá para concluir nada sobre a rua\")"
-      },
-      {
-        "titulo": "Premissas verdadeiras",
-        "enunciado": "Com premissa1 = True e premissa2 = False, mostre: se as duas são verdadeiras, \"Argumento sólido\"; se só uma é, \"Argumento fraco\"; se nenhuma é, \"Argumento falho\".",
-        "dica": "Use and e or: if p1 and p2 / elif p1 or p2 / else.",
-        "resposta": "premissa1 = True\npremissa2 = False\nif premissa1 and premissa2:\n    print(\"Argumento sólido\")\nelif premissa1 or premissa2:\n    print(\"Argumento fraco\")\nelse:\n    print(\"Argumento falho\")"
-      },
-      {
-        "titulo": "Votação no debate",
-        "enunciado": "Em uma votação, houve 14 votos a favor, 9 contra e 2 abstenções. Mostre Aprovada, Rejeitada ou Empate.",
-        "dica": "Compare apenas a_favor e contra.",
-        "resposta": "a_favor = 14\ncontra = 9\nabstencoes = 2\nif a_favor > contra:\n    print(\"Aprovada\")\nelif contra > a_favor:\n    print(\"Rejeitada\")\nelse:\n    print(\"Empate\")"
-      }
-    ],
-    "Artes": [
-      {
-        "titulo": "Cor primária",
-        "enunciado": "Dada cor = \"azul\", mostre se é uma cor primária (vermelho, azul ou amarelo) ou não.",
-        "dica": "Combine três comparações com or.",
-        "resposta": "cor = \"azul\"\nif cor == \"vermelho\" or cor == \"azul\" or cor == \"amarelo\":\n    print(\"Cor primária\")\nelse:\n    print(\"Não é primária\")"
-      },
-      {
-        "titulo": "Mistura de cores",
-        "enunciado": "Dadas cor1 = \"amarelo\" e cor2 = \"azul\", mostre o resultado: azul + amarelo = verde; vermelho + amarelo = laranja; qualquer outra, \"Mistura desconhecida\". A ordem não importa.",
-        "dica": "Para cada mistura, teste as duas ordens com or.",
-        "resposta": "cor1 = \"amarelo\"\ncor2 = \"azul\"\nif (cor1 == \"azul\" and cor2 == \"amarelo\") or (cor1 == \"amarelo\" and cor2 == \"azul\"):\n    print(\"Verde\")\nelif (cor1 == \"vermelho\" and cor2 == \"amarelo\") or (cor1 == \"amarelo\" and cor2 == \"vermelho\"):\n    print(\"Laranja\")\nelse:\n    print(\"Mistura desconhecida\")"
-      },
-      {
-        "titulo": "Orientação da tela",
-        "enunciado": "Uma tela mede 60 cm de largura por 40 cm de altura. Mostre se a orientação é retrato (altura maior), paisagem (largura maior) ou quadrada.",
-        "dica": "Compare largura e altura.",
-        "resposta": "largura = 60\naltura = 40\nif largura > altura:\n    print(\"Paisagem\")\nelif altura > largura:\n    print(\"Retrato\")\nelse:\n    print(\"Quadrada\")"
-      }
-    ],
-    "Música": [
-      {
-        "titulo": "Andamento",
-        "enunciado": "Classifique o andamento: abaixo de 60 bpm, Largo; de 60 a 107, Andante; de 108 a 167, Allegro; a partir de 168, Presto. Teste bpm = 120.",
-        "dica": "Use if / elif / elif / else.",
-        "resposta": "bpm = 120\nif bpm < 60:\n    print(\"Largo\")\nelif bpm < 108:\n    print(\"Andante\")\nelif bpm < 168:\n    print(\"Allegro\")\nelse:\n    print(\"Presto\")"
-      },
-      {
-        "titulo": "Registro da nota",
-        "enunciado": "No padrão MIDI o Dó central é 60. Dada nota = 67, diga se é mais grave que o Dó central, o próprio Dó central ou mais aguda.",
-        "dica": "Compare nota com 60.",
-        "resposta": "nota = 67\nif nota < 60:\n    print(\"Mais grave que o Dó central\")\nelif nota == 60:\n    print(\"Dó central\")\nelse:\n    print(\"Mais aguda que o Dó central\")"
-      },
-      {
-        "titulo": "Tipo de compasso",
-        "enunciado": "Dado tempos = 3, mostre: 2, binário; 3, ternário; 4, quaternário; qualquer outro, composto ou irregular.",
-        "dica": "Use ==, em if / elif / else.",
-        "resposta": "tempos = 3\nif tempos == 2:\n    print(\"Binário\")\nelif tempos == 3:\n    print(\"Ternário\")\nelif tempos == 4:\n    print(\"Quaternário\")\nelse:\n    print(\"Composto ou irregular\")"
+        "titulo": "Dominante ou recessivo",
+        "enunciado": "Com genotipo = \"Aa\", mostre \"Fenótipo dominante\" se o genótipo for \"AA\" ou \"Aa\", e \"Fenótipo recessivo\" se for \"aa\". Depois teste com genotipo = \"aa\".",
+        "dica": "if genotipo == \"AA\" or genotipo == \"Aa\":",
+        "resposta": "genotipo = \"Aa\"\nif genotipo == \"AA\" or genotipo == \"Aa\":\n    print(\"Fenótipo dominante\")\nelse:\n    print(\"Fenótipo recessivo\")"
       }
     ],
     "Química": [
       {
         "titulo": "Ácido, base ou neutro",
-        "enunciado": "Dado ph = 3.5, mostre se a solução é ácida (menor que 7), neutra (igual a 7) ou básica (maior que 7).",
-        "dica": "Compare ph com 7.",
-        "resposta": "ph = 3.5\nif ph < 7:\n    print(\"Ácida\")\nelif ph == 7:\n    print(\"Neutra\")\nelse:\n    print(\"Básica\")"
+        "enunciado": "Com ph = 3.5, mostre \"Ácido\" se o pH for menor que 7, \"Neutro\" se for igual a 7, ou \"Básico\" se for maior que 7 (a 25 °C).",
+        "dica": "if ph < 7: ... elif ph == 7: ... else: ...",
+        "resposta": "ph = 3.5\nif ph < 7:\n    print(\"Ácido\")\nelif ph == 7:\n    print(\"Neutro\")\nelse:\n    print(\"Básico\")"
       },
       {
         "titulo": "Estado físico da água",
-        "enunciado": "Ao nível do mar, considere: até 0 °C, sólido; abaixo de 100 °C, líquido; de 100 °C em diante, gasoso. Teste temperatura = 25.",
-        "dica": "Use if / elif / else.",
-        "resposta": "temperatura = 25\nif temperatura <= 0:\n    print(\"Sólido\")\nelif temperatura < 100:\n    print(\"Líquido\")\nelse:\n    print(\"Gasoso\")"
+        "enunciado": "Ao nível do mar, com temperatura = 25 (°C), mostre \"Sólido\" se for menor que 0, \"Líquido\" se for menor que 100, ou \"Gasoso\" a partir de 100.",
+        "dica": "Use if, elif e else, da menor faixa para a maior.",
+        "resposta": "temperatura = 25\nif temperatura < 0:\n    print(\"Sólido\")\nelif temperatura < 100:\n    print(\"Líquido\")\nelse:\n    print(\"Gasoso\")"
       },
       {
-        "titulo": "Entrada no laboratório",
-        "enunciado": "Só entra no laboratório quem usa óculos e jaleco. Com usa_oculos = True e usa_jaleco = False, mostre: Pode entrar; Falta um item; ou Acesso negado (nenhum item).",
-        "dica": "and para os dois itens; or para pelo menos um.",
-        "resposta": "usa_oculos = True\nusa_jaleco = False\nif usa_oculos and usa_jaleco:\n    print(\"Pode entrar\")\nelif usa_oculos or usa_jaleco:\n    print(\"Falta um item\")\nelse:\n    print(\"Acesso negado\")"
+        "titulo": "Reagente limitante",
+        "enunciado": "Na reação 2 H2 + O2 -> 2 H2O, com mols_h2 = 4 e mols_o2 = 1, compare mols_h2 / 2 com mols_o2: se o primeiro for menor, o limitante é o H2; se forem iguais, os dois acabam juntos; senão, o limitante é o O2.",
+        "dica": "Calcule mols_h2 / 2 e compare com mols_o2 usando <, == e else.",
+        "resposta": "mols_h2 = 4\nmols_o2 = 1\nif mols_h2 / 2 < mols_o2:\n    print(\"O limitante é o H2\")\nelif mols_h2 / 2 == mols_o2:\n    print(\"Os dois acabam juntos\")\nelse:\n    print(\"O limitante é o O2\")"
+      }
+    ],
+    "Geografia": [
+      {
+        "titulo": "Hemisfério",
+        "enunciado": "Com latitude = -15.8, mostre \"Hemisfério Norte\" se a latitude for positiva, \"Hemisfério Sul\" se for negativa, ou \"Linha do Equador\" se for zero.",
+        "dica": "if latitude > 0: ... elif latitude < 0: ... else: ...",
+        "resposta": "latitude = -15.8\nif latitude > 0:\n    print(\"Hemisfério Norte\")\nelif latitude < 0:\n    print(\"Hemisfério Sul\")\nelse:\n    print(\"Linha do Equador\")"
+      },
+      {
+        "titulo": "Período do dia",
+        "enunciado": "Com hora = 22, mostre \"Madrugada\" (antes das 6), \"Manhã\" (antes das 12), \"Tarde\" (antes das 18) ou \"Noite\" (nos demais casos).",
+        "dica": "Use if, elif, elif e else, da menor faixa para a maior.",
+        "resposta": "hora = 22\nif hora < 6:\n    print(\"Madrugada\")\nelif hora < 12:\n    print(\"Manhã\")\nelif hora < 18:\n    print(\"Tarde\")\nelse:\n    print(\"Noite\")"
+      },
+      {
+        "titulo": "Densidade demográfica",
+        "enunciado": "Calcule a densidade de uma cidade com 120000 habitantes em 60 km² e classifique (neste exercício): 1000 ou mais, \"Muito densa\"; 100 ou mais, \"Densa\"; 10 ou mais, \"Moderada\"; abaixo disso, \"Pouco povoada\".",
+        "dica": "densidade = populacao / area e depois if, elif, elif, else.",
+        "resposta": "populacao = 120000\narea = 60\ndensidade = populacao / area\nprint(f\"Densidade: {densidade:.0f} hab/km²\")\nif densidade >= 1000:\n    print(\"Muito densa\")\nelif densidade >= 100:\n    print(\"Densa\")\nelif densidade >= 10:\n    print(\"Moderada\")\nelse:\n    print(\"Pouco povoada\")"
+      }
+    ],
+    "Artes": [
+      {
+        "titulo": "Cor quente ou fria",
+        "enunciado": "Com cor = \"azul\", mostre \"Cor quente\" se for \"vermelho\", \"laranja\" ou \"amarelo\"; \"Cor fria\" se for \"azul\", \"verde\" ou \"roxo\"; ou \"Outra cor\" nos demais casos.",
+        "dica": "Combine as comparações com or: cor == \"vermelho\" or cor == \"laranja\" or ...",
+        "resposta": "cor = \"azul\"\nif cor == \"vermelho\" or cor == \"laranja\" or cor == \"amarelo\":\n    print(\"Cor quente\")\nelif cor == \"azul\" or cor == \"verde\" or cor == \"roxo\":\n    print(\"Cor fria\")\nelse:\n    print(\"Outra cor\")"
+      },
+      {
+        "titulo": "Formato do quadro",
+        "enunciado": "Com largura = 60 e altura = 40, mostre \"Paisagem\" se a largura for maior, \"Retrato\" se a altura for maior, ou \"Quadrado\" se forem iguais.",
+        "dica": "Compare largura e altura com >, < e else.",
+        "resposta": "largura = 60\naltura = 40\nif largura > altura:\n    print(\"Paisagem\")\nelif largura < altura:\n    print(\"Retrato\")\nelse:\n    print(\"Quadrado\")"
+      },
+      {
+        "titulo": "Ingresso do museu",
+        "enunciado": "Em um museu fictício, até 5 anos a entrada é gratuita; de 6 a 17 anos, ou a partir de 60, é meia-entrada; nos demais casos, é inteira. Com idade = 12, mostre o tipo de ingresso.",
+        "dica": "if idade < 6: ... elif idade < 18 or idade >= 60: ... else: ...",
+        "resposta": "idade = 12\nif idade < 6:\n    print(\"Gratuito\")\nelif idade < 18 or idade >= 60:\n    print(\"Meia-entrada\")\nelse:\n    print(\"Inteira\")"
+      }
+    ],
+    "Música": [
+      {
+        "titulo": "Acorde maior ou menor",
+        "enunciado": "A terça de um acorde maior tem 4 semitons e a de um menor tem 3. Com terca = 3, mostre \"Acorde maior\", \"Acorde menor\" ou \"Outro intervalo\".",
+        "dica": "if terca == 4: ... elif terca == 3: ... else: ...",
+        "resposta": "terca = 3\nif terca == 4:\n    print(\"Acorde maior\")\nelif terca == 3:\n    print(\"Acorde menor\")\nelse:\n    print(\"Outro intervalo\")"
+      },
+      {
+        "titulo": "Nome do andamento",
+        "enunciado": "Com bpm = 96, mostre o andamento (faixas aproximadas): abaixo de 60, \"Largo\"; abaixo de 76, \"Adagio\"; abaixo de 108, \"Andante\"; abaixo de 120, \"Moderato\"; abaixo de 156, \"Allegro\"; a partir daí, \"Presto\".",
+        "dica": "Use if e vários elif, da menor faixa para a maior.",
+        "resposta": "bpm = 96\nif bpm < 60:\n    print(\"Largo\")\nelif bpm < 76:\n    print(\"Adagio\")\nelif bpm < 108:\n    print(\"Andante\")\nelif bpm < 120:\n    print(\"Moderato\")\nelif bpm < 156:\n    print(\"Allegro\")\nelse:\n    print(\"Presto\")"
+      },
+      {
+        "titulo": "Compasso completo?",
+        "enunciado": "Um compasso 4/4 tem 4 tempos. Some as figuras 2, 1 e 0.5 (em tempos). Mostre \"Compasso completo\" se a soma for 4, \"Faltam N tempos\" se for menor, ou \"Passou N tempos\" se for maior.",
+        "dica": "Calcule soma = 2 + 1 + 0.5 e compare com 4. O que falta é 4 - soma.",
+        "resposta": "tempos_do_compasso = 4\nsoma = 2 + 1 + 0.5\nif soma == tempos_do_compasso:\n    print(\"Compasso completo\")\nelif soma < tempos_do_compasso:\n    print(f\"Faltam {tempos_do_compasso - soma} tempos\")\nelse:\n    print(f\"Passou {soma - tempos_do_compasso} tempos\")"
       }
     ],
     "Física": [
       {
-        "titulo": "Sentido do movimento",
-        "enunciado": "Dada velocidade = -5 (em relação a um eixo), diga se o objeto avança (positiva), recua (negativa) ou está parado (zero).",
-        "dica": "Compare velocidade com 0.",
-        "resposta": "velocidade = -5\nif velocidade > 0:\n    print(\"Avançando\")\nelif velocidade < 0:\n    print(\"Recuando\")\nelse:\n    print(\"Parado\")"
+        "titulo": "Radar de velocidade",
+        "enunciado": "O limite é 80 km/h. Com velocidade = 95, mostre \"Acima do limite\" ou \"Dentro do limite\".",
+        "dica": "if velocidade > limite: ... else: ...",
+        "resposta": "limite = 80\nvelocidade = 95\nif velocidade > limite:\n    print(\"Acima do limite\")\nelse:\n    print(\"Dentro do limite\")"
       },
       {
-        "titulo": "Limite de velocidade",
-        "enunciado": "O limite da via é 80 km/h. Com velocidade = 92, mostre: até 80, Regular; até 96 (20% acima), Infração média; acima disso, Infração grave. (Critério didático.)",
-        "dica": "Calcule o limite com tolerância: limite * 1.2.",
-        "resposta": "limite = 80\nvelocidade = 92\nif velocidade <= limite:\n    print(\"Regular\")\nelif velocidade <= limite * 1.2:\n    print(\"Infração média\")\nelse:\n    print(\"Infração grave\")"
+        "titulo": "Tipo de movimento",
+        "enunciado": "Com aceleracao = -2 (m/s²), mostre \"Acelerando\" se for positiva, \"Freando\" se for negativa, ou \"Velocidade constante\" se for zero.",
+        "dica": "if aceleracao > 0: ... elif aceleracao < 0: ... else: ...",
+        "resposta": "aceleracao = -2\nif aceleracao > 0:\n    print(\"Acelerando\")\nelif aceleracao < 0:\n    print(\"Freando\")\nelse:\n    print(\"Velocidade constante\")"
       },
       {
-        "titulo": "Flutua ou afunda?",
-        "enunciado": "A água tem densidade 1.0 g/cm³. Dada densidade_objeto = 0.8, mostre: menor que a da água, Flutua; igual, Fica em equilíbrio; maior, Afunda.",
-        "dica": "Compare densidade_objeto com 1.0.",
-        "resposta": "densidade_objeto = 0.8\nif densidade_objeto < 1.0:\n    print(\"Flutua\")\nelif densidade_objeto == 1.0:\n    print(\"Fica em equilíbrio\")\nelse:\n    print(\"Afunda\")"
+        "titulo": "Flutua ou afunda",
+        "enunciado": "A água tem densidade 1.0 g/cm³. Com densidade_objeto = 0.9, mostre \"Flutua\" se for menor que a da água, \"Equilíbrio\" se for igual, ou \"Afunda\" se for maior.",
+        "dica": "Compare densidade_objeto com densidade_agua usando <, == e else.",
+        "resposta": "densidade_agua = 1.0\ndensidade_objeto = 0.9\nif densidade_objeto < densidade_agua:\n    print(\"Flutua\")\nelif densidade_objeto == densidade_agua:\n    print(\"Equilíbrio\")\nelse:\n    print(\"Afunda\")"
       }
     ]
   },
   "listas_tuplas": {
     "Português": [
       {
-        "titulo": "Lista de leitura",
-        "enunciado": "Crie a lista livros = [\"Dom Casmurro\", \"Vidas Secas\", \"O Cortiço\"]. Acrescente \"Capitães da Areia\" no final e mostre a lista, a quantidade de livros, o primeiro e o último.",
-        "dica": "Use livros.append(...), len(livros), livros[0] e livros[-1].",
-        "resposta": "livros = [\"Dom Casmurro\", \"Vidas Secas\", \"O Cortiço\"]\nlivros.append(\"Capitães da Areia\")\nprint(livros)\nprint(f\"Quantidade: {len(livros)}\")\nprint(f\"Primeiro: {livros[0]}\")\nprint(f\"Último: {livros[-1]}\")"
+        "titulo": "Lista de livros",
+        "enunciado": "Crie a lista livros com \"Dom Casmurro\", \"Vidas Secas\" e \"Iracema\". Mostre o primeiro livro, o último e quantos livros há.",
+        "dica": "livros[0] é o primeiro, livros[-1] é o último e len(livros) conta.",
+        "resposta": "livros = [\"Dom Casmurro\", \"Vidas Secas\", \"Iracema\"]\nprint(livros[0])\nprint(livros[-1])\nprint(len(livros))"
       },
       {
-        "titulo": "Ordem alfabética",
-        "enunciado": "Dada a lista autores = [\"Machado de Assis\", \"Clarice Lispector\", \"Graciliano Ramos\"], coloque os nomes em ordem alfabética e mostre cada um em uma linha.",
-        "dica": "autores.sort() ordena a lista; depois use um for.",
-        "resposta": "autores = [\"Machado de Assis\", \"Clarice Lispector\", \"Graciliano Ramos\"]\nautores.sort()\nfor autor in autores:\n    print(autor)"
+        "titulo": "Acrescentando livros",
+        "enunciado": "Com livros = [\"Dom Casmurro\", \"Vidas Secas\", \"Iracema\"], acrescente \"O Cortiço\", mostre quantos livros há agora e, com um for, mostre cada título em uma linha.",
+        "dica": "livros.append(\"O Cortiço\") e for livro in livros:",
+        "resposta": "livros = [\"Dom Casmurro\", \"Vidas Secas\", \"Iracema\"]\nlivros.append(\"O Cortiço\")\nprint(len(livros))\nfor livro in livros:\n    print(livro)"
       },
       {
-        "titulo": "Dados de uma obra",
-        "enunciado": "Guarde em uma tupla obra = (\"Dom Casmurro\", \"Machado de Assis\", 1899) e desempacote em três variáveis (titulo, autor, ano). Mostre: Dom Casmurro, de Machado de Assis (1899).",
-        "dica": "titulo, autor, ano = obra",
-        "resposta": "obra = (\"Dom Casmurro\", \"Machado de Assis\", 1899)\ntitulo, autor, ano = obra\nprint(f\"{titulo}, de {autor} ({ano})\")"
-      }
-    ],
-    "História": [
-      {
-        "titulo": "Marcos históricos",
-        "enunciado": "Crie a lista marcos = [1500, 1822, 1889] e acrescente 1964. Mostre a lista, a quantidade, o marco mais antigo (min) e o mais recente (max).",
-        "dica": "marcos.append(1964), len(marcos), min(marcos), max(marcos)",
-        "resposta": "marcos = [1500, 1822, 1889]\nmarcos.append(1964)\nprint(marcos)\nprint(f\"Quantidade: {len(marcos)}\")\nprint(f\"Mais antigo: {min(marcos)}\")\nprint(f\"Mais recente: {max(marcos)}\")"
-      },
-      {
-        "titulo": "Intervalos entre marcos",
-        "enunciado": "Dada anos = [1500, 1822, 1889, 1930], mostre o intervalo em anos entre cada marco e o seguinte.",
-        "dica": "for i in range(len(anos) - 1): e anos[i + 1] - anos[i].",
-        "resposta": "anos = [1500, 1822, 1889, 1930]\nfor i in range(len(anos) - 1):\n    intervalo = anos[i + 1] - anos[i]\n    print(f\"{anos[i]} a {anos[i + 1]}: {intervalo} anos\")"
-      },
-      {
-        "titulo": "Fato histórico imutável",
-        "enunciado": "Guarde em uma tupla evento = (\"Independência do Brasil\", 1822, \"São Paulo\"). Desempacote em nome, ano e local e mostre: Independência do Brasil aconteceu em 1822, em São Paulo.",
-        "dica": "Tuplas não mudam depois de criadas, ideal para fatos históricos fixos.",
-        "resposta": "evento = (\"Independência do Brasil\", 1822, \"São Paulo\")\nnome, ano, local = evento\nprint(f\"{nome} aconteceu em {ano}, em {local}.\")"
-      }
-    ],
-    "Matemática": [
-      {
-        "titulo": "Estatísticas das notas",
-        "enunciado": "Dada notas = [6, 8.5, 7, 9], mostre a soma, a média, a maior e a menor nota.",
-        "dica": "sum(notas), len(notas), max(notas) e min(notas).",
-        "resposta": "notas = [6, 8.5, 7, 9]\nprint(f\"Soma: {sum(notas)}\")\nprint(f\"Média: {sum(notas) / len(notas)}\")\nprint(f\"Maior: {max(notas)}\")\nprint(f\"Menor: {min(notas)}\")"
-      },
-      {
-        "titulo": "Só os pares",
-        "enunciado": "Crie uma lista vazia pares e use um for com um if para guardar nela apenas os números pares de 1 a 10. Mostre a lista.",
-        "dica": "pares = [] e pares.append(n) quando n % 2 == 0.",
-        "resposta": "pares = []\nfor n in range(1, 11):\n    if n % 2 == 0:\n        pares.append(n)\nprint(pares)"
-      },
-      {
-        "titulo": "Distância entre pontos",
-        "enunciado": "Dois pontos são tuplas: ponto_a = (1, 2) e ponto_b = (4, 6). Calcule a distância entre eles: ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5.",
-        "dica": "Desempacote: x1, y1 = ponto_a.",
-        "resposta": "ponto_a = (1, 2)\nponto_b = (4, 6)\nx1, y1 = ponto_a\nx2, y2 = ponto_b\ndistancia = ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5\nprint(f\"Distância: {distancia}\")"
-      }
-    ],
-    "Biologia": [
-      {
-        "titulo": "Lista de espécies",
-        "enunciado": "Crie especies = [\"onça-pintada\", \"arara-azul\", \"boto-cor-de-rosa\"], acrescente \"lobo-guará\", e mostre a quantidade e a lista em ordem alfabética.",
-        "dica": "especies.append(...) e depois especies.sort().",
-        "resposta": "especies = [\"onça-pintada\", \"arara-azul\", \"boto-cor-de-rosa\"]\nespecies.append(\"lobo-guará\")\nespecies.sort()\nprint(f\"{len(especies)} espécies\")\nprint(especies)"
-      },
-      {
-        "titulo": "Frequência cardíaca",
-        "enunciado": "Dadas as medidas = [72, 75, 80, 78, 70] (bpm), mostre a média (sem casas decimais) e a maior medida.",
-        "dica": "sum(medidas) / len(medidas) e max(medidas).",
-        "resposta": "medidas = [72, 75, 80, 78, 70]\nmedia = sum(medidas) / len(medidas)\nprint(f\"Média: {media:.0f} bpm\")\nprint(f\"Maior: {max(medidas)} bpm\")"
-      },
-      {
-        "titulo": "Códons do RNA",
-        "enunciado": "Dado rna = \"AUGGCUUAA\", separe a sequência em códons (grupos de 3 letras) e guarde em uma lista. Mostre a lista.",
-        "dica": "for i in range(0, len(rna), 3): e rna[i:i + 3].",
-        "resposta": "rna = \"AUGGCUUAA\"\ncodons = []\nfor i in range(0, len(rna), 3):\n    codons.append(rna[i:i + 3])\nprint(codons)"
-      }
-    ],
-    "Geografia": [
-      {
-        "titulo": "Capitais",
-        "enunciado": "Crie capitais = [\"Brasília\", \"Rio Branco\", \"Manaus\"], acrescente \"Belém\" e mostre a lista, o primeiro item, a quantidade e se \"Brasília\" está na lista.",
-        "dica": "\"Brasília\" in capitais devolve True ou False.",
-        "resposta": "capitais = [\"Brasília\", \"Rio Branco\", \"Manaus\"]\ncapitais.append(\"Belém\")\nprint(capitais)\nprint(f\"Primeira: {capitais[0]}\")\nprint(f\"Quantidade: {len(capitais)}\")\nprint(f\"Brasília está na lista? {'Brasília' in capitais}\")"
-      },
-      {
-        "titulo": "Temperaturas da semana",
-        "enunciado": "Dada temps = [28, 30, 27, 31, 29, 32, 26], mostre a maior, a menor e a média da semana (1 casa decimal).",
-        "dica": "max, min, sum e len.",
-        "resposta": "temps = [28, 30, 27, 31, 29, 32, 26]\nprint(f\"Maior: {max(temps)} °C\")\nprint(f\"Menor: {min(temps)} °C\")\nprint(f\"Média: {sum(temps) / len(temps):.1f} °C\")"
-      },
-      {
-        "titulo": "Coordenadas",
-        "enunciado": "Guarde as coordenadas de Brasília em uma tupla coord = (-15.79, -47.88), desempacote em latitude e longitude e mostre: Lat: -15.79, Lon: -47.88.",
-        "dica": "latitude, longitude = coord",
-        "resposta": "coord = (-15.79, -47.88)\nlatitude, longitude = coord\nprint(f\"Lat: {latitude}, Lon: {longitude}\")"
+        "titulo": "Notas da turma",
+        "enunciado": "As notas de redação são [7, 8.5, 6, 9, 5.5]. Mostre a média, a maior e a menor nota.",
+        "dica": "sum(notas) / len(notas), max(notas) e min(notas).",
+        "resposta": "notas = [7, 8.5, 6, 9, 5.5]\nmedia = sum(notas) / len(notas)\nprint(f\"Média: {media}\")\nprint(f\"Maior: {max(notas)}\")\nprint(f\"Menor: {min(notas)}\")"
       }
     ],
     "Filosofia": [
       {
-        "titulo": "Lista de pensadores",
-        "enunciado": "Crie pensadores = [\"Sócrates\", \"Platão\", \"Aristóteles\"], acrescente \"Descartes\" e mostre a quantidade e os três primeiros (use fatiamento).",
-        "dica": "pensadores[:3] pega do início até o índice 2.",
-        "resposta": "pensadores = [\"Sócrates\", \"Platão\", \"Aristóteles\"]\npensadores.append(\"Descartes\")\nprint(f\"Quantidade: {len(pensadores)}\")\nprint(pensadores[:3])"
+        "titulo": "Lista de filósofos",
+        "enunciado": "Crie a lista filosofos com \"Sócrates\", \"Platão\" e \"Aristóteles\". Mostre o primeiro, o último e a quantidade.",
+        "dica": "filosofos[0], filosofos[-1] e len(filosofos).",
+        "resposta": "filosofos = [\"Sócrates\", \"Platão\", \"Aristóteles\"]\nprint(filosofos[0])\nprint(filosofos[-1])\nprint(len(filosofos))"
       },
       {
-        "titulo": "Argumento em lista",
-        "enunciado": "Guarde as premissas em uma lista: [\"Todo humano é mortal\", \"Sócrates é humano\"]. Use um for para mostrar cada premissa e, depois, mostre: Logo, Sócrates é mortal.",
-        "dica": "for premissa in premissas:",
-        "resposta": "premissas = [\"Todo humano é mortal\", \"Sócrates é humano\"]\nfor premissa in premissas:\n    print(premissa)\nprint(\"Logo, Sócrates é mortal\")"
+        "titulo": "Ordem alfabética",
+        "enunciado": "Com nomes = [\"Platão\", \"Aristóteles\", \"Sócrates\", \"Kant\"], acrescente \"Descartes\" e mostre a lista em ordem alfabética (dica: sorted(nomes)).",
+        "dica": "nomes.append(\"Descartes\") e print(sorted(nomes)).",
+        "resposta": "nomes = [\"Platão\", \"Aristóteles\", \"Sócrates\", \"Kant\"]\nnomes.append(\"Descartes\")\nprint(sorted(nomes))"
       },
       {
-        "titulo": "Ficha do pensador",
-        "enunciado": "Guarde em uma tupla pensador = (\"Descartes\", 1596, \"Penso, logo existo\"), desempacote em nome, nascimento e frase e mostre: Descartes (1596): \"Penso, logo existo\".",
-        "dica": "Para aspas dentro do texto, use f'...' por fora.",
-        "resposta": "pensador = (\"Descartes\", 1596, \"Penso, logo existo\")\nnome, nascimento, frase = pensador\nprint(f'{nome} ({nascimento}): \"{frase}\"')"
+        "titulo": "Mestres e discípulos",
+        "enunciado": "Crie uma lista de tuplas com (\"Sócrates\", \"Platão\") e (\"Platão\", \"Aristóteles\"). Com um for, mostre \"Sócrates foi mestre de Platão\" e a frase equivalente para o segundo par.",
+        "dica": "No for, é possível separar a tupla em duas variáveis: for mestre, discipulo in pares:",
+        "resposta": "pares = [(\"Sócrates\", \"Platão\"), (\"Platão\", \"Aristóteles\")]\nfor mestre, discipulo in pares:\n    print(f\"{mestre} foi mestre de {discipulo}\")"
+      }
+    ],
+    "História": [
+      {
+        "titulo": "Datas importantes",
+        "enunciado": "Crie a lista anos com 1500, 1822, 1889 e 1930. Mostre o ano mais antigo, o mais recente e quantos anos há na lista.",
+        "dica": "min(anos), max(anos) e len(anos).",
+        "resposta": "anos = [1500, 1822, 1889, 1930]\nprint(min(anos))\nprint(max(anos))\nprint(len(anos))"
+      },
+      {
+        "titulo": "Intervalos entre datas",
+        "enunciado": "Com anos = [1500, 1822, 1889, 1930], mostre o intervalo entre cada data e a anterior.",
+        "dica": "Use for i in range(1, len(anos)) e a conta anos[i] - anos[i - 1].",
+        "resposta": "anos = [1500, 1822, 1889, 1930]\nfor i in range(1, len(anos)):\n    print(anos[i] - anos[i - 1])"
+      },
+      {
+        "titulo": "Linha do tempo",
+        "enunciado": "Crie uma lista de tuplas com (\"Chegada dos portugueses\", 1500), (\"Independência\", 1822) e (\"República\", 1889). Com um for, mostre cada uma no formato \"1500: Chegada dos portugueses\".",
+        "dica": "for nome, ano in eventos:",
+        "resposta": "eventos = [(\"Chegada dos portugueses\", 1500), (\"Independência\", 1822), (\"República\", 1889)]\nfor nome, ano in eventos:\n    print(f\"{ano}: {nome}\")"
+      }
+    ],
+    "Matemática": [
+      {
+        "titulo": "Estatísticas de uma lista",
+        "enunciado": "Com numeros = [4, 8, 15, 16, 23, 42], mostre a soma, a quantidade, o maior, o menor e a média.",
+        "dica": "sum, len, max, min, e a média é sum(numeros) / len(numeros).",
+        "resposta": "numeros = [4, 8, 15, 16, 23, 42]\nprint(f\"Soma: {sum(numeros)}\")\nprint(f\"Quantidade: {len(numeros)}\")\nprint(f\"Maior: {max(numeros)}\")\nprint(f\"Menor: {min(numeros)}\")\nprint(f\"Média: {sum(numeros) / len(numeros)}\")"
+      },
+      {
+        "titulo": "Só os pares",
+        "enunciado": "Com numeros = [4, 8, 15, 16, 23, 42], crie uma lista pares só com os números pares e mostre-a.",
+        "dica": "Comece com pares = []. No for, use if n % 2 == 0: pares.append(n).",
+        "resposta": "numeros = [4, 8, 15, 16, 23, 42]\npares = []\nfor n in numeros:\n    if n % 2 == 0:\n        pares.append(n)\nprint(pares)"
+      },
+      {
+        "titulo": "Quadrados",
+        "enunciado": "Crie uma lista quadrados com os quadrados dos números de 1 a 5, usando um for e append. Mostre a lista e a soma dos seus valores.",
+        "dica": "quadrados.append(n ** 2) dentro de for n in range(1, 6).",
+        "resposta": "quadrados = []\nfor n in range(1, 6):\n    quadrados.append(n ** 2)\nprint(quadrados)\nprint(sum(quadrados))"
+      }
+    ],
+    "Biologia": [
+      {
+        "titulo": "Altura das plantas",
+        "enunciado": "As alturas (em cm) de 4 plantas são [12, 15, 9, 14]. Mostre a média, a maior e a menor altura.",
+        "dica": "sum(alturas) / len(alturas), max(alturas) e min(alturas).",
+        "resposta": "alturas = [12, 15, 9, 14]\nprint(f\"Média: {sum(alturas) / len(alturas)} cm\")\nprint(f\"Maior: {max(alturas)} cm\")\nprint(f\"Menor: {min(alturas)} cm\")"
+      },
+      {
+        "titulo": "Classificação do ser humano",
+        "enunciado": "Uma tupla guarda a classificação do ser humano: (\"Animalia\", \"Chordata\", \"Mammalia\", \"Primates\", \"Hominidae\", \"Homo\", \"sapiens\"). Mostre o gênero (posição 5), a espécie (posição 6) e o nome científico completo.",
+        "dica": "classificacao[5] e classificacao[6]. Junte com um espaço.",
+        "resposta": "classificacao = (\"Animalia\", \"Chordata\", \"Mammalia\", \"Primates\", \"Hominidae\", \"Homo\", \"sapiens\")\ngenero = classificacao[5]\nespecie = classificacao[6]\nprint(f\"Gênero: {genero}\")\nprint(f\"Espécie: {especie}\")\nprint(f\"Nome científico: {genero} {especie}\")"
+      },
+      {
+        "titulo": "Fita complementar de DNA",
+        "enunciado": "Com dna = [\"A\", \"T\", \"G\", \"C\"], crie a lista complementar trocando A por T, T por A, G por C e C por G, e mostre-a.",
+        "dica": "Percorra com for e use if/elif para escolher a base complementar; acrescente com append.",
+        "resposta": "dna = [\"A\", \"T\", \"G\", \"C\"]\ncomplementar = []\nfor base in dna:\n    if base == \"A\":\n        complementar.append(\"T\")\n    elif base == \"T\":\n        complementar.append(\"A\")\n    elif base == \"G\":\n        complementar.append(\"C\")\n    else:\n        complementar.append(\"G\")\nprint(complementar)"
+      }
+    ],
+    "Química": [
+      {
+        "titulo": "Primeiros elementos",
+        "enunciado": "Crie a lista elementos com \"H\", \"He\", \"Li\" e \"Be\". Mostre cada elemento com seu número atômico (posição + 1), no formato \"1: H\".",
+        "dica": "for i in range(len(elementos)) e elementos[i]. O número é i + 1.",
+        "resposta": "elementos = [\"H\", \"He\", \"Li\", \"Be\"]\nfor i in range(len(elementos)):\n    print(f\"{i + 1}: {elementos[i]}\")"
+      },
+      {
+        "titulo": "Tupla do carbono",
+        "enunciado": "Crie a tupla carbono = (\"carbono\", \"C\", 6, 12) com nome, símbolo, número atômico e massa atômica. Mostre uma linha para cada informação.",
+        "dica": "carbono[0], carbono[1], carbono[2] e carbono[3].",
+        "resposta": "carbono = (\"carbono\", \"C\", 6, 12)\nprint(f\"Nome: {carbono[0]}\")\nprint(f\"Símbolo: {carbono[1]}\")\nprint(f\"Número atômico: {carbono[2]}\")\nprint(f\"Massa atômica: {carbono[3]}\")"
+      },
+      {
+        "titulo": "Massa molar da glicose",
+        "enunciado": "A glicose (C6H12O6) tem 6 C (massa 12), 12 H (massa 1) e 6 O (massa 16). Use uma lista de tuplas (símbolo, massa, quantidade) e um for para calcular a massa molar.",
+        "dica": "Em cada volta, some massa * quantidade a um acumulador total.",
+        "resposta": "composicao = [(\"C\", 12, 6), (\"H\", 1, 12), (\"O\", 16, 6)]\ntotal = 0\nfor simbolo, massa, quantidade in composicao:\n    total = total + massa * quantidade\nprint(f\"Massa molar: {total} g/mol\")"
+      }
+    ],
+    "Geografia": [
+      {
+        "titulo": "Lista de capitais",
+        "enunciado": "Crie a lista capitais com \"Brasília\", \"Lisboa\", \"Tóquio\" e \"Ottawa\". Acrescente \"Camberra\" e mostre a primeira, a última e a quantidade.",
+        "dica": "capitais.append(\"Camberra\"), capitais[0], capitais[-1] e len(capitais).",
+        "resposta": "capitais = [\"Brasília\", \"Lisboa\", \"Tóquio\", \"Ottawa\"]\ncapitais.append(\"Camberra\")\nprint(capitais[0])\nprint(capitais[-1])\nprint(len(capitais))"
+      },
+      {
+        "titulo": "Temperaturas da semana",
+        "enunciado": "As temperaturas de 7 dias foram [28, 30, 27, 31, 29, 26, 25]. Mostre a média, a maior e a menor.",
+        "dica": "sum(temperaturas) / len(temperaturas), max e min.",
+        "resposta": "temperaturas = [28, 30, 27, 31, 29, 26, 25]\nprint(f\"Média: {sum(temperaturas) / len(temperaturas)}\")\nprint(f\"Maior: {max(temperaturas)}\")\nprint(f\"Menor: {min(temperaturas)}\")"
+      },
+      {
+        "titulo": "Coordenadas",
+        "enunciado": "Guarde as coordenadas (latitude, longitude) em tuplas: brasilia = (-15.8, -47.9) e lisboa = (38.7, -9.1). Mostre as duas e a diferença de latitude entre elas, sempre positiva (dica: abs()).",
+        "dica": "brasilia[0] é a latitude. abs(x) devolve o valor sem sinal.",
+        "resposta": "brasilia = (-15.8, -47.9)\nlisboa = (38.7, -9.1)\nprint(f\"Brasília: {brasilia[0]}, {brasilia[1]}\")\nprint(f\"Lisboa: {lisboa[0]}, {lisboa[1]}\")\ndiferenca = abs(brasilia[0] - lisboa[0])\nprint(f\"Diferença de latitude: {diferenca:.1f} graus\")"
       }
     ],
     "Artes": [
       {
         "titulo": "Paleta de cores",
-        "enunciado": "Crie cores = [\"vermelho\", \"azul\", \"amarelo\"], acrescente \"verde\", remova \"vermelho\" e mostre a lista e a quantidade de cores.",
-        "dica": "cores.append(...) e cores.remove(...).",
-        "resposta": "cores = [\"vermelho\", \"azul\", \"amarelo\"]\ncores.append(\"verde\")\ncores.remove(\"vermelho\")\nprint(cores)\nprint(f\"{len(cores)} cores\")"
+        "enunciado": "Crie a lista paleta com \"vermelho\", \"azul\" e \"amarelo\". Acrescente \"verde\", mostre quantas cores há e, com um for, mostre cada uma.",
+        "dica": "paleta.append(\"verde\"), len(paleta) e for cor in paleta:",
+        "resposta": "paleta = [\"vermelho\", \"azul\", \"amarelo\"]\npaleta.append(\"verde\")\nprint(len(paleta))\nfor cor in paleta:\n    print(cor)"
       },
       {
-        "titulo": "Cor RGB",
-        "enunciado": "Uma cor é uma tupla cor = (255, 128, 0). Desempacote em r, g e b, mostre os valores e o brilho médio ((r + g + b) / 3, sem casas decimais).",
-        "dica": "r, g, b = cor",
-        "resposta": "cor = (255, 128, 0)\nr, g, b = cor\nprint(f\"R={r}, G={g}, B={b}\")\nprint(f\"Brilho médio: {(r + g + b) / 3:.0f}\")"
+        "titulo": "Cores primárias",
+        "enunciado": "Crie a tupla primarias = (\"vermelho\", \"amarelo\", \"azul\"). Mostre cada cor com um for e depois quantas há.",
+        "dica": "for cor in primarias: e len(primarias).",
+        "resposta": "primarias = (\"vermelho\", \"amarelo\", \"azul\")\nfor cor in primarias:\n    print(cor)\nprint(len(primarias))"
       },
       {
-        "titulo": "Obras da exposição",
-        "enunciado": "Dada obras = [\"Abaporu\", \"Operários\", \"A Negra\"], ordene a lista e mostre numerada: 1. A Negra, 2. Abaporu...",
-        "dica": "obras.sort() e for i in range(len(obras)): com obras[i].",
-        "resposta": "obras = [\"Abaporu\", \"Operários\", \"A Negra\"]\nobras.sort()\nfor i in range(len(obras)):\n    print(f\"{i + 1}. {obras[i]}\")"
+        "titulo": "Área das telas",
+        "enunciado": "As larguras de 4 telas são [30, 40, 50, 60] e as alturas, [20, 30, 40, 50]. Crie a lista areas com a área de cada tela e mostre-a, junto com a soma.",
+        "dica": "for i in range(len(larguras)) e larguras[i] * alturas[i].",
+        "resposta": "larguras = [30, 40, 50, 60]\nalturas = [20, 30, 40, 50]\nareas = []\nfor i in range(len(larguras)):\n    areas.append(larguras[i] * alturas[i])\nprint(areas)\nprint(sum(areas))"
       }
     ],
     "Música": [
       {
+        "titulo": "Escala de Dó",
+        "enunciado": "Crie a lista escala com \"Dó\", \"Ré\", \"Mi\", \"Fá\", \"Sol\", \"Lá\" e \"Si\". Mostre quantas notas há, a primeira, a última e a quinta nota.",
+        "dica": "len(escala), escala[0], escala[-1] e escala[4] (a contagem começa em 0).",
+        "resposta": "escala = [\"Dó\", \"Ré\", \"Mi\", \"Fá\", \"Sol\", \"Lá\", \"Si\"]\nprint(len(escala))\nprint(escala[0])\nprint(escala[-1])\nprint(escala[4])"
+      },
+      {
         "titulo": "Progressão de acordes",
-        "enunciado": "Crie progressao = [\"C\", \"Am\", \"F\", \"G\"], acrescente \"C\" no final e mostre a quantidade de acordes e a progressão separada por \" | \".",
-        "dica": "\" | \".join(progressao) junta os itens da lista em um texto.",
-        "resposta": "progressao = [\"C\", \"Am\", \"F\", \"G\"]\nprogressao.append(\"C\")\nprint(f\"{len(progressao)} acordes\")\nprint(\" | \".join(progressao))"
+        "enunciado": "Crie a lista progressao = [\"C\", \"Am\", \"F\", \"G\"]. Acrescente \"C\" no fim, mostre quantos acordes há e, com um for, mostre cada um.",
+        "dica": "progressao.append(\"C\"), len(progressao) e for acorde in progressao:",
+        "resposta": "progressao = [\"C\", \"Am\", \"F\", \"G\"]\nprogressao.append(\"C\")\nprint(len(progressao))\nfor acorde in progressao:\n    print(acorde)"
       },
       {
-        "titulo": "Transpondo uma escala",
-        "enunciado": "Dada a escala de Dó maior em MIDI, escala = [60, 62, 64, 65, 67, 69, 71, 72], crie uma nova lista com todas as notas transpostas 2 semitons acima e mostre-a.",
-        "dica": "nova = [] e, dentro de um for, nova.append(nota + 2).",
-        "resposta": "escala = [60, 62, 64, 65, 67, 69, 71, 72]\nnova = []\nfor nota in escala:\n    nova.append(nota + 2)\nprint(nova)"
-      },
-      {
-        "titulo": "Fórmula de compasso",
-        "enunciado": "Guarde a fórmula de compasso em uma tupla compasso = (3, 4), desempacote em numerador e denominador e mostre: Compasso 3/4: 3 tempos por compasso.",
-        "dica": "numerador, denominador = compasso",
-        "resposta": "compasso = (3, 4)\nnumerador, denominador = compasso\nprint(f\"Compasso {numerador}/{denominador}: {numerador} tempos por compasso\")"
-      }
-    ],
-    "Química": [
-      {
-        "titulo": "Lista de elementos",
-        "enunciado": "Crie elementos = [\"H\", \"O\", \"C\"], acrescente \"N\" e mostre a quantidade e a lista em ordem alfabética.",
-        "dica": "elementos.append(...) e elementos.sort().",
-        "resposta": "elementos = [\"H\", \"O\", \"C\"]\nelementos.append(\"N\")\nelementos.sort()\nprint(f\"{len(elementos)} elementos\")\nprint(elementos)"
-      },
-      {
-        "titulo": "Massa molar da glicose",
-        "enunciado": "A glicose é C6H12O6. Use três listas: simbolos = [\"C\", \"H\", \"O\"], quantidades = [6, 12, 6] e massas = [12, 1, 16]. Calcule a massa molar com um for.",
-        "dica": "Percorra os índices com range(len(simbolos)) e some quantidades[i] * massas[i].",
-        "resposta": "simbolos = [\"C\", \"H\", \"O\"]\nquantidades = [6, 12, 6]\nmassas = [12, 1, 16]\ntotal = 0\nfor i in range(len(simbolos)):\n    total = total + quantidades[i] * massas[i]\nprint(f\"Massa molar: {total} g/mol\")"
-      },
-      {
-        "titulo": "Ficha do elemento",
-        "enunciado": "Guarde em uma tupla elemento = (\"Ferro\", \"Fe\", 26, 55.85), desempacote em nome, simbolo, numero_atomico e massa e mostre: Ferro (Fe): Z = 26, massa atômica = 55.85.",
-        "dica": "nome, simbolo, numero_atomico, massa = elemento",
-        "resposta": "elemento = (\"Ferro\", \"Fe\", 26, 55.85)\nnome, simbolo, numero_atomico, massa = elemento\nprint(f\"{nome} ({simbolo}): Z = {numero_atomico}, massa atômica = {massa}\")"
+        "titulo": "Transposição de notas",
+        "enunciado": "Com notas = [60, 62, 64, 65, 67] (números MIDI), crie a lista transpostas com cada nota 2 semitons acima e mostre-a.",
+        "dica": "transpostas.append(n + 2) dentro de for n in notas:",
+        "resposta": "notas = [60, 62, 64, 65, 67]\ntranspostas = []\nfor n in notas:\n    transpostas.append(n + 2)\nprint(transpostas)"
       }
     ],
     "Física": [
       {
-        "titulo": "Média de medições",
-        "enunciado": "Em um experimento, o tempo de queda foi medido cinco vezes: tempos = [2.1, 2.0, 2.2, 1.9, 2.3] (s). Mostre a média e a diferença entre a maior e a menor medida, com 2 casas decimais.",
-        "dica": "sum / len e max - min.",
-        "resposta": "tempos = [2.1, 2.0, 2.2, 1.9, 2.3]\nmedia = sum(tempos) / len(tempos)\namplitude = max(tempos) - min(tempos)\nprint(f\"Média: {media:.2f} s\")\nprint(f\"Amplitude: {amplitude:.2f} s\")"
+        "titulo": "Medidas de velocidade",
+        "enunciado": "As velocidades medidas (m/s) foram [10, 15, 20, 25]. Mostre a média e a maior.",
+        "dica": "sum(velocidades) / len(velocidades) e max(velocidades).",
+        "resposta": "velocidades = [10, 15, 20, 25]\nprint(f\"Média: {sum(velocidades) / len(velocidades)} m/s\")\nprint(f\"Maior: {max(velocidades)} m/s\")"
       },
       {
-        "titulo": "Energias de vários objetos",
-        "enunciado": "Objetos de massas [1, 2, 5] kg se movem a 3 m/s. Crie uma lista com a energia cinética de cada um (m * v ** 2 / 2) e mostre-a.",
-        "dica": "energias = [] e energias.append(...) dentro de um for.",
-        "resposta": "massas = [1, 2, 5]\nv = 3\nenergias = []\nfor m in massas:\n    energias.append(m * v ** 2 / 2)\nprint(energias)"
+        "titulo": "Constante em tupla",
+        "enunciado": "Crie a tupla constante = (\"g\", 9.8, \"m/s²\") com símbolo, valor e unidade. Mostre no formato \"g = 9.8 m/s²\".",
+        "dica": "constante[0], constante[1] e constante[2] em uma f-string.",
+        "resposta": "constante = (\"g\", 9.8, \"m/s²\")\nprint(f\"{constante[0]} = {constante[1]} {constante[2]}\")"
       },
       {
-        "titulo": "Soma de vetores",
-        "enunciado": "Vetores são tuplas: v1 = (3, 4) e v2 = (1, 2). Calcule a soma (componente a componente) como uma nova tupla e o módulo dela (x ** 2 + y ** 2) ** 0.5, com 2 casas decimais.",
-        "dica": "soma = (v1[0] + v2[0], v1[1] + v2[1])",
-        "resposta": "v1 = (3, 4)\nv2 = (1, 2)\nsoma = (v1[0] + v2[0], v1[1] + v2[1])\nmodulo = (soma[0] ** 2 + soma[1] ** 2) ** 0.5\nprint(soma)\nprint(f\"Módulo: {modulo:.2f}\")"
+        "titulo": "Tabela de queda",
+        "enunciado": "Com tempos = [1, 2, 3, 4] (segundos) e g = 10, crie a lista alturas com 5 * t ** 2 para cada tempo. Mostre a lista e a maior altura.",
+        "dica": "alturas.append(5 * t ** 2) dentro de for t in tempos:",
+        "resposta": "tempos = [1, 2, 3, 4]\nalturas = []\nfor t in tempos:\n    alturas.append(5 * t ** 2)\nprint(alturas)\nprint(max(alturas))"
+      }
+    ]
+  },
+  "dicionarios": {
+    "Português": [
+      {
+        "titulo": "Ficha de livro",
+        "enunciado": "Crie o dicionário livro com titulo \"Dom Casmurro\", autor \"Machado de Assis\" e ano 1899. Mostre cada informação em uma linha.",
+        "dica": "livro[\"titulo\"], livro[\"autor\"] e livro[\"ano\"].",
+        "resposta": "livro = {\"titulo\": \"Dom Casmurro\", \"autor\": \"Machado de Assis\", \"ano\": 1899}\nprint(livro[\"titulo\"])\nprint(livro[\"autor\"])\nprint(livro[\"ano\"])"
+      },
+      {
+        "titulo": "Acrescentando informações",
+        "enunciado": "Com livro = {\"titulo\": \"Dom Casmurro\", \"autor\": \"Machado de Assis\"}, acrescente a chave \"genero\" com o valor \"romance\" e mostre o dicionário inteiro.",
+        "dica": "livro[\"genero\"] = \"romance\"",
+        "resposta": "livro = {\"titulo\": \"Dom Casmurro\", \"autor\": \"Machado de Assis\"}\nlivro[\"genero\"] = \"romance\"\nprint(livro)"
+      },
+      {
+        "titulo": "Contando palavras",
+        "enunciado": "Com frase = \"a vida é bela e a vida é boa\", crie um dicionário contagem com quantas vezes cada palavra aparece e mostre uma linha por palavra, no formato \"vida: 2\".",
+        "dica": "Use frase.split() para separar as palavras. Se a palavra já está no dicionário, some 1; senão, comece com 1.",
+        "resposta": "frase = \"a vida é bela e a vida é boa\"\ncontagem = {}\nfor palavra in frase.split():\n    if palavra in contagem:\n        contagem[palavra] = contagem[palavra] + 1\n    else:\n        contagem[palavra] = 1\nfor palavra, quantidade in contagem.items():\n    print(f\"{palavra}: {quantidade}\")"
+      }
+    ],
+    "Filosofia": [
+      {
+        "titulo": "Ficha de pensador",
+        "enunciado": "Crie o dicionário pensador com nome \"Aristóteles\", epoca \"Grécia Antiga\" e obra \"Ética a Nicômaco\". Mostre cada informação em uma linha.",
+        "dica": "pensador[\"nome\"], pensador[\"epoca\"] e pensador[\"obra\"].",
+        "resposta": "pensador = {\"nome\": \"Aristóteles\", \"epoca\": \"Grécia Antiga\", \"obra\": \"Ética a Nicômaco\"}\nprint(pensador[\"nome\"])\nprint(pensador[\"epoca\"])\nprint(pensador[\"obra\"])"
+      },
+      {
+        "titulo": "Dicionário de conceitos",
+        "enunciado": "Crie o dicionário conceitos com \"ética\": \"estudo da conduta\" e \"lógica\": \"estudo do raciocínio\". Acrescente \"estética\": \"estudo do belo\" e mostre cada conceito com sua definição, no formato \"ética: estudo da conduta\".",
+        "dica": "conceitos[\"estética\"] = ... e for conceito, definicao in conceitos.items():",
+        "resposta": "conceitos = {\"ética\": \"estudo da conduta\", \"lógica\": \"estudo do raciocínio\"}\nconceitos[\"estética\"] = \"estudo do belo\"\nfor conceito, definicao in conceitos.items():\n    print(f\"{conceito}: {definicao}\")"
+      },
+      {
+        "titulo": "Votação do debate",
+        "enunciado": "Os votos de um debate foram {\"a favor\": 12, \"contra\": 9, \"abstenção\": 4}. Calcule o total de votos e mostre a porcentagem de cada opção, sem casas decimais.",
+        "dica": "total = sum(votos.values()). Em cada volta, qtd / total * 100.",
+        "resposta": "votos = {\"a favor\": 12, \"contra\": 9, \"abstenção\": 4}\ntotal = sum(votos.values())\nfor opcao, quantidade in votos.items():\n    print(f\"{opcao}: {quantidade / total * 100:.0f}%\")"
+      }
+    ],
+    "História": [
+      {
+        "titulo": "Ficha de acontecimento",
+        "enunciado": "Crie o dicionário evento com nome \"Independência do Brasil\", ano 1822 e local \"Ipiranga\". Mostre cada informação em uma linha.",
+        "dica": "evento[\"nome\"], evento[\"ano\"] e evento[\"local\"].",
+        "resposta": "evento = {\"nome\": \"Independência do Brasil\", \"ano\": 1822, \"local\": \"Ipiranga\"}\nprint(evento[\"nome\"])\nprint(evento[\"ano\"])\nprint(evento[\"local\"])"
+      },
+      {
+        "titulo": "Datas e eventos",
+        "enunciado": "Crie o dicionário datas com 1500: \"Chegada dos portugueses\", 1822: \"Independência\" e 1889: \"Proclamação da República\". Mostre o evento de 1822 e depois todos os pares no formato \"1500: Chegada dos portugueses\".",
+        "dica": "datas[1822] e for ano, evento in datas.items():",
+        "resposta": "datas = {1500: \"Chegada dos portugueses\", 1822: \"Independência\", 1889: \"Proclamação da República\"}\nprint(datas[1822])\nfor ano, evento in datas.items():\n    print(f\"{ano}: {evento}\")"
+      },
+      {
+        "titulo": "Século de cada evento",
+        "enunciado": "Com o dicionário datas do exercício anterior, crie o dicionário seculos que associa cada evento ao seu século (século = (ano - 1) // 100 + 1) e mostre-o linha a linha.",
+        "dica": "seculos[evento] = (ano - 1) // 100 + 1 dentro de for ano, evento in datas.items():",
+        "resposta": "datas = {1500: \"Chegada dos portugueses\", 1822: \"Independência\", 1889: \"Proclamação da República\"}\nseculos = {}\nfor ano, evento in datas.items():\n    seculos[evento] = (ano - 1) // 100 + 1\nfor evento, seculo in seculos.items():\n    print(f\"{evento}: século {seculo}\")"
+      }
+    ],
+    "Matemática": [
+      {
+        "titulo": "Área do triângulo",
+        "enunciado": "Crie o dicionário triangulo com base 6 e altura 4. Calcule a área (base * altura / 2) usando os valores do dicionário e mostre o resultado.",
+        "dica": "triangulo[\"base\"] * triangulo[\"altura\"] / 2",
+        "resposta": "triangulo = {\"base\": 6, \"altura\": 4}\narea = triangulo[\"base\"] * triangulo[\"altura\"] / 2\nprint(f\"Área: {area}\")"
+      },
+      {
+        "titulo": "Média da turma",
+        "enunciado": "As notas são {\"Ana\": 8, \"Bruno\": 6.5, \"Carla\": 9}. Mostre a média da turma com 2 casas decimais.",
+        "dica": "sum(notas.values()) / len(notas)",
+        "resposta": "notas = {\"Ana\": 8, \"Bruno\": 6.5, \"Carla\": 9}\nmedia = sum(notas.values()) / len(notas)\nprint(f\"Média: {media:.2f}\")"
+      },
+      {
+        "titulo": "Número mais frequente",
+        "enunciado": "Com dados = [1, 2, 2, 3, 3, 3, 4], crie o dicionário contagem com quantas vezes cada número aparece e descubra qual aparece mais (a moda).",
+        "dica": "Conte com contagem[n] = contagem.get(n, 0) + 1 e depois procure a maior quantidade com um for.",
+        "resposta": "dados = [1, 2, 2, 3, 3, 3, 4]\ncontagem = {}\nfor n in dados:\n    contagem[n] = contagem.get(n, 0) + 1\nmoda = None\nmaior = 0\nfor numero, quantidade in contagem.items():\n    if quantidade > maior:\n        maior = quantidade\n        moda = numero\nprint(f\"Moda: {moda} (aparece {maior} vezes)\")"
+      }
+    ],
+    "Biologia": [
+      {
+        "titulo": "Ficha de animal",
+        "enunciado": "Crie o dicionário animal com nome \"onça-pintada\", classe \"mamífero\" e dieta \"carnívoro\". Mostre cada informação em uma linha.",
+        "dica": "animal[\"nome\"], animal[\"classe\"] e animal[\"dieta\"].",
+        "resposta": "animal = {\"nome\": \"onça-pintada\", \"classe\": \"mamífero\", \"dieta\": \"carnívoro\"}\nprint(animal[\"nome\"])\nprint(animal[\"classe\"])\nprint(animal[\"dieta\"])"
+      },
+      {
+        "titulo": "Contando bases",
+        "enunciado": "Com dna = \"ATGCGTACGA\", crie o dicionário contagem começando com {\"A\": 0, \"T\": 0, \"G\": 0, \"C\": 0} e conte cada base com um for. Mostre o dicionário.",
+        "dica": "contagem[base] = contagem[base] + 1 dentro de for base in dna:",
+        "resposta": "dna = \"ATGCGTACGA\"\ncontagem = {\"A\": 0, \"T\": 0, \"G\": 0, \"C\": 0}\nfor base in dna:\n    contagem[base] = contagem[base] + 1\nprint(contagem)"
+      },
+      {
+        "titulo": "Código genético",
+        "enunciado": "Use o dicionário codons = {\"AUG\": \"Metionina\", \"UUU\": \"Fenilalanina\", \"GGC\": \"Glicina\"} e a lista rna = [\"AUG\", \"UUU\", \"GGC\"]. Mostre cada códon com o aminoácido correspondente, no formato \"AUG: Metionina\".",
+        "dica": "for codon in rna: e codons[codon]",
+        "resposta": "codons = {\"AUG\": \"Metionina\", \"UUU\": \"Fenilalanina\", \"GGC\": \"Glicina\"}\nrna = [\"AUG\", \"UUU\", \"GGC\"]\nfor codon in rna:\n    print(f\"{codon}: {codons[codon]}\")"
+      }
+    ],
+    "Química": [
+      {
+        "titulo": "Ficha de elemento",
+        "enunciado": "Crie o dicionário elemento com nome \"Oxigênio\", simbolo \"O\", numero_atomico 8 e massa 16. Mostre cada informação em uma linha.",
+        "dica": "elemento[\"nome\"], elemento[\"simbolo\"] e assim por diante.",
+        "resposta": "elemento = {\"nome\": \"Oxigênio\", \"simbolo\": \"O\", \"numero_atomico\": 8, \"massa\": 16}\nprint(elemento[\"nome\"])\nprint(elemento[\"simbolo\"])\nprint(elemento[\"numero_atomico\"])\nprint(elemento[\"massa\"])"
+      },
+      {
+        "titulo": "Massas atômicas",
+        "enunciado": "Crie o dicionário massas com \"H\": 1, \"C\": 12 e \"O\": 16. Calcule a massa molar da água (H2O) e do gás carbônico (CO2) usando o dicionário.",
+        "dica": "Água: massas[\"H\"] * 2 + massas[\"O\"]. CO2: massas[\"C\"] + massas[\"O\"] * 2.",
+        "resposta": "massas = {\"H\": 1, \"C\": 12, \"O\": 16}\nagua = massas[\"H\"] * 2 + massas[\"O\"]\nco2 = massas[\"C\"] + massas[\"O\"] * 2\nprint(f\"H2O: {agua} g/mol\")\nprint(f\"CO2: {co2} g/mol\")"
+      },
+      {
+        "titulo": "Composição da glicose",
+        "enunciado": "A glicose tem a composição {\"C\": 6, \"H\": 12, \"O\": 6} e as massas atômicas são {\"H\": 1, \"C\": 12, \"O\": 16}. Calcule a massa molar e o número total de átomos.",
+        "dica": "for elemento, quantidade in composicao.items(): some massas[elemento] * quantidade. O total de átomos é sum(composicao.values()).",
+        "resposta": "massas = {\"H\": 1, \"C\": 12, \"O\": 16}\ncomposicao = {\"C\": 6, \"H\": 12, \"O\": 6}\ntotal = 0\nfor elemento, quantidade in composicao.items():\n    total = total + massas[elemento] * quantidade\nprint(f\"Massa molar: {total} g/mol\")\nprint(f\"Átomos: {sum(composicao.values())}\")"
+      }
+    ],
+    "Geografia": [
+      {
+        "titulo": "Ficha de país",
+        "enunciado": "Crie o dicionário pais com nome \"Brasil\", capital \"Brasília\" e continente \"América do Sul\". Mostre cada informação em uma linha.",
+        "dica": "pais[\"nome\"], pais[\"capital\"] e pais[\"continente\"].",
+        "resposta": "pais = {\"nome\": \"Brasil\", \"capital\": \"Brasília\", \"continente\": \"América do Sul\"}\nprint(pais[\"nome\"])\nprint(pais[\"capital\"])\nprint(pais[\"continente\"])"
+      },
+      {
+        "titulo": "Capitais do mundo",
+        "enunciado": "Crie o dicionário capitais com \"Brasil\": \"Brasília\", \"Portugal\": \"Lisboa\", \"Japão\": \"Tóquio\" e \"Canadá\": \"Ottawa\". Mostre a capital do Japão, acrescente \"Austrália\": \"Camberra\" e mostre quantos países há.",
+        "dica": "capitais[\"Japão\"], capitais[\"Austrália\"] = ... e len(capitais).",
+        "resposta": "capitais = {\"Brasil\": \"Brasília\", \"Portugal\": \"Lisboa\", \"Japão\": \"Tóquio\", \"Canadá\": \"Ottawa\"}\nprint(capitais[\"Japão\"])\ncapitais[\"Austrália\"] = \"Camberra\"\nprint(len(capitais))"
+      },
+      {
+        "titulo": "Cidades e populações",
+        "enunciado": "Com cidades = {\"Alfa\": 120000, \"Beta\": 90000, \"Gama\": 200000}, mostre o total de habitantes e qual é a cidade mais populosa.",
+        "dica": "sum(cidades.values()) e um for guardando a maior população vista até o momento.",
+        "resposta": "cidades = {\"Alfa\": 120000, \"Beta\": 90000, \"Gama\": 200000}\nprint(f\"Total: {sum(cidades.values())}\")\nmaior_cidade = None\nmaior_populacao = 0\nfor nome, populacao in cidades.items():\n    if populacao > maior_populacao:\n        maior_populacao = populacao\n        maior_cidade = nome\nprint(f\"Mais populosa: {maior_cidade}\")"
+      }
+    ],
+    "Artes": [
+      {
+        "titulo": "Ficha de obra",
+        "enunciado": "Crie o dicionário obra com titulo \"Abaporu\", artista \"Tarsila do Amaral\" e ano 1928. Mostre cada informação em uma linha.",
+        "dica": "obra[\"titulo\"], obra[\"artista\"] e obra[\"ano\"].",
+        "resposta": "obra = {\"titulo\": \"Abaporu\", \"artista\": \"Tarsila do Amaral\", \"ano\": 1928}\nprint(obra[\"titulo\"])\nprint(obra[\"artista\"])\nprint(obra[\"ano\"])"
+      },
+      {
+        "titulo": "Cores em RGB",
+        "enunciado": "Crie o dicionário cores com \"vermelho\": (255, 0, 0), \"verde\": (0, 255, 0) e \"azul\": (0, 0, 255). Acrescente \"amarelo\": (255, 255, 0) e mostre cada cor com seu valor, no formato \"verde: (0, 255, 0)\".",
+        "dica": "cores[\"amarelo\"] = (255, 255, 0) e for nome, rgb in cores.items():",
+        "resposta": "cores = {\"vermelho\": (255, 0, 0), \"verde\": (0, 255, 0), \"azul\": (0, 0, 255)}\ncores[\"amarelo\"] = (255, 255, 0)\nfor nome, rgb in cores.items():\n    print(f\"{nome}: {rgb}\")"
+      },
+      {
+        "titulo": "Estoque de tintas",
+        "enunciado": "O estoque é {\"vermelho\": 3, \"azul\": 0, \"amarelo\": 5} (tubos). Com um for, mostre \"Comprar azul\" para as cores que acabaram e \"vermelho: 3 tubos\" para as demais.",
+        "dica": "for cor, quantidade in estoque.items(): e if quantidade == 0:",
+        "resposta": "estoque = {\"vermelho\": 3, \"azul\": 0, \"amarelo\": 5}\nfor cor, quantidade in estoque.items():\n    if quantidade == 0:\n        print(f\"Comprar {cor}\")\n    else:\n        print(f\"{cor}: {quantidade} tubos\")"
+      }
+    ],
+    "Música": [
+      {
+        "titulo": "Ficha de música",
+        "enunciado": "Crie o dicionário musica com titulo \"Garota de Ipanema\", compositores \"Tom Jobim e Vinicius de Moraes\" e ano 1962. Mostre cada informação em uma linha.",
+        "dica": "musica[\"titulo\"], musica[\"compositores\"] e musica[\"ano\"].",
+        "resposta": "musica = {\"titulo\": \"Garota de Ipanema\", \"compositores\": \"Tom Jobim e Vinicius de Moraes\", \"ano\": 1962}\nprint(musica[\"titulo\"])\nprint(musica[\"compositores\"])\nprint(musica[\"ano\"])"
+      },
+      {
+        "titulo": "Notas e números MIDI",
+        "enunciado": "Crie o dicionário midi com \"Dó\": 60, \"Ré\": 62 e \"Mi\": 64. Mostre o número do Ré, acrescente \"Fá\": 65 e crie o dicionário transposto com cada nota 2 semitons acima. Mostre-o.",
+        "dica": "transposto[nota] = numero + 2 dentro de for nota, numero in midi.items():",
+        "resposta": "midi = {\"Dó\": 60, \"Ré\": 62, \"Mi\": 64}\nprint(midi[\"Ré\"])\nmidi[\"Fá\"] = 65\ntransposto = {}\nfor nota, numero in midi.items():\n    transposto[nota] = numero + 2\nprint(transposto)"
+      },
+      {
+        "titulo": "Acordes mais usados",
+        "enunciado": "Com progressao = [\"C\", \"Am\", \"F\", \"G\", \"C\", \"F\", \"G\", \"C\"], conte quantas vezes cada acorde aparece em um dicionário e mostre uma linha por acorde, no formato \"C: 3\".",
+        "dica": "contagem[acorde] = contagem.get(acorde, 0) + 1",
+        "resposta": "progressao = [\"C\", \"Am\", \"F\", \"G\", \"C\", \"F\", \"G\", \"C\"]\ncontagem = {}\nfor acorde in progressao:\n    contagem[acorde] = contagem.get(acorde, 0) + 1\nfor acorde, quantidade in contagem.items():\n    print(f\"{acorde}: {quantidade}\")"
+      }
+    ],
+    "Física": [
+      {
+        "titulo": "Ficha de planeta",
+        "enunciado": "Crie o dicionário planeta com nome \"Terra\", gravidade 9.8 e luas 1. Mostre cada informação em uma linha.",
+        "dica": "planeta[\"nome\"], planeta[\"gravidade\"] e planeta[\"luas\"].",
+        "resposta": "planeta = {\"nome\": \"Terra\", \"gravidade\": 9.8, \"luas\": 1}\nprint(planeta[\"nome\"])\nprint(planeta[\"gravidade\"])\nprint(planeta[\"luas\"])"
+      },
+      {
+        "titulo": "Constantes físicas",
+        "enunciado": "Crie o dicionário constantes com \"g\": 9.8, \"velocidade_da_luz\": 300000000 e \"velocidade_do_som\": 340 (m/s). Calcule em quantos segundos a luz percorre 150 bilhões de metros (distância aproximada Terra-Sol: 150000000000 m).",
+        "dica": "tempo = distancia / constantes[\"velocidade_da_luz\"]",
+        "resposta": "constantes = {\"g\": 9.8, \"velocidade_da_luz\": 300000000, \"velocidade_do_som\": 340}\ndistancia = 150000000000\ntempo = distancia / constantes[\"velocidade_da_luz\"]\nprint(f\"{tempo:.0f} segundos\")"
+      },
+      {
+        "titulo": "Peso em outros astros",
+        "enunciado": "Com gravidade = {\"Terra\": 9.8, \"Lua\": 1.6, \"Marte\": 3.7} e uma massa de 60 kg, mostre o peso (massa * g) em cada astro, sem casas decimais, no formato \"Terra: 588 N\".",
+        "dica": "for astro, g in gravidade.items(): e 60 * g",
+        "resposta": "gravidade = {\"Terra\": 9.8, \"Lua\": 1.6, \"Marte\": 3.7}\nmassa = 60\nfor astro, g in gravidade.items():\n    print(f\"{astro}: {massa * g:.0f} N\")"
       }
     ]
   }
