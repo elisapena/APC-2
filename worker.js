@@ -24,7 +24,7 @@ const AREAS = [
 
 const CONTEUDOS = [
   "variaveis", "algoritmos", "strings", "iteracao", "funcao",
-  "condicionais", "listas-tuplas", "dicionarios", "recursividade",
+  "condicionais", "listas_tuplas", "dicionarios", "recursividade",
 ];
 
 const VEREDITOS = ["correta", "quase", "ajustar"];
