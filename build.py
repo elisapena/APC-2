@@ -55,6 +55,14 @@ def carregar_exercicios():
 
 EXERCICIOS_DADOS = carregar_exercicios()
 
+# Correção por IA. O navegador manda a resposta para CORRECAO_URL (um Cloudflare Worker,
+# veja corrigir.js), e o Worker é quem fala com a API da Anthropic. A chave da API
+# NUNCA vai para o site. Se o Worker estiver em outro endereço, troque a URL aqui
+# (ex.: "https://corretor.seu-usuario.workers.dev/api/corrigir").
+# Coloque False para esconder a caixa de resposta e o botão.
+CORRECAO_IA = True
+CORRECAO_URL = "/api/corrigir"
+
 
 def json_seguro(obj):
     """JSON para colocar dentro de <script> (o '<' é escapado para não fechar a tag)."""
@@ -321,6 +329,68 @@ CSS_EXERCICIOS = """/* Professores em Ação — exercicios.css
 .exercicio__acoes {
   flex-wrap: wrap;
 }
+
+/* Caixa de resposta e correção por IA */
+.exercicio__rotulo {
+  display: block;
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--azul, #0b2a9a);
+}
+
+.exercicio__campo {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 9rem;
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--verde, #1a6b3c);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tinta, #15211a);
+  font: 0.95rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  resize: vertical;
+}
+
+.exercicio__campo:focus-visible {
+  outline: 3px solid var(--azul, #0b2a9a);
+  outline-offset: 2px;
+}
+
+.exercicio__feedback {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--azul, #0b2a9a);
+  background: rgba(11, 42, 154, 0.06);
+  white-space: pre-wrap;
+}
+
+.exercicio__feedback[hidden] {
+  display: none;
+}
+
+.exercicio__feedback--ok {
+  border-left-color: var(--verde, #1a6b3c);
+  background: rgba(26, 107, 60, 0.1);
+}
+
+.exercicio__feedback--ok::before {
+  content: "\\2713  ";
+  font-weight: 700;
+  color: var(--verde, #1a6b3c);
+}
+
+.exercicio__feedback--revisar {
+  border-left-color: #b26a00;
+  background: rgba(178, 106, 0, 0.08);
+}
+
+.exercicio__feedback--erro {
+  border-left-color: #a12a2a;
+  background: rgba(161, 42, 42, 0.08);
+}
 """
 
 # ---------------------------------------------------------------
@@ -392,6 +462,8 @@ SCRIPT_EXERCICIOS = """<script>
       var CHAVE = "__CHAVE__";
       var ARQUIVO = "__ARQUIVO__";
       var DADOS = __EXERCICIOS__;
+      var URL_CORRECAO = __CORRECAO_URL__;
+      var COM_IA = __CORRECAO_IA__;
 
       function ler(nome, padrao) {
         try {
@@ -475,6 +547,13 @@ SCRIPT_EXERCICIOS = """<script>
         btnResposta.textContent = "Ver resposta";
         atualizarBotaoFeito();
 
+        // Caixa de resposta: volta o rascunho que a pessoa já tinha escrito
+        if (COM_IA && campoCodigo) {
+          var rascunhos = ler("rascunhos", {});
+          campoCodigo.value = (rascunhos && typeof rascunhos[atual.id] === "string") ? rascunhos[atual.id] : "";
+          mostrarFeedback("", "");
+        }
+
         // Guarda onde a pessoa parou (aparece no cartão da tela inicial)
         gravar("ultimo_exercicio", { arquivo: ARQUIVO, titulo: ex.titulo });
         dlg.showModal();
@@ -497,6 +576,103 @@ SCRIPT_EXERCICIOS = """<script>
         atualizarBotaoFeito();
         desenhar();
       });
+
+      // ---- Correção por IA ----
+      var campoCodigo = document.getElementById("ex-codigo");
+      var btnCorrigir = document.getElementById("ex-corrigir-btn");
+      var caixaFeedback = document.getElementById("ex-feedback");
+
+      function mostrarFeedback(texto, tipo) {
+        if (!caixaFeedback) return;
+        caixaFeedback.textContent = texto;
+        caixaFeedback.className = "exercicio__feedback" + (tipo ? " exercicio__feedback--" + tipo : "");
+        caixaFeedback.hidden = !texto;
+      }
+
+      function marcarFeito(id) {
+        if (feitos.indexOf(id) === -1) {
+          feitos.push(id);
+          gravar("exercicios_feitos", feitos);
+        }
+        desenhar();
+        if (atual && atual.id === id) atualizarBotaoFeito();
+      }
+
+      if (COM_IA && campoCodigo && btnCorrigir && caixaFeedback) {
+        // Guarda o que a pessoa vai digitando (não perde se fechar a janela)
+        campoCodigo.addEventListener("input", function () {
+          if (!atual) return;
+          var rascunhos = ler("rascunhos", {});
+          if (!rascunhos || typeof rascunhos !== "object" || Array.isArray(rascunhos)) rascunhos = {};
+          rascunhos[atual.id] = campoCodigo.value;
+          gravar("rascunhos", rascunhos);
+        });
+
+        btnCorrigir.addEventListener("click", function () {
+          var codigo = campoCodigo.value.trim();
+          if (!codigo) {
+            mostrarFeedback("Escreva seu código na caixa acima antes de corrigir.", "revisar");
+            return;
+          }
+
+          var pedido = atual;
+          btnCorrigir.disabled = true;
+          btnCorrigir.textContent = "Corrigindo...";
+          mostrarFeedback("A IA está lendo o seu código...", "");
+
+          var controle = new AbortController();
+          var limite = setTimeout(function () { controle.abort(); }, 30000);
+
+          fetch(URL_CORRECAO, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              conteudo: CHAVE,
+              area: pedido.area,
+              titulo: pedido.ex.titulo,
+              enunciado: pedido.ex.enunciado,
+              referencia: pedido.ex.resposta,
+              codigo: codigo
+            }),
+            signal: controle.signal
+          })
+            .then(function (res) {
+              return res.json().then(
+                function (dados) { return { ok: res.ok, status: res.status, dados: dados }; },
+                function () { return { ok: false, status: res.status, dados: null }; }
+              );
+            })
+            .then(function (r) {
+              var bom = r.ok && r.dados && typeof r.dados.feedback === "string";
+              if (bom && r.dados.correto === true) marcarFeito(pedido.id);
+              if (!atual || atual.id !== pedido.id) return;  // trocou de exercício enquanto esperava
+
+              if (bom) {
+                mostrarFeedback(r.dados.feedback, r.dados.correto === true ? "ok" : "revisar");
+              } else if (r.status === 404 || r.status === 405) {
+                mostrarFeedback("A correção por IA ainda não está ativada neste site.", "erro");
+              } else if (r.status === 429) {
+                mostrarFeedback("Muitos pedidos agora. Espere um pouco e tente de novo.", "erro");
+              } else {
+                var motivo = r.dados && typeof r.dados.erro === "string" ? r.dados.erro : "";
+                mostrarFeedback(motivo || "Não foi possível corrigir agora. Tente de novo em instantes.", "erro");
+              }
+            })
+            .catch(function (erro) {
+              if (!atual || atual.id !== pedido.id) return;
+              if (erro && erro.name === "AbortError") {
+                mostrarFeedback("A correção demorou demais. Tente de novo.", "erro");
+              } else {
+                mostrarFeedback("Sem conexão com o corretor. Verifique sua internet e tente de novo.", "erro");
+              }
+            })
+            .finally(function () {
+              clearTimeout(limite);
+              btnCorrigir.disabled = false;
+              btnCorrigir.textContent = "Corrigir com IA";
+            });
+        });
+      }
 
       desenhar();
     })();
