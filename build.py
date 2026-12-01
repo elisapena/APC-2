@@ -1,3 +1,8 @@
+"""Gera o site "Professores em Ação" a partir de Python.
+
+Uso:  python build.py
+Saída: pasta site/ (é ela que o GitHub Pages publica).
+"""
 import json
 import shutil
 from html import escape
@@ -436,6 +441,82 @@ def pagina_html(arquivo, dados):
 """
 
 
+# Pontos (x, y) do desenho de fundo da tela de login
+PONTOS_FUNDO = [
+    (400, 90), (440, 90), (480, 90),
+    (400, 150), (440, 150),
+    (400, 210), (440, 210), (480, 210), (520, 210),
+]
+
+# Modelo da tela de login. @@PONTOS@@ é trocado pelos círculos acima.
+MODELO_INDEX = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Professores em Ação</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <main class="login">
+
+    <section class="boas-vindas">
+      <h1 class="boas-vindas__titulo">Welcome</h1>
+      <p class="boas-vindas__nome">Professores em Ação</p>
+    </section>
+
+    <!-- Espaço do "desenho de fundo": troque este SVG por sua arte -->
+    <svg class="fundo" viewBox="0 0 640 300" fill="none" stroke="currentColor"
+         stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M90 60c-28 0-34 14-34 36v20c0 14-8 22-24 24 16 2 24 10 24 24v20c0 22 6 36 34 36"/>
+      <path d="M250 60c28 0 34 14 34 36v20c0 14 8 22 24 24-16 2-24 10-24 24v20c0 22-6 36-34 36"/>
+      <path d="M130 120l-18 30 18 30M210 120l18 30-18 30"/>
+      <path d="M185 112l-20 76"/>
+@@PONTOS@@
+    </svg>
+
+    <form class="cartao" id="form-login">
+      <h2 class="cartao__titulo">Login</h2>
+
+      <label class="campo">
+        <span class="campo__rotulo">Email</span>
+        <input class="campo__entrada" type="email" name="email" autocomplete="email" required>
+      </label>
+
+      <label class="campo">
+        <span class="campo__rotulo">Password</span>
+        <input class="campo__entrada" type="password" name="password" autocomplete="current-password" required>
+      </label>
+
+      <button class="botao" type="submit">Login</button>
+
+      <p class="cartao__alternativa">
+        ou
+        <a href="#">Sign up</a>
+      </p>
+    </form>
+
+  </main>
+  <script>
+    // Simulação: vai direto ao painel. A autenticação real exige um serviço externo.
+    document.getElementById("form-login").addEventListener("submit", function (e) {
+      e.preventDefault();
+      window.location.href = "painel.html";
+    });
+  </script>
+</body>
+</html>
+"""
+
+
+def index_html():
+    pontos = "\n".join(
+        f'      <circle cx="{x}" cy="{y}" r="9" fill="currentColor" stroke="none"/>'
+        for x, y in PONTOS_FUNDO
+    )
+    return MODELO_INDEX.replace("@@PONTOS@@", pontos)
+
+
 def main():
     if SAIDA.exists():
         shutil.rmtree(SAIDA)
@@ -445,11 +526,14 @@ def main():
     for arquivo, dados in PAGINAS.items():
         (SAIDA / arquivo).write_text(pagina_html(arquivo, dados), encoding="utf-8")
 
+    # Tela de login
+    (SAIDA / "index.html").write_text(index_html(), encoding="utf-8")
+
     # Estilo do cartão de progresso
     (SAIDA / "progresso.css").write_text(CSS_PROGRESSO, encoding="utf-8")
 
-    # Arquivos que continuam como estão (login e estilos)
-    for nome in ["index.html", "style.css", "login.css"]:
+    # Arquivos que continuam como estão (estilos)
+    for nome in ["style.css", "login.css"]:
         origem = RAIZ / nome
         if origem.exists():
             shutil.copy(origem, SAIDA / nome)
