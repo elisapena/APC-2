@@ -3,6 +3,7 @@
 Uso:  python build.py
 Saída: pasta site/ (é ela que o GitHub Pages publica).
 """
+import json
 import shutil
 from html import escape
 from pathlib import Path
@@ -42,11 +43,13 @@ EXERCICIOS = ["Exercício 1", "Exercício 2", "Exercício 3"]
 # Cada página: arquivo -> dados
 #   exercicios: mostra a coluna de exercícios
 #   msg_areas:  mostra "Exemplos adaptados para: ..." (vem da escolha feita no painel)
+#   progresso:  mostra o cartão "Continue de onde parou" + progresso geral
 PAGINAS = {
     "painel.html": {
         "titulo": "Introdução",
         "exercicios": False,
         "msg_areas": False,
+        "progresso": True,
         "paragrafos": [
             "Bem-vindo! Aqui você aprende lógica de programação com exemplos da sua área de ensino.",
             "Programar é dar instruções claras a um computador, passo a passo, "
@@ -75,6 +78,124 @@ PAGINAS = {
         ],
     },
 }
+
+# Conteúdos que contam para o progresso (a Introdução é só boas-vindas, não conta).
+# Os que ainda não têm página (arquivo None) aparecem como pontos cinza.
+CONTEUDOS_PROGRESSO = [
+    {"nome": nome, "arquivo": destino}
+    for nome, destino in MENU
+    if destino != "painel.html"
+]
+
+# ---------------------------------------------------------------
+# CSS DO CARTÃO DE PROGRESSO (vira o arquivo site/progresso.css)
+# Usa as mesmas cores do login.css; se o style.css já definir
+# --verde, --azul etc., ele aproveita as suas.
+# ---------------------------------------------------------------
+
+CSS_PROGRESSO = """/* Professores em Ação — progresso.css
+   Cartão "Continue de onde parou" + progresso geral. */
+
+.progresso {
+  max-width: 34rem;
+  margin-top: 2.25rem;
+  padding: 1.5rem 1.75rem 1.75rem;
+  border: 1.5px dotted var(--verde, #1a6b3c);
+  background: transparent;
+}
+
+.progresso__titulo {
+  margin: 0;
+  font-family: var(--fonte-manuscrita, "Caveat", "Segoe Print", cursive);
+  font-weight: 500;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--verde, #1a6b3c);
+}
+
+.progresso__onde {
+  margin: 0.6rem 0 1.1rem;
+  font-weight: 600;
+  color: var(--azul, #0b2a9a);
+}
+
+.progresso__botao {
+  display: inline-block;
+  padding: 0.7rem 1.75rem;
+  border-radius: 14px;
+  background: var(--verde, #1a6b3c);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.progresso__botao:hover {
+  background: var(--verde-escuro, #124d2b);
+}
+
+.progresso__botao:focus-visible {
+  outline: 3px solid var(--azul, #0b2a9a);
+  outline-offset: 3px;
+}
+
+/* Um ponto por conteúdo: cinza = falta, verde = visto, anel = onde parou */
+.progresso__pontos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.75rem 0 1.25rem;
+}
+
+.ponto {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--desenho, #c3cdc6);
+}
+
+.ponto--feito {
+  background: var(--verde, #1a6b3c);
+}
+
+.ponto--atual {
+  box-shadow: 0 0 0 3px var(--fundo, #e8e9e8), 0 0 0 5px var(--verde, #1a6b3c);
+}
+
+.progresso__rotulo {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--azul, #0b2a9a);
+}
+
+.progresso__barra {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--desenho, #c3cdc6);
+  overflow: hidden;
+}
+
+.progresso__barra span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--verde, #1a6b3c);
+  transition: width 0.4s;
+}
+
+.progresso__texto {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progresso__botao,
+  .progresso__barra span {
+    transition: none;
+  }
+}
+"""
 
 # ---------------------------------------------------------------
 # TRECHOS DE JAVASCRIPT (o navegador ainda precisa deles)
@@ -106,6 +227,75 @@ SCRIPT_DIALOGO = """<script>
       try { sessionStorage.setItem("areas", JSON.stringify(areas)); } catch (e) {}
       window.location.href = "variaveis.html";
     });
+  </script>"""
+
+# Em TODAS as páginas: registra que a pessoa abriu este conteúdo.
+# (__ARQUIVO__ é trocado pelo nome da página na hora de gerar)
+SCRIPT_REGISTRO = """<script>
+    try {
+      var ARQUIVO = "__ARQUIVO__";
+      if (ARQUIVO !== "painel.html") {
+        var visitados = JSON.parse(localStorage.getItem("visitados") || "[]");
+        if (visitados.indexOf(ARQUIVO) === -1) visitados.push(ARQUIVO);
+        localStorage.setItem("visitados", JSON.stringify(visitados));
+        localStorage.setItem("ultimo", ARQUIVO);
+      }
+    } catch (e) {}
+  </script>"""
+
+# Só no painel: desenha os pontos, a barra e o botão "Continuar"
+SCRIPT_PROGRESSO = """<script>
+    (function () {
+      var CONTEUDOS = __CONTEUDOS__;
+      var visitados = [];
+      var ultimo = null;
+      try {
+        visitados = JSON.parse(localStorage.getItem("visitados") || "[]");
+        ultimo = localStorage.getItem("ultimo");
+      } catch (e) {}
+
+      function visto(c) { return c.arquivo && visitados.indexOf(c.arquivo) !== -1; }
+
+      var feitos = CONTEUDOS.filter(visto).length;
+      var total = CONTEUDOS.length;
+      var pct = Math.round((feitos / total) * 100);
+
+      // Pontos: um por conteúdo
+      var pontos = document.getElementById("progresso-pontos");
+      CONTEUDOS.forEach(function (c) {
+        var ponto = document.createElement("span");
+        ponto.className = "ponto";
+        ponto.title = c.nome;
+        if (visto(c)) ponto.classList.add("ponto--feito");
+        if (c.arquivo && c.arquivo === ultimo) ponto.classList.add("ponto--atual");
+        pontos.appendChild(ponto);
+      });
+
+      // Barra e texto do progresso geral
+      document.getElementById("progresso-barra").style.width = pct + "%";
+      document.getElementById("progresso-barra-caixa").setAttribute("aria-valuenow", pct);
+      document.getElementById("progresso-texto").textContent =
+        feitos + " de " + total + " conteúdos (" + pct + "%)";
+
+      // Continue de onde parou
+      var botao = document.getElementById("progresso-botao");
+      var onde = document.getElementById("progresso-onde");
+      var atual = CONTEUDOS.filter(function (c) { return c.arquivo && c.arquivo === ultimo; })[0];
+
+      if (atual) {
+        onde.textContent = atual.nome;
+        botao.textContent = "Continuar";
+        botao.href = atual.arquivo;
+      } else {
+        onde.textContent = "Você ainda não começou. Que tal pelo primeiro conteúdo?";
+        botao.textContent = "Começar";
+        // Primeira vez: abre a caixa de áreas, como o menu "Variáveis"
+        botao.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.getElementById("abrir-areas").click();
+        });
+      }
+    })();
   </script>"""
 
 # ---------------------------------------------------------------
@@ -141,6 +331,25 @@ def exercicios_html():
 """
 
 
+def progresso_html():
+    return """
+        <section class="progresso" aria-labelledby="progresso-titulo">
+          <h3 class="progresso__titulo" id="progresso-titulo">Continue de onde parou</h3>
+          <p class="progresso__onde" id="progresso-onde"></p>
+          <a class="progresso__botao" id="progresso-botao" href="variaveis.html">Continuar</a>
+
+          <div class="progresso__pontos" id="progresso-pontos" aria-hidden="true"></div>
+
+          <p class="progresso__rotulo">Progresso geral</p>
+          <div class="progresso__barra" id="progresso-barra-caixa" role="progressbar"
+               aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="progresso-barra"></span>
+          </div>
+          <p class="progresso__texto" id="progresso-texto"></p>
+        </section>
+"""
+
+
 def dialogo_html():
     opcoes = "\n".join(
         f'        <label class="opcao"><input type="checkbox" name="area" value="{escape(a)}"> {escape(a)}</label>'
@@ -170,15 +379,22 @@ def pagina_html(arquivo, dados):
     msg = '          <p id="areas-escolhidas" hidden></p>\n' if dados["msg_areas"] else ""
     aside = exercicios_html() if dados["exercicios"] else ""
 
+    tem_progresso = dados.get("progresso", False)
+    progresso = progresso_html() if tem_progresso else ""
+    css_progresso = '\n  <link rel="stylesheet" href="progresso.css">' if tem_progresso else ""
+
     # O diálogo só existe nas páginas em que "Variáveis" é um botão
     tem_dialogo = arquivo != "variaveis.html"
     dialogo = dialogo_html() if tem_dialogo else ""
 
-    scripts = []
+    scripts = [SCRIPT_REGISTRO.replace("__ARQUIVO__", arquivo)]
     if tem_dialogo:
         scripts.append(SCRIPT_DIALOGO)
     if dados["msg_areas"]:
         scripts.append(SCRIPT_MSG_AREAS)
+    if tem_progresso:
+        conteudos = json.dumps(CONTEUDOS_PROGRESSO, ensure_ascii=False)
+        scripts.append(SCRIPT_PROGRESSO.replace("__CONTEUDOS__", conteudos))
     scripts_html = "\n\n  ".join(scripts)
 
     return f"""<!DOCTYPE html>
@@ -187,7 +403,7 @@ def pagina_html(arquivo, dados):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(titulo)} · Professores em Ação</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">{css_progresso}
 </head>
 <body>
   <div class="app">
@@ -214,7 +430,7 @@ def pagina_html(arquivo, dados):
         <div class="conteudo__texto">
 {msg}{paragrafos}
         </div>
-      </main>
+{progresso}      </main>
 {aside}
     </div>
   </div>
@@ -312,6 +528,9 @@ def main():
 
     # Tela de login
     (SAIDA / "index.html").write_text(index_html(), encoding="utf-8")
+
+    # Estilo do cartão de progresso
+    (SAIDA / "progresso.css").write_text(CSS_PROGRESSO, encoding="utf-8")
 
     # Arquivos que continuam como estão (estilos)
     for nome in ["style.css", "login.css"]:
