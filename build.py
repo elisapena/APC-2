@@ -2,6 +2,8 @@
 
 Uso:  python build.py
 Saída: pasta site/ (é ela que o GitHub Pages publica).
+
+Os exercícios vêm do arquivo exercicios.json (ao lado deste script).
 """
 import json
 import shutil
@@ -38,12 +40,32 @@ AREAS = [
     "Geografia", "Física",
 ]
 
+# Usado só se o exercicios.json não for encontrado
 EXERCICIOS = ["Exercício 1", "Exercício 2", "Exercício 3"]
 
+
+def carregar_exercicios():
+    """Lê exercicios.json: {conteudo: {area: [{titulo, enunciado, dica, resposta}]}}"""
+    caminho = RAIZ / "exercicios.json"
+    if not caminho.exists():
+        print("Aviso: exercicios.json não encontrado; usando exercícios de exemplo.")
+        return {}
+    return json.loads(caminho.read_text(encoding="utf-8"))
+
+
+EXERCICIOS_DADOS = carregar_exercicios()
+
+
+def json_seguro(obj):
+    """JSON para colocar dentro de <script> (o '<' é escapado para não fechar a tag)."""
+    return json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c")
+
+
 # Cada página: arquivo -> dados
-#   exercicios: mostra a coluna de exercícios
-#   msg_areas:  mostra "Exemplos adaptados para: ..." (vem da escolha feita no painel)
-#   progresso:  mostra o cartão "Continue de onde parou" + progresso geral
+#   exercicios:        mostra a coluna de exercícios
+#   exercicios_chave:  qual parte do exercicios.json esta página usa
+#   msg_areas:         mostra "Exemplos adaptados para: ..." (vem da escolha feita no painel)
+#   progresso:         mostra o cartão "Continue de onde parou" + progresso geral
 PAGINAS = {
     "painel.html": {
         "titulo": "Introdução",
@@ -60,6 +82,7 @@ PAGINAS = {
     "variaveis.html": {
         "titulo": "Variáveis",
         "exercicios": True,
+        "exercicios_chave": "variaveis",
         "msg_areas": True,
         "paragrafos": [
             "Uma variável guarda um valor com um nome, por exemplo <code>nota = 8.5</code>.",
@@ -71,6 +94,7 @@ PAGINAS = {
     "algoritmos.html": {
         "titulo": "Algoritmos",
         "exercicios": True,
+        "exercicios_chave": "algoritmos",
         "msg_areas": True,
         "paragrafos": [
             "Um algoritmo é uma sequência de passos para resolver um problema.",
@@ -189,6 +213,10 @@ CSS_PROGRESSO = """/* Professores em Ação — progresso.css
   font-size: 0.9rem;
 }
 
+.progresso__texto + .progresso__texto {
+  margin-top: 0.15rem;
+}
+
 /* Na tela inicial o cartão ocupa o lugar do antigo formulário de login */
 .login .progresso {
   position: relative;
@@ -213,13 +241,96 @@ CSS_PROGRESSO = """/* Professores em Ação — progresso.css
 """
 
 # ---------------------------------------------------------------
+# CSS DOS EXERCÍCIOS (vira o arquivo site/exercicios.css)
+# ---------------------------------------------------------------
+
+CSS_EXERCICIOS = """/* Professores em Ação — exercicios.css
+   Lista de exercícios na lateral e janela de cada exercício. */
+
+.exercicios__area {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--azul, #0b2a9a);
+}
+
+.exercicios__lista li.feito a::after {
+  content: " \\2713";
+  color: var(--verde, #1a6b3c);
+  font-weight: 600;
+}
+
+.exercicios__resumo {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+}
+
+.exercicios__trocar {
+  margin-top: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--azul, #0b2a9a);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.dialogo--exercicio {
+  width: min(40rem, calc(100% - 2rem));
+}
+
+.exercicio__area {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--azul, #0b2a9a);
+}
+
+.exercicio__enunciado {
+  margin: 0.75rem 0 1rem;
+}
+
+.exercicio__bloco {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--verde, #1a6b3c);
+  background: rgba(26, 107, 60, 0.06);
+}
+
+.exercicio__bloco[hidden] {
+  display: none;
+}
+
+.exercicio__bloco p {
+  margin: 0.25rem 0 0;
+}
+
+.exercicio__codigo {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.06);
+  font: 0.9rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  white-space: pre;
+}
+
+.exercicio__acoes {
+  flex-wrap: wrap;
+}
+"""
+
+# ---------------------------------------------------------------
 # TRECHOS DE JAVASCRIPT (o navegador ainda precisa deles)
 # ---------------------------------------------------------------
 
 # Mostra a mensagem com as áreas escolhidas
 SCRIPT_MSG_AREAS = """<script>
     try {
-      var areas = JSON.parse(sessionStorage.getItem("areas") || "[]");
+      var areas = JSON.parse(localStorage.getItem("areas") || "[]");
       if (areas.length) {
         var p = document.getElementById("areas-escolhidas");
         p.textContent = "Exemplos adaptados para: " + areas.join(", ") + ".";
@@ -228,19 +339,35 @@ SCRIPT_MSG_AREAS = """<script>
     } catch (e) {}
   </script>"""
 
-# Abre o diálogo, guarda as áreas e vai para Variáveis
+# Abre a caixa de áreas (menu "Variáveis" ou botão "Trocar área") e guarda a escolha.
+# data-abrir-areas="variaveis.html" -> depois vai para essa página
+# data-abrir-areas="aqui"           -> depois recarrega a página atual
 SCRIPT_DIALOGO = """<script>
     var dialogo = document.getElementById("dialogo-area");
+    var destinoAreas = "variaveis.html";
 
-    document.getElementById("abrir-areas").addEventListener("click", function () {
-      dialogo.showModal();
+    document.querySelectorAll("[data-abrir-areas]").forEach(function (botao) {
+      botao.addEventListener("click", function () {
+        destinoAreas = botao.getAttribute("data-abrir-areas");
+        var salvas = [];
+        try { salvas = JSON.parse(localStorage.getItem("areas") || "[]"); } catch (e) {}
+        dialogo.querySelectorAll("input[type=checkbox]").forEach(function (c) {
+          c.checked = salvas.indexOf(c.value) !== -1;
+        });
+        dialogo.returnValue = "";
+        dialogo.showModal();
+      });
     });
 
     dialogo.addEventListener("close", function () {
       if (dialogo.returnValue !== "continuar") return;
       var areas = Array.from(dialogo.querySelectorAll("input:checked")).map(function (i) { return i.value; });
-      try { sessionStorage.setItem("areas", JSON.stringify(areas)); } catch (e) {}
-      window.location.href = "variaveis.html";
+      try { localStorage.setItem("areas", JSON.stringify(areas)); } catch (e) {}
+      if (destinoAreas === "aqui") {
+        window.location.reload();
+      } else {
+        window.location.href = destinoAreas;
+      }
     });
   </script>"""
 
@@ -258,16 +385,140 @@ SCRIPT_REGISTRO = """<script>
     } catch (e) {}
   </script>"""
 
-# Só no painel: desenha os pontos, a barra e o botão "Continuar"
+# Nas páginas com exercícios: lista os exercícios da(s) área(s) escolhida(s),
+# abre cada um numa janela (enunciado, dica, resposta) e guarda o que foi feito.
+SCRIPT_EXERCICIOS = """<script>
+    (function () {
+      var CHAVE = "__CHAVE__";
+      var ARQUIVO = "__ARQUIVO__";
+      var DADOS = __EXERCICIOS__;
+
+      function ler(nome, padrao) {
+        try {
+          var valor = JSON.parse(localStorage.getItem(nome));
+          return valor === null ? padrao : valor;
+        } catch (e) { return padrao; }
+      }
+      function gravar(nome, valor) {
+        try { localStorage.setItem(nome, JSON.stringify(valor)); } catch (e) {}
+      }
+
+      var salvas = ler("areas", []);
+      if (!Array.isArray(salvas)) salvas = [];
+      var areas = salvas.filter(function (a) { return DADOS[a]; });
+
+      var feitos = ler("exercicios_feitos", []);
+      if (!Array.isArray(feitos)) feitos = [];
+
+      var atual = null;
+
+      var lista = document.getElementById("exercicios-lista");
+      var infoArea = document.getElementById("exercicios-area");
+      var resumo = document.getElementById("exercicios-resumo");
+      var dlg = document.getElementById("dialogo-exercicio");
+      var blocoDica = document.getElementById("ex-dica");
+      var blocoResposta = document.getElementById("ex-resposta");
+      var btnDica = document.getElementById("ex-dica-btn");
+      var btnResposta = document.getElementById("ex-resposta-btn");
+      var btnFeito = document.getElementById("ex-feito-btn");
+
+      function idDe(area, i) { return CHAVE + "|" + area + "|" + i; }
+      function ehFeito(id) { return feitos.indexOf(id) !== -1; }
+
+      function desenhar() {
+        lista.textContent = "";
+        if (!areas.length) {
+          infoArea.textContent = "Escolha sua área para ver os exercícios.";
+          resumo.textContent = "";
+          return;
+        }
+        infoArea.textContent = "Área: " + areas.join(", ");
+        var total = 0;
+        var ok = 0;
+        areas.forEach(function (area) {
+          DADOS[area].forEach(function (ex, i) {
+            var id = idDe(area, i);
+            var li = document.createElement("li");
+            var link = document.createElement("a");
+            link.href = "#";
+            link.textContent = (areas.length > 1 ? area + " · " : "") + ex.titulo;
+            link.addEventListener("click", function (e) {
+              e.preventDefault();
+              abrir(area, i);
+            });
+            if (ehFeito(id)) { li.classList.add("feito"); ok++; }
+            total++;
+            li.appendChild(link);
+            lista.appendChild(li);
+          });
+        });
+        resumo.textContent = ok + " de " + total + " exercícios feitos";
+      }
+
+      function atualizarBotaoFeito() {
+        btnFeito.textContent = ehFeito(atual.id) ? "Feito \\u2713 (desmarcar)" : "Marcar como feito";
+      }
+
+      function abrir(area, i) {
+        var ex = DADOS[area][i];
+        atual = { id: idDe(area, i), area: area, ex: ex };
+
+        document.getElementById("ex-area").textContent = area;
+        document.getElementById("ex-titulo").textContent = ex.titulo;
+        document.getElementById("ex-enunciado").textContent = ex.enunciado;
+        document.getElementById("ex-dica-texto").textContent = ex.dica;
+        document.getElementById("ex-resposta-texto").textContent = ex.resposta;
+
+        blocoDica.hidden = true;
+        blocoResposta.hidden = true;
+        btnDica.textContent = "Ver dica";
+        btnResposta.textContent = "Ver resposta";
+        atualizarBotaoFeito();
+
+        // Guarda onde a pessoa parou (aparece no cartão da tela inicial)
+        gravar("ultimo_exercicio", { arquivo: ARQUIVO, titulo: ex.titulo });
+        dlg.showModal();
+      }
+
+      btnDica.addEventListener("click", function () {
+        blocoDica.hidden = !blocoDica.hidden;
+        btnDica.textContent = blocoDica.hidden ? "Ver dica" : "Esconder dica";
+      });
+
+      btnResposta.addEventListener("click", function () {
+        blocoResposta.hidden = !blocoResposta.hidden;
+        btnResposta.textContent = blocoResposta.hidden ? "Ver resposta" : "Esconder resposta";
+      });
+
+      btnFeito.addEventListener("click", function () {
+        var pos = feitos.indexOf(atual.id);
+        if (pos === -1) { feitos.push(atual.id); } else { feitos.splice(pos, 1); }
+        gravar("exercicios_feitos", feitos);
+        atualizarBotaoFeito();
+        desenhar();
+      });
+
+      desenhar();
+    })();
+  </script>"""
+
+# Só na tela inicial: desenha os pontos, a barra e o botão "Continuar"
 SCRIPT_PROGRESSO = """<script>
     (function () {
       var CONTEUDOS = __CONTEUDOS__;
-      var visitados = [];
+
+      function ler(nome, padrao) {
+        try {
+          var valor = JSON.parse(localStorage.getItem(nome));
+          return valor === null ? padrao : valor;
+        } catch (e) { return padrao; }
+      }
+
+      var visitados = ler("visitados", []);
+      var feitosEx = ler("exercicios_feitos", []);
+      var ultimoEx = ler("ultimo_exercicio", null);
       var ultimo = null;
-      try {
-        visitados = JSON.parse(localStorage.getItem("visitados") || "[]");
-        ultimo = localStorage.getItem("ultimo");
-      } catch (e) {}
+      try { ultimo = localStorage.getItem("ultimo"); } catch (e) {}
 
       function visto(c) { return c.arquivo && visitados.indexOf(c.arquivo) !== -1; }
 
@@ -286,11 +537,16 @@ SCRIPT_PROGRESSO = """<script>
         pontos.appendChild(ponto);
       });
 
-      // Barra e texto do progresso geral
+      // Barra e textos do progresso geral
       document.getElementById("progresso-barra").style.width = pct + "%";
       document.getElementById("progresso-barra-caixa").setAttribute("aria-valuenow", pct);
       document.getElementById("progresso-texto").textContent =
         feitos + " de " + total + " conteúdos (" + pct + "%)";
+
+      var nEx = Array.isArray(feitosEx) ? feitosEx.length : 0;
+      document.getElementById("progresso-exercicios").textContent =
+        nEx === 0 ? "Nenhum exercício feito ainda"
+                  : nEx + (nEx === 1 ? " exercício feito" : " exercícios feitos");
 
       // Continue de onde parou
       var botao = document.getElementById("progresso-botao");
@@ -299,6 +555,9 @@ SCRIPT_PROGRESSO = """<script>
 
       if (atual) {
         onde.textContent = atual.nome;
+        if (ultimoEx && ultimoEx.arquivo === atual.arquivo) {
+          onde.textContent += " \\u00b7 " + ultimoEx.titulo;
+        }
         botao.textContent = "Continuar";
         botao.href = atual.arquivo;
       } else {
@@ -329,7 +588,8 @@ def menu_html(arquivo_atual):
         if destino == "variaveis.html" and arquivo_atual != "variaveis.html":
             # "Variáveis" abre a caixa de áreas em vez de ir direto
             itens.append(
-                f'          <li><button class="menu__item" type="button" id="abrir-areas">{nome}</button></li>'
+                '          <li><button class="menu__item" type="button" id="abrir-areas" '
+                f'data-abrir-areas="variaveis.html">{nome}</button></li>'
             )
             continue
         href = destino or "#"
@@ -338,7 +598,18 @@ def menu_html(arquivo_atual):
     return "\n".join(itens)
 
 
-def exercicios_html():
+def exercicios_html(com_dados):
+    if com_dados:
+        # A lista é montada no navegador (depende da área escolhida)
+        return """
+      <aside class="exercicios" aria-label="Exercícios">
+        <h2 class="exercicios__titulo">Exercícios</h2>
+        <p class="exercicios__area" id="exercicios-area"></p>
+        <ul class="exercicios__lista" id="exercicios-lista"></ul>
+        <p class="exercicios__resumo" id="exercicios-resumo"></p>
+        <button class="exercicios__trocar" type="button" data-abrir-areas="aqui">Escolher ou trocar área</button>
+      </aside>
+"""
     itens = "\n".join(f'          <li><a href="#">{escape(e)}</a></li>' for e in EXERCICIOS)
     return f"""
       <aside class="exercicios" aria-label="Exercícios">
@@ -347,6 +618,36 @@ def exercicios_html():
 {itens}
         </ul>
       </aside>
+"""
+
+
+def dialogo_exercicio_html():
+    return """
+  <!-- Janela de um exercício -->
+  <dialog class="dialogo dialogo--exercicio" id="dialogo-exercicio" aria-labelledby="ex-titulo">
+    <form method="dialog">
+      <p class="exercicio__area" id="ex-area"></p>
+      <h2 class="dialogo__titulo" id="ex-titulo"></h2>
+      <p class="exercicio__enunciado" id="ex-enunciado"></p>
+
+      <div class="exercicio__bloco" id="ex-dica" hidden>
+        <strong>Dica</strong>
+        <p id="ex-dica-texto"></p>
+      </div>
+
+      <div class="exercicio__bloco" id="ex-resposta" hidden>
+        <strong>Resposta</strong>
+        <pre class="exercicio__codigo"><code id="ex-resposta-texto"></code></pre>
+      </div>
+
+      <div class="dialogo__acoes exercicio__acoes">
+        <button class="botao botao--secundario" type="button" id="ex-dica-btn">Ver dica</button>
+        <button class="botao botao--secundario" type="button" id="ex-resposta-btn">Ver resposta</button>
+        <button class="botao" type="button" id="ex-feito-btn">Marcar como feito</button>
+        <button class="botao botao--secundario" value="fechar">Fechar</button>
+      </div>
+    </form>
+  </dialog>
 """
 
 
@@ -367,6 +668,7 @@ def progresso_html(href_inicio="variaveis.html", nivel=3):
             <span id="progresso-barra"></span>
           </div>
           <p class="progresso__texto" id="progresso-texto"></p>
+          <p class="progresso__texto" id="progresso-exercicios"></p>
         </section>
 """
 
@@ -398,21 +700,35 @@ def pagina_html(arquivo, dados):
     titulo = dados["titulo"]
     paragrafos = "\n".join(f"          <p>{p}</p>" for p in dados["paragrafos"])
     msg = '          <p id="areas-escolhidas" hidden></p>\n' if dados["msg_areas"] else ""
-    aside = exercicios_html() if dados["exercicios"] else ""
+
+    chave = dados.get("exercicios_chave")
+    com_dados = bool(dados["exercicios"] and chave and chave in EXERCICIOS_DADOS)
+    aside = exercicios_html(com_dados) if dados["exercicios"] else ""
 
     tem_progresso = dados.get("progresso", False)
     progresso = progresso_html() if tem_progresso else ""
-    css_progresso = '\n  <link rel="stylesheet" href="progresso.css">' if tem_progresso else ""
 
-    # O diálogo só existe nas páginas em que "Variáveis" é um botão
-    tem_dialogo = arquivo != "variaveis.html"
-    dialogo = dialogo_html() if tem_dialogo else ""
+    css_extra = ""
+    if tem_progresso:
+        css_extra += '\n  <link rel="stylesheet" href="progresso.css">'
+    if com_dados:
+        css_extra += '\n  <link rel="stylesheet" href="exercicios.css">'
 
-    scripts = [SCRIPT_REGISTRO.replace("__ARQUIVO__", arquivo)]
-    if tem_dialogo:
-        scripts.append(SCRIPT_DIALOGO)
+    # A caixa de áreas existe em todas as páginas (menu "Variáveis" e botão "Trocar área")
+    dialogos = dialogo_html()
+    if com_dados:
+        dialogos += dialogo_exercicio_html()
+
+    scripts = [SCRIPT_REGISTRO.replace("__ARQUIVO__", arquivo), SCRIPT_DIALOGO]
     if dados["msg_areas"]:
         scripts.append(SCRIPT_MSG_AREAS)
+    if com_dados:
+        scripts.append(
+            SCRIPT_EXERCICIOS
+            .replace("__CHAVE__", chave)
+            .replace("__ARQUIVO__", arquivo)
+            .replace("__EXERCICIOS__", json_seguro(EXERCICIOS_DADOS[chave]))
+        )
     if tem_progresso:
         conteudos = json.dumps(CONTEUDOS_PROGRESSO, ensure_ascii=False)
         scripts.append(SCRIPT_PROGRESSO.replace("__CONTEUDOS__", conteudos))
@@ -424,7 +740,7 @@ def pagina_html(arquivo, dados):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(titulo)} · Professores em Ação</title>
-  <link rel="stylesheet" href="style.css">{css_progresso}
+  <link rel="stylesheet" href="style.css">{css_extra}
 </head>
 <body>
   <div class="app">
@@ -455,7 +771,7 @@ def pagina_html(arquivo, dados):
 {aside}
     </div>
   </div>
-{dialogo}
+{dialogos}
   {scripts_html}
 </body>
 </html>
@@ -469,7 +785,7 @@ PONTOS_FUNDO = [
     (400, 210), (440, 210), (480, 210), (520, 210),
 ]
 
-# Modelo da tela de login. @@PONTOS@@ é trocado pelos círculos acima.
+# Modelo da tela inicial. @@PONTOS@@, @@PROGRESSO@@ e @@SCRIPT@@ são trocados na hora de gerar.
 MODELO_INDEX = """<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -530,11 +846,12 @@ def main():
     for arquivo, dados in PAGINAS.items():
         (SAIDA / arquivo).write_text(pagina_html(arquivo, dados), encoding="utf-8")
 
-    # Tela de login
+    # Tela inicial
     (SAIDA / "index.html").write_text(index_html(), encoding="utf-8")
 
-    # Estilo do cartão de progresso
+    # Estilos gerados por este script
     (SAIDA / "progresso.css").write_text(CSS_PROGRESSO, encoding="utf-8")
+    (SAIDA / "exercicios.css").write_text(CSS_EXERCICIOS, encoding="utf-8")
 
     # Arquivos que continuam como estão (estilos)
     for nome in ["style.css", "login.css"]:
