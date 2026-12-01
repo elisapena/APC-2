@@ -49,7 +49,7 @@ PAGINAS = {
         "titulo": "Introdução",
         "exercicios": False,
         "msg_areas": False,
-        "progresso": True,
+        "progresso": False,  # o cartão agora fica na tela inicial (index); mude para True para mostrar aqui também
         "paragrafos": [
             "Bem-vindo! Aqui você aprende lógica de programação com exemplos da sua área de ensino.",
             "Programar é dar instruções claras a um computador, passo a passo, "
@@ -189,6 +189,21 @@ CSS_PROGRESSO = """/* Professores em Ação — progresso.css
   font-size: 0.9rem;
 }
 
+/* Na tela inicial o cartão ocupa o lugar do antigo formulário de login */
+.login .progresso {
+  position: relative;
+  z-index: 1;
+  max-width: none;
+  margin-top: 0;
+  padding: 2.25rem 2.5rem;
+}
+
+@media (max-width: 820px) {
+  .login .progresso {
+    padding: 2rem 1.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .progresso__botao,
   .progresso__barra span {
@@ -289,11 +304,15 @@ SCRIPT_PROGRESSO = """<script>
       } else {
         onde.textContent = "Você ainda não começou. Que tal pelo primeiro conteúdo?";
         botao.textContent = "Começar";
-        // Primeira vez: abre a caixa de áreas, como o menu "Variáveis"
-        botao.addEventListener("click", function (e) {
-          e.preventDefault();
-          document.getElementById("abrir-areas").click();
-        });
+        // Primeira vez: se a página tem a caixa de áreas, abre ela;
+        // senão (tela inicial), o botão segue o link normalmente.
+        var abrirAreas = document.getElementById("abrir-areas");
+        if (abrirAreas) {
+          botao.addEventListener("click", function (e) {
+            e.preventDefault();
+            abrirAreas.click();
+          });
+        }
       }
     })();
   </script>"""
@@ -331,12 +350,14 @@ def exercicios_html():
 """
 
 
-def progresso_html():
-    return """
+def progresso_html(href_inicio="variaveis.html", nivel=3):
+    # href_inicio: para onde o botão "Começar" leva quem ainda não começou
+    # nivel: nível do título (h2 na tela inicial, h3 dentro de uma página)
+    return f"""
         <section class="progresso" aria-labelledby="progresso-titulo">
-          <h3 class="progresso__titulo" id="progresso-titulo">Continue de onde parou</h3>
+          <h{nivel} class="progresso__titulo" id="progresso-titulo">Continue de onde parou</h{nivel}>
           <p class="progresso__onde" id="progresso-onde"></p>
-          <a class="progresso__botao" id="progresso-botao" href="variaveis.html">Continuar</a>
+          <a class="progresso__botao" id="progresso-botao" href="{href_inicio}">Continuar</a>
 
           <div class="progresso__pontos" id="progresso-pontos" aria-hidden="true"></div>
 
@@ -411,7 +432,7 @@ def pagina_html(arquivo, dados):
     <header class="topo">
       <h1 class="topo__titulo">Professores em Ação</h1>
       <nav class="topo__acoes" aria-label="Conta">
-        <a href="index.html">Sair</a>
+        <a href="index.html">Início</a>
         <a href="#">Perfil</a>
       </nav>
     </header>
@@ -456,6 +477,7 @@ MODELO_INDEX = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Professores em Ação</title>
   <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="progresso.css">
 </head>
 <body>
   <main class="login">
@@ -475,35 +497,11 @@ MODELO_INDEX = """<!DOCTYPE html>
 @@PONTOS@@
     </svg>
 
-    <form class="cartao" id="form-login">
-      <h2 class="cartao__titulo">Login</h2>
-
-      <label class="campo">
-        <span class="campo__rotulo">Email</span>
-        <input class="campo__entrada" type="email" name="email" autocomplete="email" required>
-      </label>
-
-      <label class="campo">
-        <span class="campo__rotulo">Password</span>
-        <input class="campo__entrada" type="password" name="password" autocomplete="current-password" required>
-      </label>
-
-      <button class="botao" type="submit">Login</button>
-
-      <p class="cartao__alternativa">
-        ou
-        <a href="#">Sign up</a>
-      </p>
-    </form>
+    <!-- Cartão de progresso (no lugar do antigo login) -->
+@@PROGRESSO@@
 
   </main>
-  <script>
-    // Simulação: vai direto ao painel. A autenticação real exige um serviço externo.
-    document.getElementById("form-login").addEventListener("submit", function (e) {
-      e.preventDefault();
-      window.location.href = "painel.html";
-    });
-  </script>
+  @@SCRIPT@@
 </body>
 </html>
 """
@@ -514,7 +512,13 @@ def index_html():
         f'      <circle cx="{x}" cy="{y}" r="9" fill="currentColor" stroke="none"/>'
         for x, y in PONTOS_FUNDO
     )
-    return MODELO_INDEX.replace("@@PONTOS@@", pontos)
+    conteudos = json.dumps(CONTEUDOS_PROGRESSO, ensure_ascii=False)
+    return (
+        MODELO_INDEX
+        .replace("@@PONTOS@@", pontos)
+        .replace("@@PROGRESSO@@", progresso_html(href_inicio="painel.html", nivel=2))
+        .replace("@@SCRIPT@@", SCRIPT_PROGRESSO.replace("__CONTEUDOS__", conteudos))
+    )
 
 
 def main():
