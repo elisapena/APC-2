@@ -17,18 +17,18 @@ SAIDA = RAIZ / "site"
 # DADOS (é aqui que você edita o conteúdo do site)
 # ---------------------------------------------------------------
 
-# Menu "Conteúdos": (texto, arquivo). None = link "#"
+# Menu "Conteúdos": (texto, arquivo). None = link "#" (conteúdo ainda sem página)
 MENU = [
     ("Introdução", "painel.html"),
     ("Variáveis", "variaveis.html"),
     ("Algoritmos", "algoritmos.html"),
-    ("Strings", None),
-    ("Iteração", None),
-    ("Função", None),
-    ("Condicionais", None),
-    ("Listas e Tuplas", None),
-    ("Dicionários", None),
-    ("Recursividade", None),
+    ("Strings", "strings.html"),
+    ("Iteração", "iteracao.html"),
+    ("Função", "funcao.html"),
+    ("Condicionais", "condicionais.html"),
+    ("Listas e Tuplas", "listas-tuplas.html"),
+    ("Dicionários", "dicionarios.html"),
+    ("Recursividade", "recursividade.html"),
 ]
 
 # Áreas da caixa "Área específica" (na ordem em que aparecem)
@@ -55,13 +55,69 @@ def carregar_exercicios():
 
 EXERCICIOS_DADOS = carregar_exercicios()
 
-# Correção por IA. O navegador manda a resposta para CORRECAO_URL (um Cloudflare Worker,
+# Executar o código na própria página. O Python roda dentro do navegador (Pyodide), então
+# NÃO precisa de servidor nem de chave: a pessoa escreve o código, clica em "Executar" e vê a
+# saída; com "Comparar com a resposta", o site compara com a saída da resposta de referência.
+# Na primeira vez o navegador baixa o Python (alguns MB); depois fica guardado.
+# Coloque False para esconder a caixa de código e os botões.
+EXECUTAR_NO_NAVEGADOR = True
+PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
+
+# Correção por IA (opcional). O navegador manda a resposta para CORRECAO_URL (um Cloudflare Worker,
 # veja corrigir.js), e o Worker é quem fala com a API da Anthropic. A chave da API
 # NUNCA vai para o site. Se o Worker estiver em outro endereço, troque a URL aqui
 # (ex.: "https://corretor.seu-usuario.workers.dev/api/corrigir").
-# Coloque False para esconder a caixa de resposta e o botão.
+# Coloque False para esconder o botão "Corrigir com IA".
 CORRECAO_IA = True
 CORRECAO_URL = "/api/corrigir"
+
+
+# Ao gerar o site, roda cada resposta de referência e avisa se alguma der erro.
+# (Coloque False se o build ficar lento.)
+VALIDAR_RESPOSTAS = True
+
+
+def avisar_chaves_que_faltam():
+    """Avisa quando uma página pede uma parte que não existe no exercicios.json."""
+    for arquivo, dados in PAGINAS.items():
+        chave = dados.get("exercicios_chave")
+        if chave and chave not in EXERCICIOS_DADOS:
+            print(
+                f"Aviso: {arquivo} usa a chave '{chave}', que não existe no exercicios.json "
+                f"(chaves que existem: {', '.join(EXERCICIOS_DADOS) or 'nenhuma'}). "
+                "Os exercícios dessa página NÃO vão aparecer."
+            )
+
+
+def conferir_respostas():
+    """Roda as respostas de referência das páginas ativas e conta as que dão problema."""
+    import subprocess
+    import sys
+
+    chaves = sorted({d["exercicios_chave"] for d in PAGINAS.values() if d.get("exercicios_chave")})
+    total = 0
+    ruins = 0
+    for chave in chaves:
+        for area, lista in EXERCICIOS_DADOS.get(chave, {}).items():
+            for numero, ex in enumerate(lista, 1):
+                total += 1
+                problema = ""
+                try:
+                    r = subprocess.run(
+                        [sys.executable, "-I", "-c", ex.get("resposta", "")],
+                        capture_output=True, text=True, timeout=10, stdin=subprocess.DEVNULL,
+                    )
+                    if r.returncode != 0:
+                        linhas = r.stderr.strip().splitlines()
+                        problema = "dá erro: " + (linhas[-1] if linhas else "?")
+                    elif not r.stdout.strip():
+                        problema = "não mostra nada na tela"
+                except subprocess.TimeoutExpired:
+                    problema = "demora mais de 10 segundos"
+                if problema:
+                    ruins += 1
+                    print(f"Aviso: {chave} / {area} / exercício {numero} ({ex.get('titulo', '?')}): a resposta {problema}")
+    print(f"Respostas conferidas: {total} (com problema: {ruins})")
 
 
 def json_seguro(obj):
@@ -107,6 +163,99 @@ PAGINAS = {
         "paragrafos": [
             "Um algoritmo é uma sequência de passos para resolver um problema.",
             "Exemplo: para calcular a média, some as notas e divida pela quantidade.",
+        ],
+    },
+    "strings.html": {
+        "titulo": "Strings",
+        "exercicios": True,
+        "exercicios_chave": "strings",
+        "msg_areas": True,
+        "paragrafos": [
+            'Uma string é um texto. Em Python, ela fica entre aspas, por exemplo <code>titulo = "Dom Casmurro"</code>.',
+            "Dá para juntar textos com <code>+</code>, medir o tamanho com <code>len(titulo)</code> "
+            "e trocar maiúsculas e minúsculas com <code>.upper()</code> e <code>.lower()</code>.",
+            "Também dá para pegar um pedaço do texto: <code>titulo[0:3]</code> devolve as 3 primeiras letras.",
+        ],
+    },
+    "iteracao.html": {
+        "titulo": "Iteração",
+        "exercicios": True,
+        "exercicios_chave": "iteracao",
+        "msg_areas": True,
+        "paragrafos": [
+            "Iteração é repetir um bloco de código. Em vez de escrever a mesma coisa várias vezes, "
+            "você escreve uma vez e manda o computador repetir.",
+            'O <code>for</code> repete uma quantidade conhecida de vezes: <code>for i in range(3):</code> e, '
+            'na linha de baixo, com recuo, <code>print("Olá")</code> mostra "Olá" 3 vezes.',
+            "O <code>while</code> repete enquanto uma condição for verdadeira, como <code>while contador &lt; 5:</code>. "
+            "Um acumulador guarda um total que cresce a cada volta: <code>soma = soma + nota</code>.",
+        ],
+    },
+    "funcao.html": {
+        "titulo": "Função",
+        "exercicios": True,
+        "exercicios_chave": "funcao",
+        "msg_areas": True,
+        "paragrafos": [
+            "Uma função é um bloco de código com um nome: você escreve uma vez e usa quantas vezes quiser.",
+            "Ela começa com <code>def</code>, recebe valores entre parênteses (os parâmetros) e devolve um resultado "
+            "com <code>return</code>. Exemplo: <code>def dobro(n):</code> e, na linha de baixo, com recuo, "
+            "<code>return n * 2</code>.",
+            "Para usar a função, chame o nome com os valores: <code>dobro(5)</code> devolve 10.",
+        ],
+    },
+    "condicionais.html": {
+        "titulo": "Condicionais",
+        "exercicios": True,
+        "exercicios_chave": "condicionais",
+        "msg_areas": True,
+        "paragrafos": [
+            "Condicionais permitem que o programa tome decisões: um trecho só é executado se uma condição for verdadeira.",
+            'Exemplo: <code>if nota &gt;= 6:</code> e, na linha de baixo, com recuo, <code>print("Aprovado")</code>. '
+            "Se a condição for falsa, o trecho é ignorado. Use <code>else:</code> para o caso contrário "
+            "e <code>elif</code> para outras opções.",
+            "Para comparar, use <code>==</code> (igual), <code>!=</code> (diferente), <code>&gt;</code>, <code>&lt;</code>, "
+            "<code>&gt;=</code> e <code>&lt;=</code>. Para combinar condições, use <code>and</code>, "
+            "<code>or</code> e <code>not</code>.",
+        ],
+    },
+    "listas-tuplas.html": {
+        "titulo": "Listas e Tuplas",
+        "exercicios": True,
+        "exercicios_chave": "listas_tuplas",  # é assim que a parte está escrita no exercicios.json
+        "msg_areas": True,
+        "paragrafos": [
+            "Uma lista guarda vários valores em uma só variável, em ordem: <code>notas = [7, 8.5, 6]</code>.",
+            "Cada item tem uma posição (índice) que começa em 0: <code>notas[0]</code> é 7. "
+            "Dá para acrescentar com <code>notas.append(9)</code>, contar com <code>len(notas)</code> "
+            "e somar com <code>sum(notas)</code>.",
+            "Uma tupla parece uma lista, mas usa parênteses e não muda depois de criada: <code>data = (7, 9, 1822)</code>.",
+        ],
+    },
+    "dicionarios.html": {
+        "titulo": "Dicionários",
+        "exercicios": True,
+        "exercicios_chave": "dicionarios",
+        "msg_areas": True,
+        "paragrafos": [
+            'Um dicionário guarda pares de chave e valor, como uma ficha: <code>aluno = {"nome": "Ana", "faltas": 3}</code>.',
+            'Para ler um valor, use a chave: <code>aluno["nome"]</code> devolve "Ana". '
+            'Para alterar ou criar, atribua: <code>aluno["faltas"] = 4</code>.',
+            "Diferente da lista, você encontra o valor pelo nome da chave, e não pela posição. "
+            "Dá para percorrer todos os pares com <code>aluno.items()</code>.",
+        ],
+    },
+    "recursividade.html": {
+        "titulo": "Recursividade",
+        "exercicios": True,
+        "exercicios_chave": "recursividade",
+        "msg_areas": True,
+        "paragrafos": [
+            "Recursividade é quando uma função chama a si mesma para resolver um problema em partes menores.",
+            "Toda função recursiva precisa de um caso base (a parada) e de um caso recursivo (a chamada a si mesma). "
+            "Sem o caso base, ela nunca para.",
+            "Exemplo: o fatorial. <code>fatorial(4)</code> é <code>4 * fatorial(3)</code>, e assim por diante, "
+            "até <code>fatorial(0)</code>, que devolve 1.",
         ],
     },
 }
@@ -288,6 +437,8 @@ CSS_EXERCICIOS = """/* Professores em Ação — exercicios.css
 
 .dialogo--exercicio {
   width: min(40rem, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
 }
 
 .exercicio__area {
@@ -330,7 +481,7 @@ CSS_EXERCICIOS = """/* Professores em Ação — exercicios.css
   flex-wrap: wrap;
 }
 
-/* Caixa de resposta e correção por IA */
+/* Caixa de código, execução e correção */
 .exercicio__rotulo {
   display: block;
   margin: 0 0 0.35rem;
@@ -352,11 +503,29 @@ CSS_EXERCICIOS = """/* Professores em Ação — exercicios.css
   color: var(--tinta, #15211a);
   font: 0.95rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
   resize: vertical;
+  tab-size: 4;
 }
 
 .exercicio__campo:focus-visible {
   outline: 3px solid var(--azul, #0b2a9a);
   outline-offset: 2px;
+}
+
+.exercicio__nota {
+  margin: -0.4rem 0 0.75rem;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+
+.exercicio__status {
+  min-height: 1.2em;
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.exercicio__codigo--erro {
+  color: #a12a2a;
 }
 
 .exercicio__feedback {
@@ -455,15 +624,66 @@ SCRIPT_REGISTRO = """<script>
     } catch (e) {}
   </script>"""
 
+# O Python roda dentro de um Web Worker (uma "thread" separada do navegador). Assim, se alguém
+# escrever um laço infinito, a página não trava: depois de 10 segundos o worker é encerrado.
+# (__PYODIDE_URL__ é trocado pelo endereço configurado em PYODIDE_URL)
+WORKER_JS = r"""importScripts("__PYODIDE_URL__pyodide.js");
+
+var py = null;
+var pronto = (async function () {
+  py = await loadPyodide({ indexURL: "__PYODIDE_URL__" });
+  postMessage({ tipo: "pronto" });
+})();
+pronto.catch(function (e) {
+  postMessage({ tipo: "falhou", erro: String(e && e.message ? e.message : e) });
+});
+
+onmessage = async function (ev) {
+  var id = ev.data.id;
+  try {
+    await pronto;
+  } catch (e) {
+    postMessage({ tipo: "resultado", id: id, saida: "", erro: "Não foi possível preparar o Python." });
+    return;
+  }
+
+  var decodificador = new TextDecoder();
+  var saida = "";
+  function escrever(bytes) {
+    saida += decodificador.decode(bytes, { stream: true });
+    return bytes.length;
+  }
+  py.setStdout({ write: escrever });
+  py.setStderr({ write: escrever });
+  py.setStdin({ stdin: function () { return null; } });  // não existe teclado: input() dá erro
+
+  var erro = null;
+  var globais = py.globals.get("dict")();  // cada execução começa do zero
+  try {
+    py.runPython(ev.data.codigo, { globals: globais });
+  } catch (e) {
+    erro = String(e && e.message ? e.message : e);
+  }
+  try { py.runPython("import sys\nsys.stdout.flush()\nsys.stderr.flush()"); } catch (e) {}
+  globais.destroy();
+
+  postMessage({ tipo: "resultado", id: id, saida: saida, erro: erro });
+};
+"""
+
 # Nas páginas com exercícios: lista os exercícios da(s) área(s) escolhida(s),
-# abre cada um numa janela (enunciado, dica, resposta) e guarda o que foi feito.
-SCRIPT_EXERCICIOS = """<script>
+# abre cada um numa janela (enunciado, caixa de código, dica, resposta) e guarda o que foi feito.
+# (Texto "cru": as barras invertidas valem como estão, então \n e \s são do JavaScript.)
+SCRIPT_EXERCICIOS = r"""<script>
     (function () {
       var CHAVE = "__CHAVE__";
       var ARQUIVO = "__ARQUIVO__";
-      var DADOS = __EXERCICIOS__;
       var URL_CORRECAO = __CORRECAO_URL__;
       var COM_IA = __CORRECAO_IA__;
+      var COM_EXECUCAO = __EXECUTAR__;
+      var WORKER_SRC = __WORKER_SRC__;
+      var LIMITE_MS = 10000;
+      var DADOS = __EXERCICIOS__;
 
       function ler(nome, padrao) {
         try {
@@ -493,6 +713,17 @@ SCRIPT_EXERCICIOS = """<script>
       var btnDica = document.getElementById("ex-dica-btn");
       var btnResposta = document.getElementById("ex-resposta-btn");
       var btnFeito = document.getElementById("ex-feito-btn");
+      var editor = document.getElementById("ex-editor");
+      var campoCodigo = document.getElementById("ex-codigo");
+      var btnExecutar = document.getElementById("ex-executar-btn");
+      var btnComparar = document.getElementById("ex-comparar-btn");
+      var btnCorrigir = document.getElementById("ex-corrigir-btn");
+      var statusEl = document.getElementById("ex-status");
+      var blocoSaida = document.getElementById("ex-saida-bloco");
+      var saidaEl = document.getElementById("ex-saida");
+      var blocoEsperada = document.getElementById("ex-comparacao");
+      var esperadaEl = document.getElementById("ex-esperada");
+      var caixaFeedback = document.getElementById("ex-feedback");
 
       function idDe(area, i) { return CHAVE + "|" + area + "|" + i; }
       function ehFeito(id) { return feitos.indexOf(id) !== -1; }
@@ -528,7 +759,24 @@ SCRIPT_EXERCICIOS = """<script>
       }
 
       function atualizarBotaoFeito() {
-        btnFeito.textContent = ehFeito(atual.id) ? "Feito \\u2713 (desmarcar)" : "Marcar como feito";
+        btnFeito.textContent = ehFeito(atual.id) ? "Feito \u2713 (desmarcar)" : "Marcar como feito";
+      }
+
+      function mostrarFeedback(texto, tipo) {
+        if (!caixaFeedback) return;
+        caixaFeedback.textContent = texto;
+        caixaFeedback.className = "exercicio__feedback" + (tipo ? " exercicio__feedback--" + tipo : "");
+        caixaFeedback.hidden = !texto;
+      }
+
+      function limparResultados() {
+        blocoSaida.hidden = true;
+        saidaEl.textContent = "";
+        saidaEl.classList.remove("exercicio__codigo--erro");
+        blocoEsperada.hidden = true;
+        esperadaEl.textContent = "";
+        statusEl.textContent = "";
+        mostrarFeedback("", "");
       }
 
       function abrir(area, i) {
@@ -547,12 +795,10 @@ SCRIPT_EXERCICIOS = """<script>
         btnResposta.textContent = "Ver resposta";
         atualizarBotaoFeito();
 
-        // Caixa de resposta: volta o rascunho que a pessoa já tinha escrito
-        if (COM_IA && campoCodigo) {
-          var rascunhos = ler("rascunhos", {});
-          campoCodigo.value = (rascunhos && typeof rascunhos[atual.id] === "string") ? rascunhos[atual.id] : "";
-          mostrarFeedback("", "");
-        }
+        // Caixa de código: volta o rascunho que a pessoa já tinha escrito
+        var rascunhos = ler("rascunhos", {});
+        campoCodigo.value = (rascunhos && typeof rascunhos[atual.id] === "string") ? rascunhos[atual.id] : "";
+        limparResultados();
 
         // Guarda onde a pessoa parou (aparece no cartão da tela inicial)
         gravar("ultimo_exercicio", { arquivo: ARQUIVO, titulo: ex.titulo });
@@ -577,18 +823,6 @@ SCRIPT_EXERCICIOS = """<script>
         desenhar();
       });
 
-      // ---- Correção por IA ----
-      var campoCodigo = document.getElementById("ex-codigo");
-      var btnCorrigir = document.getElementById("ex-corrigir-btn");
-      var caixaFeedback = document.getElementById("ex-feedback");
-
-      function mostrarFeedback(texto, tipo) {
-        if (!caixaFeedback) return;
-        caixaFeedback.textContent = texto;
-        caixaFeedback.className = "exercicio__feedback" + (tipo ? " exercicio__feedback--" + tipo : "");
-        caixaFeedback.hidden = !texto;
-      }
-
       function marcarFeito(id) {
         if (feitos.indexOf(id) === -1) {
           feitos.push(id);
@@ -598,16 +832,210 @@ SCRIPT_EXERCICIOS = """<script>
         if (atual && atual.id === id) atualizarBotaoFeito();
       }
 
-      if (COM_IA && campoCodigo && btnCorrigir && caixaFeedback) {
-        // Guarda o que a pessoa vai digitando (não perde se fechar a janela)
-        campoCodigo.addEventListener("input", function () {
-          if (!atual) return;
-          var rascunhos = ler("rascunhos", {});
-          if (!rascunhos || typeof rascunhos !== "object" || Array.isArray(rascunhos)) rascunhos = {};
-          rascunhos[atual.id] = campoCodigo.value;
-          gravar("rascunhos", rascunhos);
-        });
+      // ---- Caixa de código ----
+      var ferramentas = COM_EXECUCAO || COM_IA;
+      editor.hidden = !ferramentas;
+      btnExecutar.hidden = !COM_EXECUCAO;
+      btnComparar.hidden = !COM_EXECUCAO;
+      btnCorrigir.hidden = !COM_IA;
 
+      // Guarda o que a pessoa vai digitando (não perde se fechar a janela)
+      campoCodigo.addEventListener("input", function () {
+        if (!atual) return;
+        var rascunhos = ler("rascunhos", {});
+        if (!rascunhos || typeof rascunhos !== "object" || Array.isArray(rascunhos)) rascunhos = {};
+        rascunhos[atual.id] = campoCodigo.value;
+        gravar("rascunhos", rascunhos);
+      });
+
+      // A tecla Tab põe 4 espaços (recuo do Python) em vez de pular para outro botão
+      campoCodigo.addEventListener("keydown", function (e) {
+        if (e.key === "Tab" && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
+          e.preventDefault();
+          var ini = campoCodigo.selectionStart;
+          var fim = campoCodigo.selectionEnd;
+          campoCodigo.value = campoCodigo.value.slice(0, ini) + "    " + campoCodigo.value.slice(fim);
+          campoCodigo.selectionStart = campoCodigo.selectionEnd = ini + 4;
+          campoCodigo.dispatchEvent(new Event("input"));
+        }
+      });
+
+      function ocupado(sim, texto) {
+        [btnExecutar, btnComparar, btnCorrigir].forEach(function (b) { b.disabled = sim; });
+        statusEl.textContent = sim ? texto : "";
+      }
+
+      // ---- Python no navegador (Pyodide, dentro de um Web Worker) ----
+      var worker = null;
+      var pronto = null;      // promessa: resolvida quando o Python terminou de carregar
+      var carregado = false;
+      var seq = 0;
+      var esperando = {};     // id do pedido -> função que recebe o resultado
+
+      function reiniciarPython() {
+        if (worker) { try { worker.terminate(); } catch (e) {} }
+        worker = null;
+        pronto = null;
+        carregado = false;
+        esperando = {};
+      }
+
+      function iniciarPython() {
+        if (pronto) return pronto;
+        var minha = new Promise(function (resolve, reject) {
+          var relogioCarga = setTimeout(function () { reject(new Error("demorou")); }, 90000);
+          try {
+            var endereco = URL.createObjectURL(new Blob([WORKER_SRC], { type: "text/javascript" }));
+            worker = new Worker(endereco);
+          } catch (e) { clearTimeout(relogioCarga); reject(e); return; }
+          worker.onmessage = function (ev) {
+            var m = ev.data || {};
+            if (m.tipo === "pronto") { clearTimeout(relogioCarga); carregado = true; resolve(); }
+            else if (m.tipo === "falhou") { clearTimeout(relogioCarga); reject(new Error(m.erro)); }
+            else if (m.tipo === "resultado" && esperando[m.id]) {
+              var f = esperando[m.id];
+              delete esperando[m.id];
+              f(m);
+            }
+          };
+          worker.onerror = function () { clearTimeout(relogioCarga); reject(new Error("worker")); };
+        });
+        pronto = minha;
+        minha.catch(function () { if (pronto === minha) reiniciarPython(); });
+        return minha;
+      }
+
+      function rodar(codigo) {
+        return iniciarPython().then(function () {
+          return new Promise(function (resolve) {
+            var id = ++seq;
+            var relogio = setTimeout(function () {
+              delete esperando[id];
+              reiniciarPython();
+              resolve({ saida: "", erro: null, demorou: true });
+            }, LIMITE_MS);
+            esperando[id] = function (m) { clearTimeout(relogio); resolve(m); };
+            worker.postMessage({ id: id, codigo: codigo });
+          });
+        });
+      }
+
+      // Esconde os trechos internos do Python e deixa só o que ajuda: a linha e o tipo do erro
+      function resumirErro(msg) {
+        var linhas = String(msg).replace(/\s+$/, "").split("\n");
+        var saida = [];
+        var pulando = false;
+        for (var i = 0; i < linhas.length; i++) {
+          var l = linhas[i];
+          if (/^Traceback \(most recent call last\):/.test(l)) continue;
+          if (/^\s*File "\/lib\//.test(l)) { pulando = true; continue; }
+          if (pulando) {
+            if (/^\s*File "/.test(l)) { pulando = false; }
+            else if (/^\s/.test(l)) { continue; }
+            else { pulando = false; }
+          }
+          saida.push(l);
+        }
+        return saida.join("\n").replace(/^\s*File "<exec>", line (\d+)(, in \S+)?/gm, function (_, n, resto) {
+          var dentro = resto ? resto.replace(/^, in /, "") : "";
+          return "Linha " + n + (dentro && dentro !== "<module>" ? " (dentro de " + dentro + ")" : "");
+        });
+      }
+
+      function textoDoResultado(r) {
+        var partes = [];
+        var saida = (r.saida || "").replace(/\s+$/, "");
+        if (saida) partes.push(saida);
+        if (r.erro) {
+          var erro = resumirErro(r.erro);
+          if (/EOFError/.test(erro)) {
+            erro += "\nDica: aqui não dá para digitar valores com input(). Coloque os valores direto em variáveis.";
+          }
+          partes.push(erro);
+        }
+        if (!partes.length) return "(O código não mostrou nada na tela. Use print() para ver os resultados.)";
+        return partes.join("\n");
+      }
+
+      function normalizar(texto) {
+        return String(texto || "").split("\n").map(function (l) { return l.replace(/\s+$/, ""); }).join("\n").trim();
+      }
+
+      function mostrarSaida(texto, ehErro) {
+        blocoSaida.hidden = false;
+        saidaEl.textContent = texto;
+        saidaEl.classList.toggle("exercicio__codigo--erro", !!ehErro);
+      }
+
+      function mensagemFalhaPython(erro) {
+        return "Não foi possível carregar o Python agora. Verifique a internet e tente de novo.";
+      }
+
+      function precisaDeCodigo() {
+        if (campoCodigo.value.trim()) return false;
+        mostrarFeedback("Escreva seu código na caixa acima antes de continuar.", "revisar");
+        return true;
+      }
+
+      var TEXTO_DEMOROU = "O código demorou mais de 10 segundos e foi interrompido. Confira se há um laço que nunca termina.";
+
+      campoCodigo.addEventListener("focus", function () {
+        // Começa a baixar o Python em segundo plano assim que a pessoa clica na caixa
+        if (COM_EXECUCAO && !pronto) iniciarPython().catch(function () {});
+      });
+
+      btnExecutar.addEventListener("click", function () {
+        if (precisaDeCodigo()) return;
+        var pedido = atual;
+        limparResultados();
+        ocupado(true, carregado ? "Executando..." : "Preparando o Python (só na primeira vez; pode levar alguns segundos)...");
+        rodar(campoCodigo.value).then(function (r) {
+          if (!atual || atual.id !== pedido.id) return;
+          if (r.demorou) { mostrarSaida(TEXTO_DEMOROU, true); return; }
+          mostrarSaida(textoDoResultado(r), !!r.erro);
+        }).catch(function (e) {
+          if (!atual || atual.id !== pedido.id) return;
+          mostrarFeedback(mensagemFalhaPython(e), "erro");
+        }).finally(function () { ocupado(false); });
+      });
+
+      btnComparar.addEventListener("click", function () {
+        if (precisaDeCodigo()) return;
+        var pedido = atual;
+        limparResultados();
+        ocupado(true, carregado ? "Comparando..." : "Preparando o Python (só na primeira vez; pode levar alguns segundos)...");
+        rodar(campoCodigo.value).then(function (meu) {
+          if (meu.demorou || meu.erro) return { meu: meu, ref: null };
+          return rodar(pedido.ex.resposta).then(function (ref) { return { meu: meu, ref: ref }; });
+        }).then(function (r) {
+          if (!atual || atual.id !== pedido.id) return;
+          if (r.meu.demorou) { mostrarSaida(TEXTO_DEMOROU, true); return; }
+          mostrarSaida(textoDoResultado(r.meu), !!r.meu.erro);
+          if (r.meu.erro) {
+            mostrarFeedback("Seu código deu erro. Leia a mensagem acima: ela diz a linha e o que aconteceu.", "erro");
+            return;
+          }
+          var esperada = normalizar(r.ref.saida);
+          if (normalizar(r.meu.saida) === esperada) {
+            marcarFeito(pedido.id);
+            mostrarFeedback("A saída do seu código é igual à da resposta de referência. Exercício marcado como feito!", "ok");
+          } else {
+            blocoEsperada.hidden = false;
+            esperadaEl.textContent = esperada || "(sem saída)";
+            mostrarFeedback(
+              "A saída é diferente da resposta de referência. Compare as duas. Se a diferença for só na forma de " +
+              "escrever o texto, seu código pode estar certo: confira o enunciado e, se for o caso, use \"Marcar como feito\".",
+              "revisar"
+            );
+          }
+        }).catch(function (e) {
+          if (!atual || atual.id !== pedido.id) return;
+          mostrarFeedback(mensagemFalhaPython(e), "erro");
+        }).finally(function () { ocupado(false); });
+      });
+
+      // ---- Correção por IA (opcional) ----
+      if (COM_IA) {
         btnCorrigir.addEventListener("click", function () {
           var codigo = campoCodigo.value.trim();
           if (!codigo) {
@@ -806,6 +1234,33 @@ def dialogo_exercicio_html():
       <h2 class="dialogo__titulo" id="ex-titulo"></h2>
       <p class="exercicio__enunciado" id="ex-enunciado"></p>
 
+      <!-- Caixa de código: escreva, execute e compare com a resposta -->
+      <div id="ex-editor">
+        <label class="exercicio__rotulo" for="ex-codigo">Seu código (Python)</label>
+        <textarea class="exercicio__campo" id="ex-codigo" rows="8" spellcheck="false"
+                  autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+        <p class="exercicio__nota">A tecla Tab insere 4 espaços de recuo.</p>
+
+        <div class="dialogo__acoes exercicio__acoes">
+          <button class="botao" type="button" id="ex-executar-btn">Executar</button>
+          <button class="botao botao--secundario" type="button" id="ex-comparar-btn">Comparar com a resposta</button>
+          <button class="botao botao--secundario" type="button" id="ex-corrigir-btn">Corrigir com IA</button>
+        </div>
+        <p class="exercicio__status" id="ex-status" aria-live="polite"></p>
+
+        <div class="exercicio__bloco" id="ex-saida-bloco" hidden>
+          <strong>Saída do seu código</strong>
+          <pre class="exercicio__codigo"><code id="ex-saida"></code></pre>
+        </div>
+
+        <div class="exercicio__feedback" id="ex-feedback" hidden></div>
+
+        <div class="exercicio__bloco" id="ex-comparacao" hidden>
+          <strong>Saída esperada (resposta de referência)</strong>
+          <pre class="exercicio__codigo"><code id="ex-esperada"></code></pre>
+        </div>
+      </div>
+
       <div class="exercicio__bloco" id="ex-dica" hidden>
         <strong>Dica</strong>
         <p id="ex-dica-texto"></p>
@@ -872,6 +1327,21 @@ def dialogo_html():
 """
 
 
+def script_exercicios(chave, arquivo):
+    """Monta o script dos exercícios trocando os marcadores __...__ pelos valores."""
+    worker = WORKER_JS.replace("__PYODIDE_URL__", PYODIDE_URL)
+    return (
+        SCRIPT_EXERCICIOS
+        .replace("__CORRECAO_URL__", json_seguro(CORRECAO_URL))
+        .replace("__CORRECAO_IA__", "true" if CORRECAO_IA else "false")
+        .replace("__EXECUTAR__", "true" if EXECUTAR_NO_NAVEGADOR else "false")
+        .replace("__WORKER_SRC__", json_seguro(worker))
+        .replace("__CHAVE__", chave)
+        .replace("__ARQUIVO__", arquivo)
+        .replace("__EXERCICIOS__", json_seguro(EXERCICIOS_DADOS[chave]))  # por último: é o texto mais longo
+    )
+
+
 def pagina_html(arquivo, dados):
     titulo = dados["titulo"]
     paragrafos = "\n".join(f"          <p>{p}</p>" for p in dados["paragrafos"])
@@ -899,12 +1369,7 @@ def pagina_html(arquivo, dados):
     if dados["msg_areas"]:
         scripts.append(SCRIPT_MSG_AREAS)
     if com_dados:
-        scripts.append(
-            SCRIPT_EXERCICIOS
-            .replace("__CHAVE__", chave)
-            .replace("__ARQUIVO__", arquivo)
-            .replace("__EXERCICIOS__", json_seguro(EXERCICIOS_DADOS[chave]))
-        )
+        scripts.append(script_exercicios(chave, arquivo))
     if tem_progresso:
         conteudos = json.dumps(CONTEUDOS_PROGRESSO, ensure_ascii=False)
         scripts.append(SCRIPT_PROGRESSO.replace("__CONTEUDOS__", conteudos))
@@ -1014,6 +1479,10 @@ def index_html():
 
 
 def main():
+    avisar_chaves_que_faltam()
+    if VALIDAR_RESPOSTAS:
+        conferir_respostas()
+
     if SAIDA.exists():
         shutil.rmtree(SAIDA)
     SAIDA.mkdir()
