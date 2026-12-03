@@ -65,8 +65,9 @@ PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
 
 # Correção por IA (opcional). O navegador manda a resposta para CORRECAO_URL (um Cloudflare Worker,
 # veja corrigir.js), e o Worker é quem fala com a API da Anthropic. A chave da API
-# NUNCA vai para o site. Se o Worker estiver em outro endereço, troque a URL aqui
-# (ex.: "https://corretor.seu-usuario.workers.dev/api/corrigir").
+# NUNCA vai para o site.
+# >>> TROQUE a URL abaixo pelo endereço REAL do seu Worker (painel da Cloudflare >
+# >>> Workers & Pages > seu Worker). Ex.: "https://corretor.seu-usuario.workers.dev"
 # Coloque False para esconder o botão "Corrigir com IA".
 CORRECAO_IA = True
 CORRECAO_URL = "https://NOME-DO-WORKER.SEU-USUARIO.workers.dev"
@@ -75,6 +76,15 @@ CORRECAO_URL = "https://NOME-DO-WORKER.SEU-USUARIO.workers.dev"
 # Ao gerar o site, roda cada resposta de referência e avisa se alguma der erro.
 # (Coloque False se o build ficar lento.)
 VALIDAR_RESPOSTAS = True
+
+
+def avisar_url_do_worker():
+    """Avisa se a URL do Worker ainda é o texto de exemplo."""
+    if CORRECAO_IA and ("NOME-DO-WORKER" in CORRECAO_URL or "SEU-USUARIO" in CORRECAO_URL):
+        print(
+            "ATENÇÃO: CORRECAO_URL ainda é o texto de exemplo. "
+            "O botão 'Corrigir com IA' vai mostrar 'Sem conexão' até você colocar o endereço real do Worker."
+        )
 
 
 def avisar_chaves_que_faltam():
@@ -1054,15 +1064,15 @@ SCRIPT_EXERCICIOS = r"""<script>
           fetch(URL_CORRECAO, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body:JSON.stringify({
-                 acao: "corrigir",
-                 conteudo: CHAVE,
-                 area: pedido.area,
-                 titulo: pedido.ex.titulo,
-                 enunciado: pedido.ex.enunciado,
-                 gabarito: pedido.ex.resposta,
-                 resposta: codigo
-                 }),
+            body: JSON.stringify({
+              acao: "corrigir",
+              conteudo: CHAVE,
+              area: pedido.area,
+              titulo: pedido.ex.titulo,
+              enunciado: pedido.ex.enunciado,
+              gabarito: pedido.ex.resposta,
+              resposta: codigo
+            }),
             signal: controle.signal
           })
             .then(function (res) {
@@ -1073,11 +1083,12 @@ SCRIPT_EXERCICIOS = r"""<script>
             })
             .then(function (r) {
               var bom = r.ok && r.dados && typeof r.dados.feedback === "string";
-              if (bom && r.dados.veredito === true) marcarFeito(pedido.id);
+              var certo = bom && r.dados.veredito === "correta";
+              if (certo) marcarFeito(pedido.id);
               if (!atual || atual.id !== pedido.id) return;  // trocou de exercício enquanto esperava
 
               if (bom) {
-                mostrarFeedback(r.dados.feedback, r.dados.veredito === true ? "ok" : "revisar");
+                mostrarFeedback(r.dados.feedback, certo ? "ok" : "revisar");
               } else if (r.status === 404 || r.status === 405) {
                 mostrarFeedback("A correção por IA ainda não está ativada neste site.", "erro");
               } else if (r.status === 429) {
@@ -1480,6 +1491,7 @@ def index_html():
 
 
 def main():
+    avisar_url_do_worker()
     avisar_chaves_que_faltam()
     if VALIDAR_RESPOSTAS:
         conferir_respostas()
