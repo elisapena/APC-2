@@ -1054,14 +1054,15 @@ SCRIPT_EXERCICIOS = r"""<script>
           fetch(URL_CORRECAO, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              conteudo: CHAVE,
-              area: pedido.area,
-              titulo: pedido.ex.titulo,
-              enunciado: pedido.ex.enunciado,
-              referencia: pedido.ex.resposta,
-              codigo: codigo
-            }),
+            body:JSON.stringify({
+                 acao: "corrigir",
+                 conteudo: CHAVE,
+                 area: pedido.area,
+                 titulo: pedido.ex.titulo,
+                 enunciado: pedido.ex.enunciado,
+                 gabarito: pedido.ex.resposta,
+                 resposta: codigo
+                 }),
             signal: controle.signal
           })
             .then(function (res) {
@@ -1072,11 +1073,11 @@ SCRIPT_EXERCICIOS = r"""<script>
             })
             .then(function (r) {
               var bom = r.ok && r.dados && typeof r.dados.feedback === "string";
-              if (bom && r.dados.correto === true) marcarFeito(pedido.id);
+              if (bom && r.dados.veredito === true) marcarFeito(pedido.id);
               if (!atual || atual.id !== pedido.id) return;  // trocou de exercício enquanto esperava
 
               if (bom) {
-                mostrarFeedback(r.dados.feedback, r.dados.correto === true ? "ok" : "revisar");
+                mostrarFeedback(r.dados.feedback, r.dados.veredito === true ? "ok" : "revisar");
               } else if (r.status === 404 || r.status === 405) {
                 mostrarFeedback("A correção por IA ainda não está ativada neste site.", "erro");
               } else if (r.status === 429) {
