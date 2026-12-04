@@ -70,7 +70,7 @@ PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
 # >>> Workers & Pages > seu Worker). Ex.: "https://corretor.seu-usuario.workers.dev"
 # Coloque False para esconder o botão "Corrigir com IA".
 CORRECAO_IA = True
-CORRECAO_URL = "https://NOME-DO-WORKER.SEU-USUARIO.workers.dev"
+CORRECAO_URL = "https://NOME.SUBDOMINIO.workers.dev"
 
 
 # Ao gerar o site, roda cada resposta de referência e avisa se alguma der erro.
