@@ -1,14 +1,560 @@
 {
   "variaveis.html": {
-    "Português": "`titulo = \"Dom Casmurro\"` guarda o título de um livro e `capitulos = 148` guarda o número de capítulos. Se a edição mudar, você altera o valor em um só lugar.",
-    "Filosofia": "`pensador = \"Sócrates\"` e `epoca = \"século V a.C.\"`: cada variável guarda uma informação sobre o pensador que você está estudando.",
-    "História": "`evento = \"Independência do Brasil\"` e `ano = 1822`. Com as variáveis, você monta uma linha do tempo sem repetir os dados.",
-    "Artes": "`obra = \"Abaporu\"`, `artista = \"Tarsila do Amaral\"` e `ano = 1928` descrevem uma obra em três variáveis.",
-    "Matemática": "`raio = 5` e `pi = 3.14`. Depois, `pi * raio ** 2` calcula a área do círculo, e se o raio mudar basta alterar a primeira linha.",
-    "Música": "`nota = \"Dó\"` e `bpm = 120` guardam uma nota e o andamento (batidas por minuto) de uma peça.",
-    "Biologia": "`especie = \"Onça-pintada\"` e `bioma = \"Pantanal\"` registram a espécie observada e onde ela vive.",
-    "Química": "`elemento = \"Oxigênio\"` e `numero_atomico = 8` guardam o nome do elemento e seu número atômico.",
-    "Geografia": "`cidade = \"Brasília\"` e `regiao = \"Centro-Oeste\"` guardam uma cidade e a região do Brasil em que ela fica.",
-    "Física": "`velocidade = 20` e `tempo = 5`. Depois, `velocidade * tempo` dá a distância percorrida, e você pode trocar os valores sem refazer a conta."
+    "Português": {
+      "situacao": "Você corrige redações e anota quantas linhas cada aluno escreveu. Em vez de repetir nomes e números pelo programa, guarda cada informação em uma variável.",
+      "codigo": "aluno = \"Beatriz\"\nlinhas = 22\nprint(aluno, \"escreveu\", linhas, \"linhas\")\nlinhas = 25\nprint(\"Depois da reescrita:\", aluno, \"escreveu\", linhas, \"linhas\")",
+      "saida": "Beatriz escreveu 22 linhas\nDepois da reescrita: Beatriz escreveu 25 linhas",
+      "entenda": "Uma variável é como uma etiqueta colada em um valor: `aluno` guarda um texto (por isso as aspas) e `linhas` guarda um número. O sinal `=` não quer dizer \"igual\", como na matemática: quer dizer \"guarde isto aqui\". Na quarta linha, `linhas` recebe um valor novo e o nome continua o mesmo."
+    },
+    "Filosofia": {
+      "situacao": "No seminário, você registra qual filósofo está sendo estudado e em que século ele viveu.",
+      "codigo": "filosofo = \"Karl Marx\"\nseculo = 19\nprint(filosofo, \"viveu no século\", seculo)\nfilosofo = \"Nietzsche\"\nprint(filosofo, \"também viveu no século\", seculo)",
+      "saida": "Karl Marx viveu no século 19\nNietzsche também viveu no século 19",
+      "entenda": "As duas variáveis são independentes: trocar o valor de `filosofo` não altera `seculo`. Só muda aquilo que você atribui de novo."
+    },
+    "História": {
+      "situacao": "Para montar uma linha do tempo, você escreve o ano de um fato uma única vez e o reaproveita em várias contas.",
+      "codigo": "fato = \"Lei Áurea\"\nano = 1888\nprint(fato, \"foi assinada em\", ano)\nprint(\"Um ano antes:\", ano - 1)\nprint(\"Um ano depois:\", ano + 1)",
+      "saida": "Lei Áurea foi assinada em 1888\nUm ano antes: 1887\nUm ano depois: 1889",
+      "entenda": "O ano foi escrito só uma vez. As outras linhas usam o nome da variável e fazem contas com ele. Se você trocar `1888` por outra data, todas as respostas se atualizam sozinhas."
+    },
+    "Artes": {
+      "situacao": "Você acompanha quantas pessoas visitaram uma exposição e vai atualizando o total ao longo do dia (números de exemplo).",
+      "codigo": "museu = \"MASP\"\nvisitantes = 320\nprint(museu, \"recebeu\", visitantes, \"visitantes de manhã\")\nvisitantes = visitantes + 45\nprint(\"Com o turno da tarde:\", visitantes)",
+      "saida": "MASP recebeu 320 visitantes de manhã\nCom o turno da tarde: 365",
+      "entenda": "A linha `visitantes = visitantes + 45` lê o valor antigo (320), soma 45 e guarda o resultado (365) na mesma variável. É assim que um contador \"cresce\" em um programa."
+    },
+    "Matemática": {
+      "situacao": "Você quer a área de círculos de tamanhos diferentes sem reescrever a fórmula toda vez.",
+      "codigo": "raio = 5\npi = 3.14\narea = pi * raio ** 2\nprint(\"Área com raio 5:\", area)\nraio = 10\narea = pi * raio ** 2\nprint(\"Área com raio 10:\", area)",
+      "saida": "Área com raio 5: 78.5\nÁrea com raio 10: 314.0",
+      "entenda": "O `**` é a potência: `raio ** 2` é \"raio ao quadrado\". A fórmula usa nomes, não números fixos: ao trocar o valor de `raio`, a mesma conta serve para qualquer círculo. (Aqui o `pi` é aproximado, 3,14.)"
+    },
+    "Música": {
+      "situacao": "Você cataloga uma nota musical e a frequência dela. Texto e número ficam em variáveis do mesmo jeito.",
+      "codigo": "nota = \"Lá\"\nfrequencia = 440\nprint(\"A nota\", nota, \"vibra a\", frequencia, \"Hz\")\nprint(type(nota), type(frequencia))",
+      "saida": "A nota Lá vibra a 440 Hz\n<class 'str'> <class 'int'>",
+      "entenda": "Toda variável tem um tipo: `str` é texto (por isso as aspas) e `int` é número inteiro. A função `type()` mostra qual tipo está guardado. O Lá central usado para afinar instrumentos vibra a 440 Hz."
+    },
+    "Biologia": {
+      "situacao": "Em uma aula sobre biomas, você registra uma espécie e onde ela pode ser encontrada.",
+      "codigo": "especie = \"Onça-pintada\"\nbioma = \"Pantanal\"\nprint(especie, \"vive no bioma\", bioma)\nbioma = \"Amazônia\"\nprint(especie, \"também vive no bioma\", bioma)",
+      "saida": "Onça-pintada vive no bioma Pantanal\nOnça-pintada também vive no bioma Amazônia",
+      "entenda": "A variável `especie` não mudou: só `bioma` recebeu um valor novo. O nome fica à esquerda do `=` e o valor, à direita."
+    },
+    "Química": {
+      "situacao": "Você monta a ficha do isótopo mais comum de um elemento: quantos prótons e quantos nêutrons ele tem?",
+      "codigo": "elemento = \"Oxigênio\"\nprotons = 8\nmassa = 16\nneutrons = massa - protons\nprint(elemento, \"tem\", protons, \"prótons e\", neutrons, \"nêutrons\")",
+      "saida": "Oxigênio tem 8 prótons e 8 nêutrons",
+      "entenda": "O número de nêutrons não foi digitado: foi calculado (`massa - protons`) e guardado em outra variável. Variáveis podem guardar o resultado de contas, não só valores digitados."
+    },
+    "Geografia": {
+      "situacao": "Você compara as regiões do Brasil e quer reaproveitar o mesmo modelo de frase.",
+      "codigo": "regiao = \"Norte\"\nestados = 7\nprint(\"A região\", regiao, \"tem\", estados, \"estados\")\nregiao = \"Sul\"\nestados = 3\nprint(\"A região\", regiao, \"tem\", estados, \"estados\")",
+      "saida": "A região Norte tem 7 estados\nA região Sul tem 3 estados",
+      "entenda": "A frase é escrita igual nas duas vezes; o que muda é o valor guardado em `regiao` e em `estados`. Trocar o valor de uma variável é a forma mais simples de reaproveitar o código."
+    },
+    "Física": {
+      "situacao": "Em um circuito, a tensão elétrica é a resistência vezes a corrente (lei de Ohm). Você quer testar valores diferentes.",
+      "codigo": "resistencia = 10\ncorrente = 2\ntensao = resistencia * corrente\nprint(\"Tensão:\", tensao, \"V\")\ncorrente = 5\ntensao = resistencia * corrente\nprint(\"Com corrente de 5 A:\", tensao, \"V\")",
+      "saida": "Tensão: 20 V\nCom corrente de 5 A: 50 V",
+      "entenda": "A linha `tensao = resistencia * corrente` guarda o resultado da conta. Quando `corrente` muda, refazemos a conta com o novo valor e a resistência continua a mesma."
+    }
+  },
+  "algoritmos.html": {
+    "Português": {
+      "situacao": "Você quer saber a média de palavras por redação de uma turma. Antes de programar, organize o raciocínio em três passos: entrada, processamento e saída.",
+      "codigo": "# Entrada\nredacoes = 4\ntotal_palavras = 1000\n# Processamento\nmedia = total_palavras / redacoes\n# Saída\nprint(\"Média de palavras por redação:\", media)",
+      "saida": "Média de palavras por redação: 250.0",
+      "entenda": "Um algoritmo é uma sequência de passos, em ordem, para resolver um problema. As linhas com `#` são comentários: o computador as ignora, e elas servem para explicar cada parte. Aqui a entrada são os dois números, o processamento é a divisão e a saída é o `print`."
+    },
+    "Filosofia": {
+      "situacao": "Em uma enquete na turma, qual a porcentagem de alunos que concordam com a afirmação do debate?",
+      "codigo": "# Entrada\nalunos = 25\nconcordam = 15\n# Processamento\npercentual = concordam / alunos * 100\n# Saída\nprint(\"Concordam:\", percentual, \"%\")",
+      "saida": "Concordam: 60.0 %",
+      "entenda": "A porcentagem é a parte dividida pelo total, vezes 100. Repare na ordem: primeiro os dados, depois a conta, por fim a resposta. Trocar a ordem dos passos quebraria o algoritmo."
+    },
+    "História": {
+      "situacao": "Quanto tempo durou a Segunda Guerra Mundial, em anos e em meses?",
+      "codigo": "# Entrada\ninicio = 1939\nfim = 1945\n# Processamento\nduracao = fim - inicio\nmeses = duracao * 12\n# Saída\nprint(\"A guerra durou cerca de\", duracao, \"anos\")\nprint(\"Ou seja, cerca de\", meses, \"meses\")",
+      "saida": "A guerra durou cerca de 6 anos\nOu seja, cerca de 72 meses",
+      "entenda": "Há dois passos de processamento, um depois do outro, e o segundo usa o resultado do primeiro (`duracao`). A ordem importa: se `meses` fosse calculado antes de `duracao`, o programa daria erro."
+    },
+    "Artes": {
+      "situacao": "Você vai ampliar um desenho de 40 x 30 cm mantendo a proporção, com fator de ampliação 2,5.",
+      "codigo": "# Entrada\nlargura = 40\naltura = 30\nfator = 2.5\n# Processamento\nnova_largura = largura * fator\nnova_altura = altura * fator\n# Saída\nprint(\"Novo tamanho:\", nova_largura, \"x\", nova_altura)",
+      "saida": "Novo tamanho: 100.0 x 75.0",
+      "entenda": "Multiplicar largura e altura pelo mesmo fator mantém a proporção do desenho. O algoritmo repete o mesmo cálculo para duas medidas."
+    },
+    "Matemática": {
+      "situacao": "Você quer transformar um tempo em minutos (135) em horas e minutos.",
+      "codigo": "# Entrada\ntotal_minutos = 135\n# Processamento\nhoras = total_minutos // 60\nminutos = total_minutos % 60\n# Saída\nprint(horas, \"h e\", minutos, \"min\")",
+      "saida": "2 h e 15 min",
+      "entenda": "O `//` dá o quociente inteiro da divisão (quantas horas completas cabem) e o `%` dá o resto (os minutos que sobram). Os dois juntos fazem a conversão."
+    },
+    "Música": {
+      "situacao": "Um show tem 90 minutos e cada música dura, em média, 4,5 minutos. Quantas músicas cabem?",
+      "codigo": "# Entrada\nshow_minutos = 90\nduracao_musica = 4.5\n# Processamento\nquantidade = show_minutos / duracao_musica\n# Saída\nprint(\"Cabem\", quantidade, \"músicas\")",
+      "saida": "Cabem 20.0 músicas",
+      "entenda": "A conta é uma divisão simples, mas o algoritmo deixa claro o que é dado (entrada) e o que se quer descobrir (saída). Trocar a duração da música ou do show reaproveita o mesmo raciocínio."
+    },
+    "Biologia": {
+      "situacao": "Você contou 18 batimentos cardíacos em 15 segundos e quer a frequência por minuto.",
+      "codigo": "# Entrada\nbatimentos = 18\nsegundos = 15\n# Processamento\npor_minuto = batimentos * 60 / segundos\n# Saída\nprint(\"Frequência cardíaca:\", por_minuto, \"bpm\")",
+      "saida": "Frequência cardíaca: 72.0 bpm",
+      "entenda": "Você contou por 15 segundos e quer o resultado por minuto. Multiplicar por 60 e dividir pelo tempo de contagem faz essa conversão para qualquer tempo escolhido (10, 15, 30 segundos)."
+    },
+    "Química": {
+      "situacao": "Para preparar uma solução de 20 g/L em meio litro de água, quantos gramas de soluto você deve pesar?",
+      "codigo": "# Entrada\nconcentracao = 20   # g de soluto por litro\nvolume = 0.5        # litros\n# Processamento\nmassa = concentracao * volume\n# Saída\nprint(\"Pese\", massa, \"g de soluto\")",
+      "saida": "Pese 10.0 g de soluto",
+      "entenda": "A concentração comum é massa dividida por volume; aqui usamos a conta \"ao contrário\" para descobrir a massa. Os comentários depois do `#` anotam as unidades, o que evita erros de leitura."
+    },
+    "Geografia": {
+      "situacao": "Em uma cidade fictícia de 200 mil habitantes, 170 mil vivem na área urbana. Qual a porcentagem de população urbana?",
+      "codigo": "# Entrada\npopulacao_total = 200000\npopulacao_urbana = 170000\n# Processamento\npercentual_urbano = populacao_urbana / populacao_total * 100\n# Saída\nprint(\"População urbana:\", percentual_urbano, \"%\")",
+      "saida": "População urbana: 85.0 %",
+      "entenda": "É o mesmo raciocínio da porcentagem: parte dividida pelo todo, vezes 100. O algoritmo serve para qualquer cidade, bastando trocar os dois números de entrada."
+    },
+    "Física": {
+      "situacao": "Uma força constante de 50 N empurra um carrinho por 4 m. Qual o trabalho realizado?",
+      "codigo": "# Entrada\nforca = 50\ndistancia = 4\n# Processamento\ntrabalho = forca * distancia\n# Saída\nprint(\"Trabalho:\", trabalho, \"J\")",
+      "saida": "Trabalho: 200 J",
+      "entenda": "O trabalho de uma força constante é força vezes distância. Pensar em entrada, processamento e saída ajuda a transformar qualquer fórmula da Física em um programa."
+    }
+  },
+  "strings.html": {
+    "Português": {
+      "situacao": "Você corrigiu uma frase e quer trocar uma palavra mantendo o texto original guardado.",
+      "codigo": "frase = \"A casa é muito bonita\"\nnova = frase.replace(\"bonita\", \"antiga\")\nprint(frase)\nprint(nova)\nprint(\"O novo texto tem\", len(nova), \"caracteres\")",
+      "saida": "A casa é muito bonita\nA casa é muito antiga\nO novo texto tem 21 caracteres",
+      "entenda": "Um texto (string) não muda por dentro: `replace` devolve um texto novo, e por isso `frase` continua igual e `nova` guarda o resultado. O `len()` conta todos os caracteres, inclusive os espaços."
+    },
+    "Filosofia": {
+      "situacao": "A inscrição \"Conhece-te a ti mesmo\", do Templo de Delfos, será trabalhada em diferentes formatos.",
+      "codigo": "frase = \"conhece-te a ti mesmo\"\nprint(frase.upper())\nprint(frase.capitalize())\nprint(\"Palavras:\", len(frase.split()))",
+      "saida": "CONHECE-TE A TI MESMO\nConhece-te a ti mesmo\nPalavras: 4",
+      "entenda": "O `.upper()` deixa tudo em maiúsculas e o `.capitalize()` só a primeira letra. O `.split()` quebra o texto nos espaços e devolve uma lista de palavras, e `len` conta quantas são."
+    },
+    "História": {
+      "situacao": "Você cataloga documentos históricos e quer saber se um nome aparece no título.",
+      "codigo": "documento = \"Carta de Pero Vaz de Caminha ao rei Dom Manuel\"\nprint(\"Caminha\" in documento)\nprint(\"Cabral\" in documento)\nprint(documento.lower())",
+      "saida": "True\nFalse\ncarta de pero vaz de caminha ao rei dom manuel",
+      "entenda": "O operador `in` responde `True` (verdadeiro) ou `False` (falso), conforme o trecho esteja ou não no texto. O `.lower()` deixa tudo em minúsculas, útil para comparar sem se preocupar com letras maiúsculas."
+    },
+    "Artes": {
+      "situacao": "Você quer imprimir o título de uma obra dentro de uma moldura de asteriscos que se ajusta ao tamanho do título.",
+      "codigo": "titulo = \"A Noite Estrelada\"\nmoldura = \"*\" * (len(titulo) + 4)\nprint(moldura)\nprint(\"*\", titulo, \"*\")\nprint(moldura)",
+      "saida": "*********************\n* A Noite Estrelada *\n*********************",
+      "entenda": "Multiplicar um texto por um número repete o texto: `\"*\" * 5` dá `*****`. Como o tamanho vem de `len(titulo)`, a moldura se ajusta sozinha se você trocar o título."
+    },
+    "Matemática": {
+      "situacao": "Um número capicua é igual quando lido de trás para frente. Como o computador verifica isso?",
+      "codigo": "numero = 12321\ntexto = str(numero)\nprint(texto)\nprint(texto[::-1])\nprint(texto == texto[::-1])",
+      "saida": "12321\n12321\nTrue",
+      "entenda": "O `str(numero)` transforma o número em texto. O `[::-1]` percorre o texto de trás para frente. Se o texto é igual ao seu inverso, o número é uma capicua (palíndromo)."
+    },
+    "Música": {
+      "situacao": "Uma escala vem escrita em um único texto, com as notas separadas por hífen. Você quer separá-las e contá-las.",
+      "codigo": "escala = \"Dó-Ré-Mi-Fá-Sol-Lá-Si\"\nnotas = escala.split(\"-\")\nprint(notas[0], notas[-1])\nprint(len(notas), \"notas\")\nprint(\" \".join(notas))",
+      "saida": "Dó Si\n7 notas\nDó Ré Mi Fá Sol Lá Si",
+      "entenda": "O `split(\"-\")` quebra o texto onde houver hífen e devolve uma lista. O `\" \".join(notas)` faz o contrário: junta os itens da lista usando um espaço entre eles."
+    },
+    "Biologia": {
+      "situacao": "Um gene é lido de três em três letras (códons). Você quer pegar o primeiro e o último trecho de uma sequência de DNA.",
+      "codigo": "dna = \"ATGGCCTAA\"\nprimeiro = dna[0:3]\nultimo = dna[-3:]\nprint(\"Primeiro códon:\", primeiro)\nprint(\"Último códon:\", ultimo)\nprint(\"Total de códons:\", len(dna) // 3)",
+      "saida": "Primeiro códon: ATG\nÚltimo códon: TAA\nTotal de códons: 3",
+      "entenda": "O fatiamento `[0:3]` pega as posições 0, 1 e 2 (a posição 3 não entra). O `[-3:]` pega as três últimas. Contar as posições a partir do zero costuma ser a maior surpresa de quem está começando."
+    },
+    "Química": {
+      "situacao": "Você quer reaproveitar o nome de um composto para gerar o nome de outro parecido.",
+      "codigo": "nome = \"cloreto de sódio\"\nprint(nome.capitalize())\nprint(nome.replace(\"sódio\", \"potássio\").capitalize())\nprint(len(nome), \"caracteres\")",
+      "saida": "Cloreto de sódio\nCloreto de potássio\n16 caracteres",
+      "entenda": "O `replace` troca um trecho por outro, então dá para gerar o nome de um composto parecido a partir do primeiro. O `capitalize()` deixa só a primeira letra maiúscula, como em um título de tabela."
+    },
+    "Geografia": {
+      "situacao": "Em um texto de geografia, você quer localizar o nome de um rio e extraí-lo.",
+      "codigo": "frase = \"O rio Amazonas nasce nos Andes\"\nrio = \"Amazonas\"\ninicio = frase.find(rio)\nnome = frase[inicio:inicio + len(rio)]\nprint(\"Começa na posição\", inicio)\nprint(nome)",
+      "saida": "Começa na posição 6\nAmazonas",
+      "entenda": "O `find` devolve a posição em que o trecho começa (contando a partir do zero), ou -1 se não achar. Com essa posição e o tamanho do nome, o fatiamento recorta exatamente o pedaço desejado."
+    },
+    "Física": {
+      "situacao": "Ao apresentar resultados, você precisa controlar quantas casas decimais aparecem.",
+      "codigo": "g = 9.80665\nprint(f\"g = {g} m/s²\")\nprint(f\"g ≈ {g:.1f} m/s²\")\nprint(f\"g ≈ {g:.2f} m/s²\")",
+      "saida": "g = 9.80665 m/s²\ng ≈ 9.8 m/s²\ng ≈ 9.81 m/s²",
+      "entenda": "Dentro de um f-string (texto com um `f` na frente), o `{g:.2f}` mostra o valor com 2 casas decimais. O valor guardado em `g` não muda: só a forma de exibi-lo."
+    }
+  },
+  "iteracao.html": {
+    "Português": {
+      "situacao": "Em uma aula de ortografia, você quer contar quantas vogais tem uma palavra.",
+      "codigo": "palavra = \"literatura\"\nvogais = 0\nfor letra in palavra:\n    if letra in \"aeiou\":\n        vogais = vogais + 1\nprint(\"Vogais em\", palavra + \":\", vogais)",
+      "saida": "Vogais em literatura: 5",
+      "entenda": "O `for` percorre o texto letra por letra. Para cada letra, o `if` testa se ela está em `\"aeiou\"`; se estiver, soma 1 em `vogais`. Começar em zero e ir somando é um padrão muito usado, chamado contador (ou acumulador)."
+    },
+    "Filosofia": {
+      "situacao": "Em um debate de 10 minutos, cada rodada consome 4 minutos. O mediador quer acompanhar as rodadas até acabar o tempo.",
+      "codigo": "tempo_restante = 10\nrodada = 1\nwhile tempo_restante > 0:\n    print(\"Rodada\", rodada, \"- restam\", tempo_restante, \"min\")\n    tempo_restante = tempo_restante - 4\n    rodada = rodada + 1\nprint(\"Debate encerrado\")",
+      "saida": "Rodada 1 - restam 10 min\nRodada 2 - restam 6 min\nRodada 3 - restam 2 min\nDebate encerrado",
+      "entenda": "O `while` repete enquanto a condição for verdadeira. A cada volta, `tempo_restante` diminui, até a condição deixar de ser verdadeira e o laço terminar. Se esquecêssemos de diminuí-lo, o debate nunca acabaria."
+    },
+    "História": {
+      "situacao": "Você quer listar os séculos de 100 em 100 anos, de 1500 a 2000.",
+      "codigo": "for ano in range(1500, 2001, 100):\n    print(\"Ano\", ano, \"- século\", ano // 100)",
+      "saida": "Ano 1500 - século 15\nAno 1600 - século 16\nAno 1700 - século 17\nAno 1800 - século 18\nAno 1900 - século 19\nAno 2000 - século 20",
+      "entenda": "O `range(1500, 2001, 100)` gera 1500, 1600, ..., até 2000: o primeiro número é o início, o segundo é o limite (que não entra, por isso 2001) e o terceiro é o passo. O `//` é a divisão inteira, que descarta as casas decimais; a conta `ano // 100` serve para anos redondos como estes."
+    },
+    "Artes": {
+      "situacao": "Você quer desenhar, com texto, um padrão de xadrez para azulejos.",
+      "codigo": "for linha in range(4):\n    if linha % 2 == 0:\n        print(\"# . # . # .\")\n    else:\n        print(\". # . # . #\")",
+      "saida": "# . # . # .\n. # . # . #\n# . # . # .\n. # . # . #",
+      "entenda": "O `linha % 2` é o resto da divisão por 2: vale 0 nas linhas pares e 1 nas ímpares. Alternando entre dois desenhos de linha, o laço cria o padrão de xadrez. A mesma ideia serve para azulejos e estampas."
+    },
+    "Matemática": {
+      "situacao": "Você quer somar os números pares de 2 a 10 e acompanhar a soma a cada passo.",
+      "codigo": "soma = 0\nfor n in range(2, 11, 2):\n    soma = soma + n\n    print(\"n =\", n, \"soma parcial =\", soma)\nprint(\"Soma dos pares até 10:\", soma)",
+      "saida": "n = 2 soma parcial = 2\nn = 4 soma parcial = 6\nn = 6 soma parcial = 12\nn = 8 soma parcial = 20\nn = 10 soma parcial = 30\nSoma dos pares até 10: 30",
+      "entenda": "O `range(2, 11, 2)` gera 2, 4, 6, 8 e 10. A variável `soma` começa em 0 e acumula cada valor. Mostrar a soma dentro do laço deixa visível como o total cresce a cada volta."
+    },
+    "Música": {
+      "situacao": "Você quer contar os tempos de dois compassos de uma música em 4/4.",
+      "codigo": "for compasso in range(1, 3):\n    print(\"Compasso\", compasso)\n    for tempo in range(1, 5):\n        print(\"  tempo\", tempo)",
+      "saida": "Compasso 1\n  tempo 1\n  tempo 2\n  tempo 3\n  tempo 4\nCompasso 2\n  tempo 1\n  tempo 2\n  tempo 3\n  tempo 4",
+      "entenda": "Há um laço dentro de outro: para cada compasso (laço de fora), os 4 tempos (laço de dentro) são contados desde o início. O laço de dentro roda completo a cada volta do de fora, e por isso aparecem 2 x 4 = 8 linhas de \"tempo\"."
+    },
+    "Biologia": {
+      "situacao": "Uma planta de 2 cm cresce 1,5 cm por dia. Quantos dias até chegar a 5 cm?",
+      "codigo": "altura = 2.0\ndia = 0\nwhile altura < 5:\n    altura = altura + 1.5\n    dia = dia + 1\n    print(\"Dia\", dia, \"- altura\", altura, \"cm\")",
+      "saida": "Dia 1 - altura 3.5 cm\nDia 2 - altura 5.0 cm",
+      "entenda": "Quando você não sabe quantas voltas serão necessárias, use `while`: ele para sozinho quando a condição (`altura < 5`) deixa de ser verdadeira. A variável `dia` conta as voltas."
+    },
+    "Química": {
+      "situacao": "Em uma titulação, você adiciona 0,5 mL de reagente por vez, até chegar a 2 mL.",
+      "codigo": "volume = 0\nwhile volume < 2:\n    volume = volume + 0.5\n    print(volume, \"mL adicionados\")\nprint(\"Parou em\", volume, \"mL\")",
+      "saida": "0.5 mL adicionados\n1.0 mL adicionados\n1.5 mL adicionados\n2.0 mL adicionados\nParou em 2.0 mL",
+      "entenda": "A condição é testada antes de cada volta. Quando `volume` chega a 2.0, a condição `volume < 2` fica falsa e o laço termina. É o mesmo raciocínio de \"adicione aos poucos até atingir o volume\"."
+    },
+    "Geografia": {
+      "situacao": "Você quer listar as regiões do Brasil e contar quantas são.",
+      "codigo": "regioes = [\"Norte\", \"Nordeste\", \"Centro-Oeste\", \"Sudeste\", \"Sul\"]\nfor regiao in regioes:\n    print(\"Região\", regiao)\nprint(\"Total:\", len(regioes), \"regiões\")",
+      "saida": "Região Norte\nRegião Nordeste\nRegião Centro-Oeste\nRegião Sudeste\nRegião Sul\nTotal: 5 regiões",
+      "entenda": "O `for` percorre cada item da lista, um de cada vez, colocando o item atual na variável `regiao`. Depois do laço, o `len` conta quantos itens a lista tem."
+    },
+    "Física": {
+      "situacao": "Um carrinho anda com velocidade constante de 5 m/s. Qual a posição dele a cada segundo, nos primeiros 4 segundos?",
+      "codigo": "posicao = 0\nvelocidade = 5\nfor segundo in range(1, 5):\n    posicao = posicao + velocidade\n    print(\"Em\", segundo, \"s: posição\", posicao, \"m\")",
+      "saida": "Em 1 s: posição 5 m\nEm 2 s: posição 10 m\nEm 3 s: posição 15 m\nEm 4 s: posição 20 m",
+      "entenda": "A cada segundo, a posição acumula o deslocamento de `velocidade * 1 s`. No movimento uniforme, a posição cresce a mesma quantidade em tempos iguais, e o laço mostra isso de forma visível."
+    }
+  },
+  "funcao.html": {
+    "Português": {
+      "situacao": "Você formata títulos de seções sempre do mesmo jeito: em maiúsculas e entre sinais de igual.",
+      "codigo": "def destacar(titulo):\n    return \"== \" + titulo.upper() + \" ==\"\n\nprint(destacar(\"poesia\"))\nprint(destacar(\"romance\"))",
+      "saida": "== POESIA ==\n== ROMANCE ==",
+      "entenda": "Uma função começa com `def`, tem um nome e recebe valores entre parênteses (os parâmetros). O `return` devolve o resultado, que o `print` mostra. Você escreve a regra uma vez e a usa quantas vezes quiser, mudando só o que entra."
+    },
+    "Filosofia": {
+      "situacao": "Você apresenta pensadores e a corrente filosófica a que são associados, sempre com a mesma frase.",
+      "codigo": "def apresentar(pensador, corrente):\n    return pensador + \" é associado ao \" + corrente + \".\"\n\nprint(apresentar(\"Descartes\", \"racionalismo\"))\nprint(apresentar(\"Locke\", \"empirismo\"))",
+      "saida": "Descartes é associado ao racionalismo.\nLocke é associado ao empirismo.",
+      "entenda": "A função recebe dois parâmetros e monta a frase. Cada chamada usa valores diferentes e devolve um texto diferente, sem reescrever a regra."
+    },
+    "História": {
+      "situacao": "Você calcula a duração de vários períodos históricos com a mesma regra.",
+      "codigo": "def duracao(inicio, fim):\n    return fim - inicio\n\nprint(\"Período Regencial:\", duracao(1831, 1840), \"anos\")\nprint(\"Estado Novo:\", duracao(1937, 1945), \"anos\")",
+      "saida": "Período Regencial: 9 anos\nEstado Novo: 8 anos",
+      "entenda": "A função `duracao` recebe dois valores e devolve a diferença. Cada chamada pode usar valores diferentes, e o resultado aparece no `print`."
+    },
+    "Artes": {
+      "situacao": "Você vai ampliar gravuras de tamanhos diferentes usando um fator de ampliação.",
+      "codigo": "def ampliar(medida, fator):\n    return medida * fator\n\nprint(ampliar(30, 2))\nprint(ampliar(45, 1.5))",
+      "saida": "60\n67.5",
+      "entenda": "A função recebe a medida e o fator e devolve a nova medida. Para ampliar largura e altura do mesmo desenho, basta chamar a função duas vezes."
+    },
+    "Matemática": {
+      "situacao": "Você quer um verificador de números pares que possa ser reaproveitado em vários exercícios.",
+      "codigo": "def eh_par(n):\n    return n % 2 == 0\n\nprint(eh_par(10))\nprint(eh_par(7))",
+      "saida": "True\nFalse",
+      "entenda": "A função devolve `True` ou `False`. Essa resposta pode ser usada depois em um `if`, e a conta `n % 2 == 0` (resto da divisão por 2 igual a zero) fica escrita uma única vez."
+    },
+    "Música": {
+      "situacao": "Você quer saber quanto tempo dura um compasso, em segundos, a partir do andamento (bpm).",
+      "codigo": "def duracao_compasso(bpm, tempos=4):\n    return tempos * 60 / bpm\n\nprint(\"Compasso 4/4 a 120 bpm:\", duracao_compasso(120), \"s\")\nprint(\"Compasso 3/4 a 60 bpm:\", duracao_compasso(60, 3), \"s\")",
+      "saida": "Compasso 4/4 a 120 bpm: 2.0 s\nCompasso 3/4 a 60 bpm: 3.0 s",
+      "entenda": "O `tempos=4` é um valor padrão: se você não informar, a função assume 4 (compasso 4/4). Na segunda chamada, informamos 3 para um compasso ternário."
+    },
+    "Biologia": {
+      "situacao": "Cada três bases do RNA mensageiro (um códon) correspondem a um aminoácido. Você quer estimar o tamanho de uma proteína a partir do número de bases.",
+      "codigo": "def aminoacidos(bases):\n    return bases // 3\n\nprint(\"Proteína de\", aminoacidos(300), \"aminoácidos\")\nprint(\"Proteína de\", aminoacidos(1200), \"aminoácidos\")",
+      "saida": "Proteína de 100 aminoácidos\nProteína de 400 aminoácidos",
+      "entenda": "O `//` faz a divisão inteira, ignorando o resto. A função resolve a conta uma vez e vale para qualquer gene. (Para simplificar, não descontamos o códon de parada.)"
+    },
+    "Química": {
+      "situacao": "Você quer calcular a porcentagem em massa de soluções diferentes com a mesma função.",
+      "codigo": "def porcentagem_massa(massa_soluto, massa_solucao):\n    return massa_soluto / massa_solucao * 100\n\nprint(porcentagem_massa(5, 100), \"%\")\nprint(porcentagem_massa(30, 120), \"%\")",
+      "saida": "5.0 %\n25.0 %",
+      "entenda": "Os dois parâmetros recebem massas e a função devolve a porcentagem. A mesma função serve para soluções diferentes, bastando mudar os valores da chamada."
+    },
+    "Geografia": {
+      "situacao": "Brasília e Tóquio têm 12 horas de diferença. Você quer saber que horas são em Tóquio, lembrando que o relógio \"dá a volta\" às 24 h.",
+      "codigo": "def hora_toquio(hora_brasilia):\n    return (hora_brasilia + 12) % 24\n\nprint(\"Em Tóquio:\", hora_toquio(10), \"h\")\nprint(\"Em Tóquio:\", hora_toquio(15), \"h (dia seguinte)\")",
+      "saida": "Em Tóquio: 22 h\nEm Tóquio: 3 h (dia seguinte)",
+      "entenda": "O `% 24` devolve o resto da divisão por 24, o que faz 27 h virar 3 h (do dia seguinte). A função guarda essa regra, para você não precisar lembrá-la a cada conta."
+    },
+    "Física": {
+      "situacao": "Você calcula o peso de um objeto na Terra e na Lua com a mesma função.",
+      "codigo": "def peso(massa, gravidade=9.8):\n    return massa * gravidade\n\nprint(\"Na Terra:\", peso(10), \"N\")\nprint(\"Na Lua:\", peso(10, 1.6), \"N\")",
+      "saida": "Na Terra: 98.0 N\nNa Lua: 16.0 N",
+      "entenda": "O parâmetro `gravidade=9.8` tem valor padrão (Terra). Na segunda chamada passamos 1.6 (Lua): a massa é a mesma, mas o peso é diferente. O peso é uma força; a massa não muda de lugar para lugar."
+    }
+  },
+  "condicionais.html": {
+    "Português": {
+      "situacao": "Você quer que o programa reconheça o tipo de frase pela pontuação final.",
+      "codigo": "frase = \"Que dia lindo!\"\nif frase.endswith(\"?\"):\n    print(\"É uma pergunta\")\nelif frase.endswith(\"!\"):\n    print(\"É uma exclamação\")\nelse:\n    print(\"É uma afirmação ou falta a pontuação final\")",
+      "saida": "É uma exclamação",
+      "entenda": "O programa testa as condições em ordem e executa só o primeiro bloco verdadeiro. O `elif` é \"senão, se...\" e o `else` é o que sobra. Repare no recuo (4 espaços): é ele que diz o que pertence a cada `if`."
+    },
+    "Filosofia": {
+      "situacao": "Em um debate, só pode falar quem for a sua vez ou tiver pedido a palavra.",
+      "codigo": "e_a_sua_vez = False\npediu_a_palavra = True\nif e_a_sua_vez or pediu_a_palavra:\n    print(\"Pode falar\")\nelse:\n    print(\"Aguarde\")",
+      "saida": "Pode falar",
+      "entenda": "Com `or`, basta uma das condições ser verdadeira. Com `and`, as duas precisam ser. Aqui `pediu_a_palavra` é verdadeira, então o debatedor pode falar."
+    },
+    "História": {
+      "situacao": "Você quer classificar um ano como antes, durante ou depois da Independência do Brasil (1822).",
+      "codigo": "ano = 1808\nif ano < 1822:\n    print(\"Antes da Independência\")\nelif ano == 1822:\n    print(\"Ano da Independência\")\nelse:\n    print(\"Depois da Independência\")",
+      "saida": "Antes da Independência",
+      "entenda": "Há três caminhos possíveis, mas só um é executado. Compare `==` (é igual a?) com `=` (guarde um valor): trocar um pelo outro é um dos erros mais comuns de quem começa."
+    },
+    "Artes": {
+      "situacao": "Em um cartaz, o texto deve ter boa leitura: branco sobre fundo escuro e preto sobre fundo claro.",
+      "codigo": "fundo = \"escuro\"\nif fundo == \"escuro\":\n    cor_texto = \"branco\"\nelse:\n    cor_texto = \"preto\"\nprint(\"Use texto\", cor_texto)",
+      "saida": "Use texto branco",
+      "entenda": "Aqui o `if` não mostra nada diretamente: ele guarda uma escolha em `cor_texto`, que é usada depois. É um jeito comum de deixar o programa \"decidir\" um valor."
+    },
+    "Matemática": {
+      "situacao": "Você quer classificar um número como positivo, negativo ou zero.",
+      "codigo": "n = -4\nif n > 0:\n    print(\"positivo\")\nelif n < 0:\n    print(\"negativo\")\nelse:\n    print(\"zero\")",
+      "saida": "negativo",
+      "entenda": "Os três casos cobrem todas as possibilidades. Trocar o valor de `n` por 7 ou por 0 faz o programa escolher outro caminho, sem mudar mais nada."
+    },
+    "Música": {
+      "situacao": "Você quer dar nome ao compasso conforme o número de tempos.",
+      "codigo": "tempos = 3\nif tempos == 2:\n    print(\"Compasso binário\")\nelif tempos == 3:\n    print(\"Compasso ternário\")\nelif tempos == 4:\n    print(\"Compasso quaternário\")\nelse:\n    print(\"Outro tipo de compasso\")",
+      "saida": "Compasso ternário",
+      "entenda": "Como nos outros exemplos, só o primeiro teste verdadeiro executa. O `==` compara se dois valores são iguais. Ter vários `elif` é o jeito de lidar com muitas opções."
+    },
+    "Biologia": {
+      "situacao": "Você monta uma chave simples de classificação: primeiro verifica se o animal tem coluna vertebral e, depois, se tem penas.",
+      "codigo": "tem_coluna = True\ntem_penas = True\nif not tem_coluna:\n    print(\"Invertebrado\")\nelif tem_penas:\n    print(\"Vertebrado: ave\")\nelse:\n    print(\"Vertebrado de outro grupo\")",
+      "saida": "Vertebrado: ave",
+      "entenda": "O `not` inverte o valor: `not tem_coluna` só é verdadeiro quando o animal NÃO tem coluna. Se o primeiro teste falha, o programa segue para o seguinte. É o mesmo raciocínio de uma chave dicotômica."
+    },
+    "Química": {
+      "situacao": "Você dissolve sal em água e quer saber se toda a massa se dissolve (solubilidade do NaCl: cerca de 36 g em 100 mL, a 20 °C).",
+      "codigo": "massa_dissolvida = 40\nsolubilidade = 36   # g de sal em 100 mL de água, a cerca de 20 °C\nif massa_dissolvida > solubilidade:\n    print(\"Sobra sal no fundo do copo\")\nelse:\n    print(\"Todo o sal se dissolve\")",
+      "saida": "Sobra sal no fundo do copo",
+      "entenda": "A condição compara dois números com o `>`. Ultrapassar a solubilidade significa que o excesso fica sem dissolver. O comentário depois do `#` registra a unidade e a temperatura de referência."
+    },
+    "Geografia": {
+      "situacao": "Você quer saber em qual zona climática uma cidade fica, a partir da latitude.",
+      "codigo": "latitude = -15\nif abs(latitude) <= 23.5:\n    print(\"Zona tropical\")\nelif abs(latitude) <= 66.5:\n    print(\"Zona temperada\")\nelse:\n    print(\"Zona polar\")",
+      "saida": "Zona tropical",
+      "entenda": "O `abs()` devolve o valor sem sinal: o que importa é a distância até o Equador, seja no hemisfério Sul (negativo) ou Norte. As faixas de 23,5° e 66,5° separam as zonas tropical, temperada e polar. Brasília está perto de 15° Sul."
+    },
+    "Física": {
+      "situacao": "Um circuito tem um fusível que suporta até 10 A. Será que ele queima com 12 A?",
+      "codigo": "corrente = 12\nlimite_fusivel = 10\nif corrente > limite_fusivel:\n    print(\"O fusível queima\")\nelse:\n    print(\"O circuito funciona\")",
+      "saida": "O fusível queima",
+      "entenda": "A corrente de 12 A passa do limite de 10 A, então o primeiro bloco é executado. Trocar `corrente` para 8 mudaria o resultado sem mexer em mais nada."
+    }
+  },
+  "listas-tuplas.html": {
+    "Português": {
+      "situacao": "Você tem uma lista de palavras e quer ordená-las e checar se uma delas está presente.",
+      "codigo": "palavras = [\"sol\", \"casa\", \"ave\", \"rio\"]\nprint(\"Original:\", palavras)\nprint(\"Em ordem alfabética:\", sorted(palavras))\nprint(\"Quantidade:\", len(palavras))\nprint(\"'rio' está na lista?\", \"rio\" in palavras)",
+      "saida": "Original: ['sol', 'casa', 'ave', 'rio']\nEm ordem alfabética: ['ave', 'casa', 'rio', 'sol']\nQuantidade: 4\n'rio' está na lista? True",
+      "entenda": "Uma lista guarda vários itens em uma só variável, entre colchetes. O `sorted` devolve uma cópia ordenada e deixa a lista original como estava. O `in` pergunta se um item está na lista."
+    },
+    "Filosofia": {
+      "situacao": "Você organiza os grandes períodos da história da filosofia em uma lista e quer pegar só alguns deles.",
+      "codigo": "periodos = [\"Pré-socráticos\", \"Clássico\", \"Helenístico\", \"Medieval\", \"Moderno\"]\nprint(periodos[1:3])\nprint(periodos[:2])\nprint(periodos[-1])",
+      "saida": "['Clássico', 'Helenístico']\n['Pré-socráticos', 'Clássico']\nModerno",
+      "entenda": "O `lista[1:3]` pega do item da posição 1 até o da posição 2 (a posição 3 não entra). O primeiro item tem posição 0 e o `-1` é o último. Lembrar do zero é a chave para ler listas."
+    },
+    "História": {
+      "situacao": "A data da Proclamação da República (15/11/1889) não deve ser alterada por engano, então ela fica em uma tupla.",
+      "codigo": "proclamacao = (15, 11, 1889)\ndia, mes, ano = proclamacao\nprint(\"Dia\", dia, \"do mês\", mes, \"de\", ano)",
+      "saida": "Dia 15 do mês 11 de 1889",
+      "entenda": "A tupla usa parênteses e não pode ser alterada depois de criada. Isso é bom para dados que não devem mudar, como uma data. A linha `dia, mes, ano = proclamacao` separa os três valores de uma vez."
+    },
+    "Artes": {
+      "situacao": "Cada cor da tela do computador é uma tupla de 3 números (vermelho, verde e azul, de 0 a 255). Você monta uma pequena paleta.",
+      "codigo": "vermelho = (255, 0, 0)\nr, g, b = vermelho\nprint(\"R:\", r, \"G:\", g, \"B:\", b)\ncores = [vermelho, (0, 255, 0), (0, 0, 255)]\nprint(len(cores), \"cores na paleta\")",
+      "saida": "R: 255 G: 0 B: 0\n3 cores na paleta",
+      "entenda": "A lista `cores` guarda tuplas dentro dela. A linha `r, g, b = vermelho` separa os três valores da tupla em três variáveis."
+    },
+    "Matemática": {
+      "situacao": "Você tem uma lista de números e quer acrescentar um, remover outro e somar tudo.",
+      "codigo": "numeros = [3, 8, 1, 9]\nnumeros.append(5)\nnumeros.remove(1)\nprint(numeros)\nprint(\"Soma:\", sum(numeros))",
+      "saida": "[3, 8, 9, 5]\nSoma: 25",
+      "entenda": "O `.append` adiciona no final da lista; o `.remove` tira a primeira ocorrência do valor (e não a posição). O `sum` soma todos os números da lista."
+    },
+    "Música": {
+      "situacao": "Em um compasso 4/4 cabem 4 tempos. Cada figura vale uma duração: semínima = 1, colcheia = 0,5 e mínima = 2.",
+      "codigo": "figuras = [1, 0.5, 0.5, 2]   # semínima, colcheia, colcheia, mínima\nprint(\"Soma dos tempos:\", sum(figuras))\nfiguras.append(1)\nprint(\"Depois de acrescentar uma semínima:\", sum(figuras))",
+      "saida": "Soma dos tempos: 4.0\nDepois de acrescentar uma semínima: 5.0",
+      "entenda": "A soma 4 mostra que o compasso está completo; ao acrescentar mais uma semínima, passa para 5. Como a lista guarda números, o `sum` funciona direto."
+    },
+    "Biologia": {
+      "situacao": "Você anota as aves vistas em uma saída de campo e quer saber quantas vezes cada uma apareceu.",
+      "codigo": "aves = [\"bem-te-vi\", \"sabiá\", \"bem-te-vi\", \"tucano\"]\nprint(\"Observações:\", len(aves))\nprint(\"Bem-te-vi:\", aves.count(\"bem-te-vi\"))\naves.append(\"sabiá\")\nprint(\"Sabiá:\", aves.count(\"sabiá\"))",
+      "saida": "Observações: 4\nBem-te-vi: 2\nSabiá: 2",
+      "entenda": "Uma lista aceita itens repetidos. O `count` diz quantas vezes um valor aparece. Ao registrar uma nova observação com `append`, o resultado do `count` muda."
+    },
+    "Química": {
+      "situacao": "Você lista os metais alcalinos e acrescenta mais um à lista.",
+      "codigo": "alcalinos = [\"Li\", \"Na\", \"K\"]\nalcalinos.append(\"Rb\")\nprint(alcalinos)\nprint(\"Segundo da lista:\", alcalinos[1])\nprint(len(alcalinos), \"elementos\")",
+      "saida": "['Li', 'Na', 'K', 'Rb']\nSegundo da lista: Na\n4 elementos",
+      "entenda": "O segundo elemento tem a posição 1, porque a contagem das posições começa em 0. O `append` coloca o novo elemento no final e o `len` confirma o tamanho."
+    },
+    "Geografia": {
+      "situacao": "Você tem uma lista de capitais do Nordeste e quer checar se uma cidade está nela.",
+      "codigo": "capitais = [\"Salvador\", \"Recife\", \"Fortaleza\", \"Natal\"]\nprint(\"Recife\" in capitais)\nprint(\"Manaus\" in capitais)\ncapitais.append(\"Maceió\")\nprint(len(capitais), \"capitais na lista\")",
+      "saida": "True\nFalse\n5 capitais na lista",
+      "entenda": "O `in` devolve verdadeiro ou falso. A lista cresce com o `append` e o `len` conta os itens: de 4 passou para 5."
+    },
+    "Física": {
+      "situacao": "Você mediu quatro vezes o tempo de queda de uma bola e quer o tempo médio.",
+      "codigo": "tempos = [1.5, 2.0, 2.5, 2.0]\nmedia = sum(tempos) / len(tempos)\nprint(\"Média:\", media, \"s\")\nprint(\"Maior:\", max(tempos), \"- Menor:\", min(tempos))",
+      "saida": "Média: 2.0 s\nMaior: 2.5 - Menor: 1.5",
+      "entenda": "Medir várias vezes e tirar a média reduz o erro de uma única medida. A conta `sum(lista) / len(lista)` é a média; o `max` e o `min` dão o maior e o menor valor."
+    }
+  },
+  "dicionarios.html": {
+    "Português": {
+      "situacao": "Você monta uma lista de abreviaturas usadas em trabalhos, com o significado de cada uma.",
+      "codigo": "abreviaturas = {\"pág.\": \"página\", \"séc.\": \"século\", \"ex.\": \"exemplo\"}\nprint(abreviaturas[\"séc.\"])\nabreviaturas[\"obs.\"] = \"observação\"\nprint(len(abreviaturas), \"abreviaturas\")",
+      "saida": "século\n4 abreviaturas",
+      "entenda": "Um dicionário guarda pares de chave e valor, entre chaves `{ }`. Você acessa o valor pela chave, não pela posição. Atribuir a uma chave nova acrescenta um par ao dicionário."
+    },
+    "Filosofia": {
+      "situacao": "Você relaciona obras clássicas aos seus autores.",
+      "codigo": "obras = {\"A República\": \"Platão\", \"Crítica da Razão Pura\": \"Kant\", \"O Príncipe\": \"Maquiavel\"}\nprint(obras[\"O Príncipe\"])\nfor titulo, autor in obras.items():\n    print(titulo, \"-\", autor)",
+      "saida": "Maquiavel\nA República - Platão\nCrítica da Razão Pura - Kant\nO Príncipe - Maquiavel",
+      "entenda": "Em `for titulo, autor in obras.items()`, a cada volta a chave e o valor do par atual ficam nas duas variáveis. É assim que se percorre um dicionário inteiro."
+    },
+    "História": {
+      "situacao": "Você registra o início do governo de personagens históricos e quer consultar sem causar erro quando o nome não estiver cadastrado.",
+      "codigo": "inicio_do_governo = {\"Dom Pedro I\": 1822, \"Dom Pedro II\": 1831}\nprint(inicio_do_governo[\"Dom Pedro II\"])\nprint(inicio_do_governo.get(\"Dom João VI\", \"sem registro\"))\ninicio_do_governo[\"Getúlio Vargas\"] = 1930\nprint(inicio_do_governo)",
+      "saida": "1831\nsem registro\n{'Dom Pedro I': 1822, 'Dom Pedro II': 1831, 'Getúlio Vargas': 1930}",
+      "entenda": "Consultar uma chave que não existe, com `dicionario[chave]`, dá erro. O `.get(chave, padrao)` devolve um valor padrão no lugar do erro. Atribuir a uma chave nova (como \"Getúlio Vargas\") acrescenta o par."
+    },
+    "Artes": {
+      "situacao": "Você cataloga movimentos artísticos com o período em que surgiram e quer checar se um deles está cadastrado.",
+      "codigo": "movimentos = {\"Impressionismo\": \"século XIX\", \"Cubismo\": \"século XX\"}\nmovimentos[\"Barroco\"] = \"séculos XVII e XVIII\"\nprint(movimentos[\"Cubismo\"])\nprint(\"Barroco\" in movimentos)",
+      "saida": "século XX\nTrue",
+      "entenda": "O `in` aplicado a um dicionário verifica se a chave existe (e não o valor). É útil para checar antes de consultar."
+    },
+    "Matemática": {
+      "situacao": "Você guarda algumas constantes matemáticas (valores aproximados) e quer listá-las.",
+      "codigo": "constantes = {\"pi\": 3.14159, \"e\": 2.71828}\nconstantes[\"phi\"] = 1.61803\nfor nome, valor in constantes.items():\n    print(nome, \"=\", valor)",
+      "saida": "pi = 3.14159\ne = 2.71828\nphi = 1.61803",
+      "entenda": "O `.items()` entrega cada par (chave, valor), e o `for` usa duas variáveis para recebê-los. Os pares aparecem na ordem em que foram inseridos."
+    },
+    "Música": {
+      "situacao": "Você cataloga instrumentos de orquestra e a família de cada um.",
+      "codigo": "familias = {\"violino\": \"cordas\", \"flauta\": \"madeiras\", \"tambor\": \"percussão\"}\nprint(familias[\"flauta\"])\nfamilias[\"trompete\"] = \"metais\"\nprint(len(familias), \"instrumentos cadastrados\")",
+      "saida": "madeiras\n4 instrumentos cadastrados",
+      "entenda": "É uma tabela de consulta: dado o instrumento (chave), descobre-se a família (valor). As chaves são únicas, e os valores podem se repetir."
+    },
+    "Biologia": {
+      "situacao": "Você monta a ficha de uma espécie com vários campos e depois atualiza um deles (a onça-pintada ocorre em vários biomas).",
+      "codigo": "especie = {\"nome\": \"Onça-pintada\", \"classe\": \"Mamífero\", \"bioma\": \"Pantanal\"}\nprint(especie[\"nome\"], \"- classe:\", especie[\"classe\"])\nespecie[\"bioma\"] = \"Cerrado\"\nprint(\"Bioma registrado agora:\", especie[\"bioma\"])",
+      "saida": "Onça-pintada - classe: Mamífero\nBioma registrado agora: Cerrado",
+      "entenda": "O dicionário funciona como uma ficha: cada campo tem um nome (a chave). Atribuir a uma chave que já existe troca o valor (o `bioma` foi atualizado) e as demais chaves continuam iguais."
+    },
+    "Química": {
+      "situacao": "Você relaciona o número atômico ao nome do elemento.",
+      "codigo": "tabela = {1: \"Hidrogênio\", 6: \"Carbono\", 8: \"Oxigênio\"}\nprint(tabela[6])\ntabela[7] = \"Nitrogênio\"\nprint(sorted(tabela.keys()))",
+      "saida": "Carbono\n[1, 6, 7, 8]",
+      "entenda": "As chaves não precisam ser texto: aqui são números atômicos. O `.keys()` entrega as chaves, e o `sorted` as coloca em ordem."
+    },
+    "Geografia": {
+      "situacao": "Você guarda o número de unidades federativas (estados e Distrito Federal) de cada região do Brasil.",
+      "codigo": "ufs = {\"Norte\": 7, \"Nordeste\": 9, \"Centro-Oeste\": 4, \"Sudeste\": 4, \"Sul\": 3}\nprint(\"Nordeste:\", ufs[\"Nordeste\"], \"UFs\")\nprint(\"Total no Brasil:\", sum(ufs.values()))",
+      "saida": "Nordeste: 9 UFs\nTotal no Brasil: 27",
+      "entenda": "O `.values()` entrega só os valores, e o `sum` os soma. O total, 27, inclui o Distrito Federal, que fica no Centro-Oeste."
+    },
+    "Física": {
+      "situacao": "Você compara o peso de uma pessoa de 50 kg em lugares com gravidades diferentes (em m/s²).",
+      "codigo": "gravidade = {\"Terra\": 9.8, \"Lua\": 1.6, \"Marte\": 3.7}\nmassa = 50\nfor lugar, g in gravidade.items():\n    print(\"Peso -\", lugar + \":\", round(massa * g, 1), \"N\")",
+      "saida": "Peso - Terra: 490.0 N\nPeso - Lua: 80.0 N\nPeso - Marte: 185.0 N",
+      "entenda": "O dicionário relaciona cada lugar à sua gravidade. O laço percorre os pares e calcula o peso em cada um. A massa (50 kg) é a mesma em todos os lugares, mas o peso muda."
+    }
+  },
+  "recursividade.html": {
+    "Português": {
+      "situacao": "Você quer verificar se uma palavra é um palíndromo (lida igual de trás para frente).",
+      "codigo": "def eh_palindromo(texto):\n    if len(texto) <= 1:\n        return True\n    if texto[0] != texto[-1]:\n        return False\n    return eh_palindromo(texto[1:-1])\n\nprint(eh_palindromo(\"arara\"))\nprint(eh_palindromo(\"livro\"))",
+      "saida": "True\nFalse",
+      "entenda": "A função se chama de novo com o texto sem a primeira e a última letra (`texto[1:-1]`). Há dois casos de parada: texto curto (é palíndromo) ou letras das pontas diferentes (não é)."
+    },
+    "Filosofia": {
+      "situacao": "Você quer contar as premissas de um argumento, olhando uma por vez.",
+      "codigo": "def contar(premissas):\n    if premissas == []:\n        return 0\n    return 1 + contar(premissas[1:])\n\nargumento = [\"Todo homem é mortal\", \"Sócrates é homem\"]\nprint(contar(argumento), \"premissas\")",
+      "saida": "2 premissas",
+      "entenda": "O caso base é a lista vazia: zero premissas. No caso recursivo, a função conta a primeira (1) e pede para ela mesma contar o resto (`premissas[1:]`). Cada chamada trata um caso menor, até chegar à lista vazia."
+    },
+    "História": {
+      "situacao": "Você quer saber quantos séculos completos se passaram desde 1500 até 2026.",
+      "codigo": "def seculos_completos(anos):\n    if anos < 100:\n        return 0\n    return 1 + seculos_completos(anos - 100)\n\nprint(seculos_completos(2026 - 1500), \"séculos completos\")",
+      "saida": "5 séculos completos",
+      "entenda": "Cada chamada tira 100 anos e soma 1 século. Quando restam menos de 100 anos, a recursão para (caso base) e devolve 0. Os 526 anos de 1500 a 2026 resultam em 5 séculos completos."
+    },
+    "Artes": {
+      "situacao": "Você quer representar molduras dentro de molduras ao redor de um retrato.",
+      "codigo": "def moldura(camadas):\n    if camadas == 0:\n        return \"retrato\"\n    return \"[\" + moldura(camadas - 1) + \"]\"\n\nprint(moldura(3))",
+      "saida": "[[[retrato]]]",
+      "entenda": "Cada chamada envolve o resultado da chamada anterior com mais uma moldura `[ ]`. Quando `camadas` chega a zero, a função devolve só o `retrato`. É como as camadas de uma cebola."
+    },
+    "Matemática": {
+      "situacao": "Você quer o maior número que divide 48 e 18 ao mesmo tempo (máximo divisor comum).",
+      "codigo": "def mdc(a, b):\n    if b == 0:\n        return a\n    return mdc(b, a % b)\n\nprint(mdc(48, 18))",
+      "saida": "6",
+      "entenda": "É o algoritmo de Euclides: o mdc de `a` e `b` é o mesmo que o mdc de `b` e do resto da divisão de `a` por `b`. Quando o resto é zero, a resposta é `a`. Os números diminuem a cada chamada, então a recursão sempre termina."
+    },
+    "Música": {
+      "situacao": "Você quer listar as figuras rítmicas dividindo o valor ao meio: semibreve (4 tempos), mínima (2), semínima (1) e colcheia (0,5).",
+      "codigo": "def divisoes(valor):\n    if valor < 0.5:\n        return\n    print(\"Figura de\", valor, \"tempos\")\n    divisoes(valor / 2)\n\ndivisoes(4.0)",
+      "saida": "Figura de 4.0 tempos\nFigura de 2.0 tempos\nFigura de 1.0 tempos\nFigura de 0.5 tempos",
+      "entenda": "A cada chamada, o valor é dividido por 2. Quando ele fica menor que 0,5, a função para. Sem esse caso base, ela se chamaria para sempre."
+    },
+    "Biologia": {
+      "situacao": "Cada pessoa tem 2 pais, 4 avós, 8 bisavós... Quantos ancestrais diretos existem até uma certa geração?",
+      "codigo": "def ancestrais(geracoes):\n    if geracoes == 0:\n        return 0\n    return 2 ** geracoes + ancestrais(geracoes - 1)\n\nprint(\"Até os pais:\", ancestrais(1))\nprint(\"Até os avós:\", ancestrais(2))\nprint(\"Até os bisavós:\", ancestrais(3))",
+      "saida": "Até os pais: 2\nAté os avós: 6\nAté os bisavós: 14",
+      "entenda": "Na geração `n` há `2 ** n` ancestrais; a função soma esse valor com o total das gerações anteriores. A geração 0 (a própria pessoa) é o caso base. Na vida real, ancestrais repetidos reduzem esse número."
+    },
+    "Química": {
+      "situacao": "Cada carbono a mais em um alcano (metano, etano, propano...) acrescenta 2 hidrogênios. Como calcular o total de hidrogênios?",
+      "codigo": "def hidrogenios_alcano(carbonos):\n    if carbonos == 1:\n        return 4\n    return 2 + hidrogenios_alcano(carbonos - 1)\n\nprint(hidrogenios_alcano(1), \"H no metano\")\nprint(hidrogenios_alcano(3), \"H no propano\")",
+      "saida": "4 H no metano\n8 H no propano",
+      "entenda": "O caso base é o metano (1 carbono e 4 hidrogênios). A partir dele, a função soma 2 a cada carbono adicional. Confira: o propano, de 3 carbonos, tem 8 hidrogênios (C3H8)."
+    },
+    "Geografia": {
+      "situacao": "Você está no quilômetro 3 de uma estrada e quer chegar ao quilômetro 8. Quantas placas de quilometragem você vai passar?",
+      "codigo": "def placas_ate_o_destino(km_atual, km_destino):\n    if km_atual == km_destino:\n        return 0\n    return 1 + placas_ate_o_destino(km_atual + 1, km_destino)\n\nprint(placas_ate_o_destino(3, 8), \"placas\")",
+      "saida": "5 placas",
+      "entenda": "A cada chamada, a função avança um quilômetro e soma 1 placa. Quando o quilômetro atual é o destino, ela para (caso base). A resposta é construída na \"volta\" das chamadas: 1 + 1 + 1 + 1 + 1."
+    },
+    "Física": {
+      "situacao": "Em um circuito em série, a resistência total é a soma das resistências de cada resistor.",
+      "codigo": "def resistencia_total(resistores):\n    if resistores == []:\n        return 0\n    return resistores[0] + resistencia_total(resistores[1:])\n\nprint(resistencia_total([10, 20, 30]), \"ohms\")",
+      "saida": "60 ohms",
+      "entenda": "O caso base é uma lista vazia, com resistência 0. No caso recursivo, soma-se o primeiro resistor com o resultado dos demais (`resistores[1:]`). Em série, as resistências simplesmente se somam."
+    }
   }
 }
