@@ -63,14 +63,14 @@ EXERCICIOS_DADOS = carregar_exercicios()
 EXECUTAR_NO_NAVEGADOR = True
 PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"
 
-# Correção por IA (opcional). O navegador manda a resposta para CORRECAO_URL (um Cloudflare Worker,
-# veja corrigir.js), e o Worker é quem fala com a API da Anthropic. A chave da API
+# Correção por IA (opcional). O navegador manda a resposta para CORRECAO_URL (o Worker da Cloudflare,
+# escrito em Python: veja src/entry.py), e o Worker é quem fala com a IA. A chave da API
 # NUNCA vai para o site.
 # >>> TROQUE a URL abaixo pelo endereço REAL do seu Worker (painel da Cloudflare >
-# >>> Workers & Pages > seu Worker). Ex.: "https://corretor.seu-usuario.workers.dev"
+# >>> Workers & Pages > seu Worker > Overview). Ex.: "https://apc-2.seu-usuario.workers.dev"
 # Coloque False para esconder o botão "Corrigir com IA".
 CORRECAO_IA = True
-CORRECAO_URL = "https://NOME.SUBDOMINIO.workers.dev"
+CORRECAO_URL = "https://NOME-DO-WORKER.SEU-USUARIO.workers.dev"
 
 
 # Ao gerar o site, roda cada resposta de referência e avisa se alguma der erro.
@@ -83,7 +83,7 @@ def avisar_url_do_worker():
     if CORRECAO_IA and ("NOME-DO-WORKER" in CORRECAO_URL or "SEU-USUARIO" in CORRECAO_URL):
         print(
             "ATENÇÃO: CORRECAO_URL ainda é o texto de exemplo. "
-            "O botão 'Corrigir com IA' vai mostrar 'Sem conexão' até você colocar o endereço real do Worker."
+            "O botão 'Corrigir com IA' vai pedir para você colocar o endereço real do Worker."
         )
 
 
@@ -693,6 +693,7 @@ SCRIPT_EXERCICIOS = r"""<script>
       var COM_EXECUCAO = __EXECUTAR__;
       var WORKER_SRC = __WORKER_SRC__;
       var LIMITE_MS = 10000;
+      var URL_NAO_CONFIGURADA = /NOME-DO-WORKER|SEU-USUARIO/.test(URL_CORRECAO);
       var DADOS = __EXERCICIOS__;
 
       function ler(nome, padrao) {
@@ -1052,6 +1053,14 @@ SCRIPT_EXERCICIOS = r"""<script>
             mostrarFeedback("Escreva seu código na caixa acima antes de corrigir.", "revisar");
             return;
           }
+          if (URL_NAO_CONFIGURADA) {
+            mostrarFeedback(
+              "Falta configurar o endereço do corretor. No build.py, troque CORRECAO_URL pelo endereço do seu " +
+              "Worker (Cloudflare > Workers & Pages > seu Worker > Overview).",
+              "erro"
+            );
+            return;
+          }
 
           var pedido = atual;
           btnCorrigir.disabled = true;
@@ -1090,7 +1099,17 @@ SCRIPT_EXERCICIOS = r"""<script>
               if (bom) {
                 mostrarFeedback(r.dados.feedback, certo ? "ok" : "revisar");
               } else if (r.status === 404 || r.status === 405) {
-                mostrarFeedback("A correção por IA ainda não está ativada neste site.", "erro");
+                mostrarFeedback(
+                  "O endereço respondeu, mas não é o corretor: o Worker não está rodando o arquivo src/entry.py. " +
+                  "Confira o wrangler.jsonc, o deploy na Cloudflare e se CORRECAO_URL (no build.py) é só o endereço do Worker.",
+                  "erro"
+                );
+              } else if (r.status === 403) {
+                mostrarFeedback(
+                  "O corretor não aceitou este site. No wrangler.jsonc, ORIGENS_PERMITIDAS precisa ser exatamente: " +
+                  window.location.origin,
+                  "erro"
+                );
               } else if (r.status === 429) {
                 mostrarFeedback("Muitos pedidos agora. Espere um pouco e tente de novo.", "erro");
               } else {
@@ -1103,7 +1122,12 @@ SCRIPT_EXERCICIOS = r"""<script>
               if (erro && erro.name === "AbortError") {
                 mostrarFeedback("A correção demorou demais. Tente de novo.", "erro");
               } else {
-                mostrarFeedback("Sem conexão com o corretor. Verifique sua internet e tente de novo.", "erro");
+                mostrarFeedback(
+                  "Não consegui falar com o corretor. Confira: (1) se CORRECAO_URL, no build.py, é o endereço certo do Worker; " +
+                  "(2) se ORIGENS_PERMITIDAS, no wrangler.jsonc, é exatamente " + window.location.origin +
+                  "; (3) se a sua internet está funcionando.",
+                  "erro"
+                );
               }
             })
             .finally(function () {
