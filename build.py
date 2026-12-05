@@ -55,6 +55,26 @@ def carregar_exercicios():
 
 EXERCICIOS_DADOS = carregar_exercicios()
 
+
+def carregar_exemplos():
+    """Lê exemplos.json: {pagina.html: {area: exemplo}}.
+
+    Cada exemplo é um quadro com: situacao, codigo, saida e entenda.
+    (Também vale um texto simples, com `código` entre crases.)
+    """
+    caminho = RAIZ / "exemplos.json"
+    if not caminho.exists():
+        print("Aviso: exemplos.json não encontrado; as páginas ficam sem exemplos por área.")
+        return {}
+    try:
+        return json.loads(caminho.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as erro:
+        print(f"Aviso: exemplos.json tem erro de escrita ({erro}); as páginas ficam sem exemplos por área.")
+        return {}
+
+
+EXEMPLOS_DADOS = carregar_exemplos()
+
 # Executar o código na própria página. O Python roda dentro do navegador (Pyodide), então
 # NÃO precisa de servidor nem de chave: a pessoa escreve o código, clica em "Executar" e vê a
 # saída; com "Comparar com a resposta", o site compara com a saída da resposta de referência.
@@ -96,6 +116,23 @@ def avisar_chaves_que_faltam():
                 f"(chaves que existem: {', '.join(EXERCICIOS_DADOS) or 'nenhuma'}). "
                 "Os exercícios dessa página NÃO vão aparecer."
             )
+
+
+def avisar_exemplos_que_faltam():
+    """Avisa quando uma página não tem exemplo para alguma área."""
+    for arquivo, dados in PAGINAS.items():
+        if not dados.get("msg_areas"):
+            continue
+        da_pagina = EXEMPLOS_DADOS.get(arquivo)
+        if not da_pagina:
+            print(f"Aviso: {arquivo} não tem exemplos no exemplos.json (a página mostra só o texto).")
+            continue
+        faltam = [a for a in AREAS if a not in da_pagina]
+        if faltam:
+            print(f"Aviso: {arquivo} sem exemplo para: {', '.join(faltam)}.")
+        for area, ex in da_pagina.items():
+            if isinstance(ex, dict) and not ex.get("codigo") and not ex.get("situacao"):
+                print(f"Aviso: o exemplo de {arquivo} / {area} está vazio.")
 
 
 def conferir_respostas():
@@ -1141,6 +1178,169 @@ SCRIPT_EXERCICIOS = r"""<script>
     })();
   </script>"""
 
+# ---------------------------------------------------------------
+# EXEMPLOS POR ÁREA (vira o arquivo site/exemplos.css)
+# ---------------------------------------------------------------
+
+CSS_EXEMPLOS = """/* Professores em Ação — exemplos.css
+   Quadros de exemplo, um para cada área escolhida. */
+
+.exemplos {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.exemplos__dica {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.exemplos__escolher {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--azul, #0b2a9a);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.exemplo {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 1.5px dotted var(--verde, #1a6b3c);
+  background: transparent;
+}
+
+.exemplo__area {
+  margin: 0 0 0.6rem;
+  font-family: var(--fonte-manuscrita, "Caveat", "Segoe Print", cursive);
+  font-weight: 500;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: var(--verde, #1a6b3c);
+}
+
+.exemplo__situacao {
+  margin: 0 0 1rem;
+}
+
+.exemplo__rotulo {
+  margin: 0 0 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--azul, #0b2a9a);
+}
+
+.exemplo__codigo {
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.06);
+  font: 0.9rem/1.55 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.exemplo__codigo--saida {
+  border-left: 3px solid var(--verde, #1a6b3c);
+  background: rgba(26, 107, 60, 0.08);
+}
+
+.exemplo__entenda {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--azul, #0b2a9a);
+  background: rgba(11, 42, 154, 0.05);
+}
+
+.exemplo__situacao code,
+.exemplo__entenda code {
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.07);
+  font-size: 0.92em;
+}
+"""
+
+# Mostra, na página, o exemplo de cada área escolhida (guardada em "areas").
+# (__EXEMPLOS__ é trocado pelo conteúdo de exemplos.json desta página)
+SCRIPT_EXEMPLOS = r"""<script>
+    (function () {
+      var EXEMPLOS = __EXEMPLOS__;
+      var caixa = document.getElementById("exemplos-lista");
+      if (!caixa) return;
+
+      var areas = [];
+      try { areas = JSON.parse(localStorage.getItem("areas") || "[]"); } catch (e) {}
+      if (!Array.isArray(areas)) areas = [];
+      areas = areas.filter(function (a) { return EXEMPLOS[a]; });
+      if (!areas.length) return;  // sem área escolhida: fica o convite para escolher
+
+      function criar(tag, classe, texto) {
+        var el = document.createElement(tag);
+        if (classe) el.className = classe;
+        if (texto !== undefined) el.textContent = texto;
+        return el;
+      }
+
+      // Escreve um texto; o que estiver entre crases vira <code>
+      function escrever(elemento, texto) {
+        String(texto).split("`").forEach(function (parte, i) {
+          if (i % 2 === 1) {
+            elemento.appendChild(criar("code", "", parte));
+          } else {
+            elemento.appendChild(document.createTextNode(parte));
+          }
+        });
+      }
+
+      function quadro(area, ex) {
+        var sec = criar("section", "exemplo");
+        sec.setAttribute("aria-label", "Exemplo para " + area);
+        sec.appendChild(criar("h3", "exemplo__area", "Exemplo para " + area));
+
+        if (typeof ex === "string") {
+          var simples = criar("p", "exemplo__situacao");
+          escrever(simples, ex);
+          sec.appendChild(simples);
+          return sec;
+        }
+
+        if (ex.situacao) {
+          var s = criar("p", "exemplo__situacao");
+          escrever(s, ex.situacao);
+          sec.appendChild(s);
+        }
+        if (ex.codigo) {
+          sec.appendChild(criar("p", "exemplo__rotulo", "Código"));
+          var pre = criar("pre", "exemplo__codigo");
+          pre.appendChild(criar("code", "", ex.codigo));
+          sec.appendChild(pre);
+        }
+        if (ex.saida) {
+          sec.appendChild(criar("p", "exemplo__rotulo", "O que aparece na tela"));
+          var pre2 = criar("pre", "exemplo__codigo exemplo__codigo--saida");
+          pre2.appendChild(criar("code", "", ex.saida));
+          sec.appendChild(pre2);
+        }
+        if (ex.entenda) {
+          var e = criar("p", "exemplo__entenda");
+          e.appendChild(criar("strong", "", "Entenda: "));
+          escrever(e, ex.entenda);
+          sec.appendChild(e);
+        }
+        return sec;
+      }
+
+      var dica = document.getElementById("exemplos-dica");
+      if (dica) dica.remove();
+      areas.forEach(function (area) { caixa.appendChild(quadro(area, EXEMPLOS[area])); });
+    })();
+  </script>"""
+
 # Só na tela inicial: desenha os pontos, a barra e o botão "Continuar"
 SCRIPT_PROGRESSO = """<script>
     (function () {
@@ -1389,11 +1589,23 @@ def pagina_html(arquivo, dados):
     tem_progresso = dados.get("progresso", False)
     progresso = progresso_html() if tem_progresso else ""
 
+    # Exemplos por área (vêm do exemplos.json)
+    exemplos = EXEMPLOS_DADOS.get(arquivo) if dados["msg_areas"] else None
+    caixa_exemplos = ""
+    if exemplos:
+        caixa_exemplos = """
+          <div class="exemplos" id="exemplos-lista">
+            <p class="exemplos__dica" id="exemplos-dica">Escolha a sua área para ver exemplos pensados para ela.
+              <button class="exemplos__escolher" type="button" data-abrir-areas="aqui">Escolher área</button></p>
+          </div>"""
+
     css_extra = ""
     if tem_progresso:
         css_extra += '\n  <link rel="stylesheet" href="progresso.css">'
     if com_dados:
         css_extra += '\n  <link rel="stylesheet" href="exercicios.css">'
+    if exemplos:
+        css_extra += '\n  <link rel="stylesheet" href="exemplos.css">'
 
     # A caixa de áreas existe em todas as páginas (menu "Variáveis" e botão "Trocar área")
     dialogos = dialogo_html()
@@ -1403,6 +1615,8 @@ def pagina_html(arquivo, dados):
     scripts = [SCRIPT_REGISTRO.replace("__ARQUIVO__", arquivo), SCRIPT_DIALOGO]
     if dados["msg_areas"]:
         scripts.append(SCRIPT_MSG_AREAS)
+    if exemplos:
+        scripts.append(SCRIPT_EXEMPLOS.replace("__EXEMPLOS__", json_seguro(exemplos)))
     if com_dados:
         scripts.append(script_exercicios(chave, arquivo))
     if tem_progresso:
@@ -1442,7 +1656,7 @@ def pagina_html(arquivo, dados):
         <h2 class="conteudo__titulo">{escape(titulo)}</h2>
         <div class="conteudo__texto">
 {msg}{paragrafos}
-        </div>
+        </div>{caixa_exemplos}
 {progresso}      </main>
 {aside}
     </div>
@@ -1516,6 +1730,7 @@ def index_html():
 def main():
     avisar_url_do_worker()
     avisar_chaves_que_faltam()
+    avisar_exemplos_que_faltam()
     if VALIDAR_RESPOSTAS:
         conferir_respostas()
 
@@ -1533,6 +1748,7 @@ def main():
     # Estilos gerados por este script
     (SAIDA / "progresso.css").write_text(CSS_PROGRESSO, encoding="utf-8")
     (SAIDA / "exercicios.css").write_text(CSS_EXERCICIOS, encoding="utf-8")
+    (SAIDA / "exemplos.css").write_text(CSS_EXEMPLOS, encoding="utf-8")
 
     # Arquivos que continuam como estão (estilos)
     for nome in ["style.css", "login.css"]:
