@@ -1,8 +1,7 @@
 {
   "name": "apc-2",
-  "main": "src/entry.py",
-  "compatibility_flags": ["python_workers"],
-  "compatibility_date": "2026-11-14",
+  "main": "worker.js",
+  "compatibility_date": "2025-06-01",
   "ai": {
     "binding": "AI"
   },
