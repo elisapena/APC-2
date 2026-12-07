@@ -4,6 +4,8 @@ Uso:  python build.py
 Saída: pasta site/ (é ela que o GitHub Pages publica).
 
 Os exercícios vêm do arquivo exercicios.json (ao lado deste script).
+Os quadros de exemplo por área vêm do exemplos.json, e os trechos curtos de
+introdução por área vêm do introducoes.json.
 """
 import json
 import shutil
@@ -75,6 +77,26 @@ def carregar_exemplos():
 
 EXEMPLOS_DADOS = carregar_exemplos()
 
+
+def carregar_introducoes():
+    """Lê introducoes.json: {pagina.html: {area: texto curto}}.
+
+    É o trecho que aparece logo abaixo da explicação geral, com o exemplo da área
+    escolhida. O que estiver entre crases (`assim`) vira código.
+    """
+    caminho = RAIZ / "introducoes.json"
+    if not caminho.exists():
+        print("Aviso: introducoes.json não encontrado; as páginas ficam sem o trecho por área.")
+        return {}
+    try:
+        return json.loads(caminho.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as erro:
+        print(f"Aviso: introducoes.json tem erro de escrita ({erro}); as páginas ficam sem o trecho por área.")
+        return {}
+
+
+INTRO_DADOS = carregar_introducoes()
+
 # Executar o código na própria página. O Python roda dentro do navegador (Pyodide), então
 # NÃO precisa de servidor nem de chave: a pessoa escreve o código, clica em "Executar" e vê a
 # saída; com "Comparar com a resposta", o site compara com a saída da resposta de referência.
@@ -135,6 +157,20 @@ def avisar_exemplos_que_faltam():
                 print(f"Aviso: o exemplo de {arquivo} / {area} está vazio.")
 
 
+def avisar_introducoes_que_faltam():
+    """Avisa quando uma página não tem o trecho de introdução para alguma área."""
+    for arquivo, dados in PAGINAS.items():
+        if not dados.get("msg_areas"):
+            continue
+        da_pagina = INTRO_DADOS.get(arquivo)
+        if not da_pagina:
+            print(f"Aviso: {arquivo} não tem trechos no introducoes.json.")
+            continue
+        faltam = [a for a in AREAS if not da_pagina.get(a)]
+        if faltam:
+            print(f"Aviso: {arquivo} sem trecho de introdução para: {', '.join(faltam)}.")
+
+
 def conferir_respostas():
     """Roda as respostas de referência das páginas ativas e conta as que dão problema."""
     import subprocess
@@ -176,6 +212,10 @@ def json_seguro(obj):
 #   exercicios_chave:  qual parte do exercicios.json esta página usa
 #   msg_areas:         mostra "Exemplos adaptados para: ..." (vem da escolha feita no painel)
 #   progresso:         mostra o cartão "Continue de onde parou" + progresso geral
+#
+# Os parágrafos abaixo são a explicação GERAL do conteúdo, com exemplos neutros (iguais para
+# todas as áreas). O exemplo de cada área fica no introducoes.json (trecho curto, logo abaixo)
+# e no exemplos.json (quadro completo, no fim da explicação).
 PAGINAS = {
     "painel.html": {
         "titulo": "Introdução",
@@ -195,10 +235,10 @@ PAGINAS = {
         "exercicios_chave": "variaveis",
         "msg_areas": True,
         "paragrafos": [
-            "Uma variável guarda um valor com um nome, por exemplo <code>nota = 8.5</code>.",
+            "Uma variável guarda um valor com um nome, por exemplo <code>valor = 8.5</code>.",
             "Depois, você usa o nome em vez de repetir o valor. "
-            "Se a nota mudar, basta alterar em um só lugar.",
-            'Exemplo: <code>aluno = "Ana"</code> e <code>faltas = 3</code>.',
+            "Se o valor mudar, basta alterar em um só lugar.",
+            'Textos ficam entre aspas e números não: <code>nome = "Sol"</code> e <code>quantidade = 3</code>.',
         ],
     },
     "algoritmos.html": {
@@ -208,7 +248,9 @@ PAGINAS = {
         "msg_areas": True,
         "paragrafos": [
             "Um algoritmo é uma sequência de passos para resolver um problema.",
-            "Exemplo: para calcular a média, some as notas e divida pela quantidade.",
+            "Todo algoritmo tem três partes: a entrada (os dados), o processamento (as contas ou decisões) "
+            "e a saída (o resultado que aparece na tela).",
+            "Exemplo: para calcular uma média, some os valores e divida pela quantidade deles.",
         ],
     },
     "strings.html": {
@@ -217,10 +259,10 @@ PAGINAS = {
         "exercicios_chave": "strings",
         "msg_areas": True,
         "paragrafos": [
-            'Uma string é um texto. Em Python, ela fica entre aspas, por exemplo <code>titulo = "Dom Casmurro"</code>.',
-            "Dá para juntar textos com <code>+</code>, medir o tamanho com <code>len(titulo)</code> "
+            'Uma string é um texto. Em Python, ela fica entre aspas, por exemplo <code>palavra = "casa"</code>.',
+            "Dá para juntar textos com <code>+</code>, medir o tamanho com <code>len(palavra)</code> "
             "e trocar maiúsculas e minúsculas com <code>.upper()</code> e <code>.lower()</code>.",
-            "Também dá para pegar um pedaço do texto: <code>titulo[0:3]</code> devolve as 3 primeiras letras.",
+            "Também dá para pegar um pedaço do texto: <code>palavra[0:3]</code> devolve as 3 primeiras letras.",
         ],
     },
     "iteracao.html": {
@@ -234,7 +276,7 @@ PAGINAS = {
             'O <code>for</code> repete uma quantidade conhecida de vezes: <code>for i in range(3):</code> e, '
             'na linha de baixo, com recuo, <code>print("Olá")</code> mostra "Olá" 3 vezes.',
             "O <code>while</code> repete enquanto uma condição for verdadeira, como <code>while contador &lt; 5:</code>. "
-            "Um acumulador guarda um total que cresce a cada volta: <code>soma = soma + nota</code>.",
+            "Um acumulador guarda um total que cresce a cada volta: <code>soma = soma + valor</code>.",
         ],
     },
     "funcao.html": {
@@ -257,7 +299,7 @@ PAGINAS = {
         "msg_areas": True,
         "paragrafos": [
             "Condicionais permitem que o programa tome decisões: um trecho só é executado se uma condição for verdadeira.",
-            'Exemplo: <code>if nota &gt;= 6:</code> e, na linha de baixo, com recuo, <code>print("Aprovado")</code>. '
+            'Exemplo: <code>if numero &gt;= 6:</code> e, na linha de baixo, com recuo, <code>print("Seis ou mais")</code>. '
             "Se a condição for falsa, o trecho é ignorado. Use <code>else:</code> para o caso contrário "
             "e <code>elif</code> para outras opções.",
             "Para comparar, use <code>==</code> (igual), <code>!=</code> (diferente), <code>&gt;</code>, <code>&lt;</code>, "
@@ -271,11 +313,11 @@ PAGINAS = {
         "exercicios_chave": "listas_tuplas",  # é assim que a parte está escrita no exercicios.json
         "msg_areas": True,
         "paragrafos": [
-            "Uma lista guarda vários valores em uma só variável, em ordem: <code>notas = [7, 8.5, 6]</code>.",
-            "Cada item tem uma posição (índice) que começa em 0: <code>notas[0]</code> é 7. "
-            "Dá para acrescentar com <code>notas.append(9)</code>, contar com <code>len(notas)</code> "
-            "e somar com <code>sum(notas)</code>.",
-            "Uma tupla parece uma lista, mas usa parênteses e não muda depois de criada: <code>data = (7, 9, 1822)</code>.",
+            "Uma lista guarda vários valores em uma só variável, em ordem: <code>numeros = [7, 8.5, 6]</code>.",
+            "Cada item tem uma posição (índice) que começa em 0: <code>numeros[0]</code> é 7. "
+            "Dá para acrescentar com <code>numeros.append(9)</code>, contar com <code>len(numeros)</code> "
+            "e somar com <code>sum(numeros)</code>.",
+            "Uma tupla parece uma lista, mas usa parênteses e não muda depois de criada: <code>ponto = (7, 9)</code>.",
         ],
     },
     "dicionarios.html": {
@@ -284,11 +326,11 @@ PAGINAS = {
         "exercicios_chave": "dicionarios",
         "msg_areas": True,
         "paragrafos": [
-            'Um dicionário guarda pares de chave e valor, como uma ficha: <code>aluno = {"nome": "Ana", "faltas": 3}</code>.',
-            'Para ler um valor, use a chave: <code>aluno["nome"]</code> devolve "Ana". '
-            'Para alterar ou criar, atribua: <code>aluno["faltas"] = 4</code>.',
+            'Um dicionário guarda pares de chave e valor, como uma ficha: <code>ficha = {"nome": "Sol", "idade": 3}</code>.',
+            'Para ler um valor, use a chave: <code>ficha["nome"]</code> devolve "Sol". '
+            'Para alterar ou criar, atribua: <code>ficha["idade"] = 4</code>.',
             "Diferente da lista, você encontra o valor pelo nome da chave, e não pela posição. "
-            "Dá para percorrer todos os pares com <code>aluno.items()</code>.",
+            "Dá para percorrer todos os pares com <code>ficha.items()</code>.",
         ],
     },
     "recursividade.html": {
@@ -1183,7 +1225,36 @@ SCRIPT_EXERCICIOS = r"""<script>
 # ---------------------------------------------------------------
 
 CSS_EXEMPLOS = """/* Professores em Ação — exemplos.css
-   Quadros de exemplo, um para cada área escolhida. */
+   Trecho de introdução por área e quadros de exemplo, um para cada área escolhida. */
+
+/* Trecho curto logo abaixo da explicação geral */
+.intro-area {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.intro-area[hidden] {
+  display: none;
+}
+
+.intro-area__texto {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--verde, #1a6b3c);
+  background: rgba(26, 107, 60, 0.07);
+}
+
+.intro-area__texto strong {
+  color: var(--verde, #1a6b3c);
+}
+
+.intro-area__texto code {
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.07);
+  font-size: 0.92em;
+}
 
 .exemplos {
   display: grid;
@@ -1264,6 +1335,46 @@ CSS_EXEMPLOS = """/* Professores em Ação — exemplos.css
   font-size: 0.92em;
 }
 """
+
+# Mostra, logo abaixo da explicação geral, o trecho de cada área escolhida (guardada em "areas").
+# (__INTRO__ é trocado pelo conteúdo de introducoes.json desta página)
+SCRIPT_INTRO = r"""<script>
+    (function () {
+      var TEXTOS = __INTRO__;
+      var caixa = document.getElementById("intro-area");
+      if (!caixa) return;
+
+      var areas = [];
+      try { areas = JSON.parse(localStorage.getItem("areas") || "[]"); } catch (e) {}
+      if (!Array.isArray(areas)) areas = [];
+      areas = areas.filter(function (a) { return TEXTOS[a]; });
+      if (!areas.length) return;  // sem área escolhida: some o bloco
+
+      // Escreve um texto; o que estiver entre crases vira <code>
+      function escrever(elemento, texto) {
+        String(texto).split("`").forEach(function (parte, i) {
+          if (i % 2 === 1) {
+            var codigo = document.createElement("code");
+            codigo.textContent = parte;
+            elemento.appendChild(codigo);
+          } else {
+            elemento.appendChild(document.createTextNode(parte));
+          }
+        });
+      }
+
+      areas.forEach(function (area) {
+        var p = document.createElement("p");
+        p.className = "intro-area__texto";
+        var rotulo = document.createElement("strong");
+        rotulo.textContent = "Em " + area + ": ";
+        p.appendChild(rotulo);
+        escrever(p, TEXTOS[area]);
+        caixa.appendChild(p);
+      });
+      caixa.hidden = false;
+    })();
+  </script>"""
 
 # Mostra, na página, o exemplo de cada área escolhida (guardada em "areas").
 # (__EXEMPLOS__ é trocado pelo conteúdo de exemplos.json desta página)
@@ -1589,6 +1700,12 @@ def pagina_html(arquivo, dados):
     tem_progresso = dados.get("progresso", False)
     progresso = progresso_html() if tem_progresso else ""
 
+    # Trecho curto por área, logo abaixo da explicação geral (vem do introducoes.json)
+    intro = INTRO_DADOS.get(arquivo) if dados["msg_areas"] else None
+    caixa_intro = ""
+    if intro:
+        caixa_intro = '\n          <div class="intro-area" id="intro-area" hidden></div>'
+
     # Exemplos por área (vêm do exemplos.json)
     exemplos = EXEMPLOS_DADOS.get(arquivo) if dados["msg_areas"] else None
     caixa_exemplos = ""
@@ -1604,7 +1721,7 @@ def pagina_html(arquivo, dados):
         css_extra += '\n  <link rel="stylesheet" href="progresso.css">'
     if com_dados:
         css_extra += '\n  <link rel="stylesheet" href="exercicios.css">'
-    if exemplos:
+    if exemplos or intro:
         css_extra += '\n  <link rel="stylesheet" href="exemplos.css">'
 
     # A caixa de áreas existe em todas as páginas (menu "Variáveis" e botão "Trocar área")
@@ -1615,6 +1732,8 @@ def pagina_html(arquivo, dados):
     scripts = [SCRIPT_REGISTRO.replace("__ARQUIVO__", arquivo), SCRIPT_DIALOGO]
     if dados["msg_areas"]:
         scripts.append(SCRIPT_MSG_AREAS)
+    if intro:
+        scripts.append(SCRIPT_INTRO.replace("__INTRO__", json_seguro(intro)))
     if exemplos:
         scripts.append(SCRIPT_EXEMPLOS.replace("__EXEMPLOS__", json_seguro(exemplos)))
     if com_dados:
@@ -1655,7 +1774,7 @@ def pagina_html(arquivo, dados):
       <main class="conteudo">
         <h2 class="conteudo__titulo">{escape(titulo)}</h2>
         <div class="conteudo__texto">
-{msg}{paragrafos}
+{msg}{paragrafos}{caixa_intro}
         </div>{caixa_exemplos}
 {progresso}      </main>
 {aside}
@@ -1731,6 +1850,7 @@ def main():
     avisar_url_do_worker()
     avisar_chaves_que_faltam()
     avisar_exemplos_que_faltam()
+    avisar_introducoes_que_faltam()
     if VALIDAR_RESPOSTAS:
         conferir_respostas()
 
