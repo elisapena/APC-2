@@ -1,0 +1,110 @@
+{
+  "variaveis.html": {
+    "Português": "Guarde os dados de um livro: `titulo = \"Dom Casmurro\"`, `autor = \"Machado de Assis\"` e `ano = 1899`. Para trabalhar com outra obra, você muda só esses valores.",
+    "Filosofia": "Guarde um pensador e uma frase: `pensador = \"Descartes\"` e `frase = \"Penso, logo existo\"`. Sempre que precisar citar, o nome da variável substitui o texto inteiro.",
+    "História": "Guarde um fato histórico: `evento = \"Proclamação da República\"` e `ano = 1889`. Para saber quanto tempo se passou, basta calcular `ano_atual - ano`.",
+    "Artes": "Guarde as medidas de uma tela, em centímetros: `largura = 60` e `altura = 40`. A área da tela é `largura * altura`.",
+    "Matemática": "Guarde os lados de um retângulo: `base = 8` e `altura = 5`. A área é `base * altura`, e, se a base mudar, você altera um só valor.",
+    "Música": "Guarde o andamento de uma música: `bpm = 120` (batidas por minuto). Cada batida dura `60 / bpm` segundos.",
+    "Biologia": "Guarde os dados de uma medição: `peso = 68` e `altura = 1.70`. O IMC é `peso / altura ** 2`, e você reaproveita a conta trocando só os valores.",
+    "Química": "Guarde os dados de uma substância: `formula = \"H2O\"` e `massa_molar = 18` (g/mol). Depois, é só usar os nomes nas contas.",
+    "Geografia": "Guarde os dados de uma cidade: `populacao = 120000` e `area = 60` (km²). A densidade demográfica é `populacao / area`.",
+    "Física": "Guarde os dados de uma viagem: `distancia = 150` (km) e `tempo = 2` (h). A velocidade média é `distancia / tempo`."
+  },
+  "algoritmos.html": {
+    "Português": "Plano de leitura. Entrada: `paginas = 240` e `dias = 8`. Processamento: `paginas / dias`. Saída: 30 páginas por dia.",
+    "Filosofia": "Tempo de fala em um debate. Entrada: 60 minutos e 3 oradores. Processamento: `60 / 3`. Saída: 20 minutos para cada orador.",
+    "História": "Tempo desde um fato. Entrada: o ano da Independência (1822) e o ano atual. Processamento: subtrair um do outro. Saída: quantos anos se passaram.",
+    "Artes": "Tinta para um mural. Entrada: 4 m de largura, 3 m de altura e 6 m² de rendimento por litro. Processamento: a área é 12 e `12 / 6` dá 2. Saída: 2 litros.",
+    "Matemática": "Perímetro e área de um terreno. Entrada: base 12 e altura 5. Processamento: `2 * (12 + 5)` e `12 * 5`. Saída: perímetro 34 e área 60.",
+    "Música": "Batidas de um trecho. Entrada: 8 compassos de 4 tempos. Processamento: `8 * 4`. Saída: 32 batidas.",
+    "Biologia": "Taxa de germinação. Entrada: 200 sementes plantadas e 156 germinadas. Processamento: `156 / 200 * 100`. Saída: 78%.",
+    "Química": "Concentração de uma solução. Entrada: 20 g de sal em 0,5 L. Processamento: `20 / 0.5`. Saída: 40 g/L.",
+    "Geografia": "Crescimento de uma cidade. Entrada: 80000 habitantes antes e 92000 depois. Processamento: `(92000 - 80000) / 80000 * 100`. Saída: 15%.",
+    "Física": "Tempo de viagem. Entrada: 240 km a 80 km/h. Processamento: `240 / 80`. Saída: 3 horas."
+  },
+  "strings.html": {
+    "Português": "Com `titulo = \"dom casmurro\"`, o método `titulo.title()` devolve \"Dom Casmurro\" e `len(titulo)` conta 12 caracteres.",
+    "Filosofia": "Com `pensador = \"sócrates\"`, o método `pensador.title()` devolve \"Sócrates\", e `.upper()` deixa o nome em maiúsculas para um título.",
+    "História": "Com `data = \"07/09/1822\"`, o pedaço `data[6:10]` devolve \"1822\" e `data[0:2]` devolve \"07\".",
+    "Artes": "Com `obra = \"noite estrelada\"`, o método `obra.title()` devolve \"Noite Estrelada\", pronto para uma legenda de museu.",
+    "Matemática": "Transforme um número em texto com `texto = str(12345)`: `len(texto)` mostra 5 dígitos e `texto[0]` devolve o primeiro, \"1\".",
+    "Música": "Para montar uma cifra, junte textos: `raiz = \"g\"` e `tipo = \"7\"` viram \"G7\" com `raiz.upper() + tipo`.",
+    "Biologia": "Uma sequência de DNA é um texto: com `dna = \"ATGCGTACGA\"`, `len(dna)` dá 10 e `dna.count(\"A\")` conta 3 bases A.",
+    "Química": "Com `formula = \"H2SO4\"`, `formula.replace(\"2\", \"₂\")` troca o algarismo pelo subscrito e mostra H₂SO4.",
+    "Geografia": "Com `cidade = \"são paulo\"` e `estado = \"sp\"`, escreva `cidade.title()` e `estado.upper()` para obter \"São Paulo\" e \"SP\".",
+    "Física": "Com `grandeza = \"velocidade\"`, o método `grandeza.capitalize()` devolve \"Velocidade\", e uma f-string junta o valor e a unidade, como em \"20 m/s\"."
+  },
+  "iteracao.html": {
+    "Português": "Numere as páginas de um livro com `for pagina in range(1, 6):`, que repete 5 vezes. Para somar o que foi lido por dia, use um acumulador: `total = total + 20`.",
+    "Filosofia": "Um debate tem 4 rodadas de 5 minutos. Com `for rodada in range(1, 5):` e o acumulador `total = total + 5`, o tempo total chega a 20 minutos.",
+    "História": "Percorra os anos de década em década com `for ano in range(1500, 1600, 10):`, que mostra 1500, 1510, 1520 e assim até 1590.",
+    "Artes": "Desenhe um triângulo de asteriscos: `for linha in range(1, 6):` com `print(\"*\" * linha)` mostra 1, 2, 3, 4 e 5 asteriscos.",
+    "Matemática": "Mostre a tabuada do 7 com `for n in range(1, 11):` e `print(7 * n)`. Para somar de 1 a 100, use o acumulador `total = total + n`.",
+    "Música": "Cada compasso tem 4 batidas. Com `for compasso in range(1, 9):` e `compasso * 4`, você mostra as batidas já tocadas até chegar a 32.",
+    "Biologia": "Uma colônia de bactérias dobra a cada hora. Dentro de `for hora in range(1, 6):`, o acumulador `populacao = populacao * 2` mostra a população hora a hora.",
+    "Química": "A massa molar da água é 18 g/mol. Com `for mols in range(1, 6):`, a conta `mols * 18` mostra a massa de 1 a 5 mols.",
+    "Geografia": "Um ônibus anda a 80 km/h. Com `for hora in range(1, 6):`, a conta `80 * hora` mostra a distância percorrida ao fim de cada hora.",
+    "Física": "Com g aproximado de 10 m/s², a velocidade de um corpo em queda é `10 * t`. Dentro de `for t in range(1, 6):`, você mostra a velocidade a cada segundo."
+  },
+  "funcao.html": {
+    "Português": "Crie `def contar_palavras(frase):` com `return frase.count(\" \") + 1` e use a mesma função em quantas frases quiser.",
+    "Filosofia": "Crie `def citar(pensador, frase):` que devolve o texto no formato de citação, e chame a função uma vez para cada pensador.",
+    "História": "Crie `def anos_desde(ano, ano_atual):` com `return ano_atual - ano` e chame com 1822, 1889 e outros anos.",
+    "Artes": "Crie `def area_tela(largura, altura):` com `return largura * altura` e chame uma vez para cada tela do ateliê.",
+    "Matemática": "Crie `def media(a, b, c):` com `return (a + b + c) / 3` e use para calcular a média de qualquer trio de notas.",
+    "Música": "Crie `def duracao_batida(bpm):` com `return 60 / bpm`. Chamada com 60, 90 ou 120, ela devolve a duração da batida de cada andamento.",
+    "Biologia": "Crie `def imc(peso, altura):` com `return peso / altura ** 2` e chame uma vez para cada pessoa medida.",
+    "Química": "Crie `def mols(massa, massa_molar):` com `return massa / massa_molar` e reaproveite a conta para qualquer substância.",
+    "Geografia": "Crie `def densidade(populacao, area):` com `return populacao / area` e chame para cada cidade que você estuda.",
+    "Física": "Crie `def velocidade(distancia, tempo):` com `return distancia / tempo` e chame para cada trajeto medido."
+  },
+  "condicionais.html": {
+    "Português": "Na correção de uma redação: `if nota >= 6:` mostra \"Aprovado\" e `else:` mostra \"Reprovado\". Com `elif`, dá para criar conceitos como \"Bom\" e \"Regular\".",
+    "Filosofia": "Num argumento válido, se as duas premissas são verdadeiras, a conclusão também é: `if premissa1 and premissa2:` mostra \"A conclusão é verdadeira\".",
+    "História": "Para classificar um ano do Brasil: `if ano < 1822:` é Colônia, `elif ano < 1889:` é Império e `else:` é República.",
+    "Artes": "Para o formato de um quadro: `if largura > altura:` é \"Paisagem\", `elif largura < altura:` é \"Retrato\" e `else:` é \"Quadrado\".",
+    "Matemática": "Para saber se um número é par: `if numero % 2 == 0:` mostra \"Par\" e `else:` mostra \"Ímpar\".",
+    "Música": "A terça de um acorde maior tem 4 semitons e a de um menor tem 3: `if terca == 4:` é maior e `elif terca == 3:` é menor.",
+    "Biologia": "Para classificar o IMC de um adulto: `if imc < 18.5:` é \"Abaixo do peso\" e `elif imc < 25:` é \"Peso normal\", seguindo adiante com mais `elif`.",
+    "Química": "Para classificar uma solução (a 25 °C): `if ph < 7:` é ácida, `elif ph == 7:` é neutra e `else:` é básica.",
+    "Geografia": "Para o hemisfério: `if latitude > 0:` é Norte, `elif latitude < 0:` é Sul e `else:` está na Linha do Equador.",
+    "Física": "Num radar de velocidade: `if velocidade > 80:` mostra \"Acima do limite\" e `else:` mostra \"Dentro do limite\"."
+  },
+  "listas-tuplas.html": {
+    "Português": "Guarde várias obras em uma lista: `livros = [\"Dom Casmurro\", \"Vidas Secas\", \"Iracema\"]`. Então `livros[0]` é \"Dom Casmurro\" e `livros.append(\"O Cortiço\")` acrescenta mais um.",
+    "Filosofia": "Com `filosofos = [\"Sócrates\", \"Platão\", \"Aristóteles\"]`, `sorted(filosofos)` devolve a lista em ordem alfabética. Um par fixo, como (mestre, discípulo), cabe numa tupla.",
+    "História": "Guarde datas em uma lista: `anos = [1500, 1822, 1889]`. Então `min(anos)` é 1500 e `max(anos)` é 1889. Um fato com seu ano cabe numa tupla: `(\"Independência\", 1822)`.",
+    "Artes": "Uma paleta é uma lista: `paleta = [\"vermelho\", \"azul\", \"amarelo\"]`, e `paleta.append(\"verde\")` acrescenta uma cor. As primárias, que não mudam, podem ficar numa tupla.",
+    "Matemática": "Com `numeros = [4, 8, 15]`, `sum(numeros)` dá 27, `len(numeros)` dá 3 e a média é `sum(numeros) / len(numeros)`.",
+    "Música": "A escala de Dó é uma lista: `escala = [\"Dó\", \"Ré\", \"Mi\", \"Fá\", \"Sol\", \"Lá\", \"Si\"]`. Então `escala[0]` é \"Dó\" e `len(escala)` é 7.",
+    "Biologia": "Com as alturas de plantas `alturas = [12, 15, 9, 14]` (em cm), a média é `sum(alturas) / len(alturas)`, que dá 12.5. A classificação de uma espécie, que não muda, cabe numa tupla.",
+    "Química": "Com `elementos = [\"H\", \"He\", \"Li\", \"Be\"]`, `elementos[0]` é \"H\". Os dados de um elemento cabem numa tupla: `carbono = (\"carbono\", \"C\", 6, 12)`.",
+    "Geografia": "Guarde capitais em uma lista: `capitais = [\"Brasília\", \"Lisboa\", \"Tóquio\"]`. Uma coordenada (latitude, longitude) cabe numa tupla: `brasilia = (-15.8, -47.9)`.",
+    "Física": "Com `velocidades = [10, 15, 20, 25]` (em m/s), `max(velocidades)` dá 25. Uma constante cabe numa tupla: `constante = (\"g\", 9.8, \"m/s²\")`."
+  },
+  "dicionarios.html": {
+    "Português": "Um dicionário de sinônimos: `sinonimos = {\"feliz\": \"alegre\", \"rápido\": \"veloz\"}`. Então `sinonimos[\"feliz\"]` devolve \"alegre\".",
+    "Filosofia": "Relacione cada pensador à sua frase: `citacoes = {\"Sócrates\": \"Só sei que nada sei\", \"Descartes\": \"Penso, logo existo\"}`. Então `citacoes[\"Descartes\"]` devolve \"Penso, logo existo\".",
+    "História": "Relacione cada fato ao seu ano: `datas = {\"Independência\": 1822, \"Abolição\": 1888, \"República\": 1889}`. Então `datas[\"Abolição\"]` devolve 1888.",
+    "Artes": "Relacione cada cor ao seu código: `cores = {\"vermelho\": \"#FF0000\", \"azul\": \"#0000FF\"}`. Então `cores[\"azul\"]` devolve \"#0000FF\".",
+    "Matemática": "As chaves também podem ser números: com `quadrados = {1: 1, 2: 4, 3: 9}`, `quadrados[3]` devolve 9.",
+    "Música": "Relacione cada nota ao seu número MIDI: `notas = {\"Dó\": 60, \"Ré\": 62, \"Mi\": 64}`. Então `notas[\"Ré\"]` devolve 62.",
+    "Biologia": "Relacione cada animal à sua classe: `animais = {\"onça-pintada\": \"mamífero\", \"arara-azul\": \"ave\"}`. Então `animais[\"arara-azul\"]` devolve \"ave\".",
+    "Química": "Relacione cada elemento à sua massa atômica: `massas = {\"H\": 1, \"C\": 12, \"O\": 16}`. A massa molar da água é `2 * massas[\"H\"] + massas[\"O\"]`, que dá 18.",
+    "Geografia": "Relacione cada estado à sua capital: `capitais = {\"Acre\": \"Rio Branco\", \"Amazonas\": \"Manaus\"}`. Então `capitais[\"Amazonas\"]` devolve \"Manaus\".",
+    "Física": "Relacione cada grandeza à sua unidade no SI: `unidades = {\"massa\": \"kg\", \"comprimento\": \"m\", \"tempo\": \"s\"}`. Então `unidades[\"tempo\"]` devolve \"s\"."
+  },
+  "recursividade.html": {
+    "Português": "Para inverter uma palavra: `inverter(\"amor\")` chama `inverter(\"mor\")` e põe o \"a\" no fim, e assim por diante até o texto vazio (o caso base). O resultado é \"roma\".",
+    "Filosofia": "Na regressão de causas, cada causa tem uma causa anterior. A recursão imita isso: a função chama a si mesma com a causa anterior até chegar à \"causa primeira\", que é o caso base.",
+    "História": "Para mostrar os anos de 1822 a 1831: a função mostra o `ano` e chama a si mesma com `ano + 1`. O caso base é `ano > fim`.",
+    "Artes": "Para desenhar uma pirâmide: `piramide(n)` chama `piramide(n - 1)` e depois mostra uma linha com n símbolos. O caso base é `n == 0`.",
+    "Matemática": "Na sequência de Fibonacci, `fib(n)` é `fib(n - 1) + fib(n - 2)`. Os casos base são `fib(0) = 0` e `fib(1) = 1`.",
+    "Música": "Subir uma oitava dobra a frequência. Então `frequencia(hz, oitavas)` devolve `2 * frequencia(hz, oitavas - 1)`, e o caso base é `oitavas == 0`: 440 Hz duas oitavas acima dá 1760 Hz.",
+    "Biologia": "Se uma colônia dobra a cada hora, `populacao(horas)` devolve `2 * populacao(horas - 1)`. O caso base é `horas == 0`, que devolve a população inicial.",
+    "Química": "Em um decaimento com meia-vida de 5 anos, `massa(anos)` devolve `massa(anos - 5) / 2`. O caso base é `anos == 0`, que devolve a massa inicial.",
+    "Geografia": "A temperatura cai cerca de 0,6 °C a cada 100 m de altitude. Então `temperatura(altitude)` devolve `temperatura(altitude - 100) - 0.6`, e o caso base é `altitude == 0`.",
+    "Física": "Uma bola que volta à metade da altura a cada quique: `quiques(altura)` devolve `1 + quiques(altura / 2)`. O caso base é `altura < 1`, que devolve 0."
+  }
+}
