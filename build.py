@@ -679,10 +679,20 @@ SCRIPT_DIALOGO = """<script>
         var salvas = [];
         try { salvas = JSON.parse(localStorage.getItem("areas") || "[]"); } catch (e) {}
         dialogo.querySelectorAll("input[type=checkbox]").forEach(function (c) {
-          c.checked = salvas.indexOf(c.value) !== -1;
+          c.checked = salvas[0] === c.value;
         });
         dialogo.returnValue = "";
         dialogo.showModal();
+      });
+    });
+
+    // Só uma área por vez: ao marcar uma, as outras desmarcam
+    dialogo.querySelectorAll("input[type=checkbox]").forEach(function (c) {
+      c.addEventListener("change", function () {
+        if (!c.checked) return;
+        dialogo.querySelectorAll("input[type=checkbox]").forEach(function (outro) {
+          if (outro !== c) outro.checked = false;
+        });
       });
     });
 
@@ -1660,7 +1670,7 @@ def dialogo_html():
   <dialog class="dialogo" id="dialogo-area">
     <form method="dialog">
       <h2 class="dialogo__titulo">Área específica</h2>
-      <p class="dialogo__ajuda">Escolha sua área para ver exemplos adaptados.</p>
+      <p class="dialogo__ajuda">Escolha uma área para ver exemplos adaptados.</p>
       <fieldset>
 {opcoes}
       </fieldset>
@@ -1758,7 +1768,6 @@ def pagina_html(arquivo, dados):
       <h1 class="topo__titulo">Professores em Ação</h1>
       <nav class="topo__acoes" aria-label="Conta">
         <a href="index.html">Início</a>
-        <a href="#">Perfil</a>
       </nav>
     </header>
 
