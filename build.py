@@ -588,7 +588,8 @@ CSS_EXERCICIOS = """/* Professores em Ação — exercicios.css
   border: 1.5px solid var(--verde, #1a6b3c);
   border-radius: 8px;
   background: #fff;
-  color: var(--tinta, #15211a);
+  color: #15211a;
+  caret-color: #15211a;
   font: 0.95rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
   resize: vertical;
   tab-size: 4;
@@ -597,6 +598,20 @@ CSS_EXERCICIOS = """/* Professores em Ação — exercicios.css
 .exercicio__campo:focus-visible {
   outline: 3px solid var(--azul, #0b2a9a);
   outline-offset: 2px;
+}
+
+/* Modo escuro do sistema: caixa de código com fundo escuro e texto claro */
+@media (prefers-color-scheme: dark) {
+  .exercicio__campo {
+    background: #0c120f;
+    color: #e8f0ea;
+    caret-color: #e8f0ea;
+    color-scheme: dark;
+  }
+
+  .exercicio__codigo--erro {
+    color: #ff9a9a;
+  }
 }
 
 .exercicio__nota {
