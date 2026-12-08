@@ -19,7 +19,8 @@ Configurações (wrangler.jsonc e painel da Cloudflare > Settings):
 """
 import json
 
-from workers import Response, WorkerEntrypoint, fetch
+from workers import Response, WorkerEntrypoint
+from js import fetch
 
 AREAS = [
     "Português", "Filosofia", "História", "Artes", "Matemática",
