@@ -13,7 +13,14 @@ from html import escape
 from pathlib import Path
 
 RAIZ = Path(__file__).parent
+SRC = RAIZ / "src"
 SAIDA = RAIZ / "site"
+
+
+def caminho_fonte(nome, preferir_src=False):
+    """Localiza um arquivo tanto na raiz quanto em src/."""
+    candidatos = [SRC / nome, RAIZ / nome] if preferir_src else [RAIZ / nome, SRC / nome]
+    return next((c for c in candidatos if c.exists()), candidatos[0])
 
 # ---------------------------------------------------------------
 # DADOS (é aqui que você edita o conteúdo do site)
@@ -48,7 +55,7 @@ EXERCICIOS = ["Exercício 1", "Exercício 2", "Exercício 3"]
 
 def carregar_exercicios():
     """Lê exercicios.json: {conteudo: {area: [{titulo, enunciado, dica, resposta}]}}"""
-    caminho = RAIZ / "exercicios.json"
+    caminho = caminho_fonte("exercicios.json")
     if not caminho.exists():
         print("Aviso: exercicios.json não encontrado; usando exercícios de exemplo.")
         return {}
@@ -64,7 +71,7 @@ def carregar_exemplos():
     Cada exemplo é um quadro com: situacao, codigo, saida e entenda.
     (Também vale um texto simples, com `código` entre crases.)
     """
-    caminho = RAIZ / "exemplos.json"
+    caminho = caminho_fonte("exemplos.json", preferir_src=True)
     if not caminho.exists():
         print("Aviso: exemplos.json não encontrado; as páginas ficam sem exemplos por área.")
         return {}
@@ -84,7 +91,7 @@ def carregar_introducoes():
     É o trecho que aparece logo abaixo da explicação geral, com o exemplo da área
     escolhida. O que estiver entre crases (`assim`) vira código.
     """
-    caminho = RAIZ / "introducoes.json"
+    caminho = caminho_fonte("introducoes.json", preferir_src=True)
     if not caminho.exists():
         print("Aviso: introducoes.json não encontrado; as páginas ficam sem o trecho por área.")
         return {}
@@ -1943,18 +1950,20 @@ def main():
     (SAIDA / "exercicios.css").write_text(CSS_EXERCICIOS, encoding="utf-8")
     (SAIDA / "exemplos.css").write_text(CSS_EXEMPLOS, encoding="utf-8")
 
-# Arquivos de estilo
-arquivos_css = {
-    "style.css": RAIZ / "src" / "style.css",
-    "login.css": RAIZ / "login.css",
-}
+    # Arquivos de estilo: style.css está em src/; login.css continua na raiz.
+    arquivos_css = {
+        "style.css": caminho_fonte("style.css", preferir_src=True),
+        "login.css": caminho_fonte("login.css"),
+    }
+    for nome, origem in arquivos_css.items():
+        if origem.exists():
+            shutil.copy2(origem, SAIDA / nome)
+            print(f"CSS copiado: {nome} <- {origem.relative_to(RAIZ)}")
+        else:
+            raise FileNotFoundError(
+                f"Não encontrei {nome}. Verifique se o arquivo está na raiz ou em src/."
+            )
 
-for nome, origem in arquivos_css.items():
-    if origem.exists():
-        shutil.copy2(origem, SAIDA / nome)
-        print(f"CSS copiado: {nome}")
-    else:
-        print(f"AVISO: arquivo não encontrado: {origem}")
     print("Site gerado em", SAIDA)
 
 
