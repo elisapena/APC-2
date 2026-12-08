@@ -823,10 +823,9 @@ SCRIPT_EXERCICIOS = r"""<script>
       var resumo = document.getElementById("exercicios-resumo");
       var dlg = document.getElementById("dialogo-exercicio");
       var blocoDica = document.getElementById("ex-dica");
-      var blocoResposta = document.getElementById("ex-resposta");
       var btnDica = document.getElementById("ex-dica-btn");
-      var btnResposta = document.getElementById("ex-resposta-btn");
       var btnFeito = document.getElementById("ex-feito-btn");
+      var btnNovo = document.getElementById("ex-novo-btn");
       var editor = document.getElementById("ex-editor");
       var campoCodigo = document.getElementById("ex-codigo");
       var btnExecutar = document.getElementById("ex-executar-btn");
@@ -835,8 +834,6 @@ SCRIPT_EXERCICIOS = r"""<script>
       var statusEl = document.getElementById("ex-status");
       var blocoSaida = document.getElementById("ex-saida-bloco");
       var saidaEl = document.getElementById("ex-saida");
-      var blocoEsperada = document.getElementById("ex-comparacao");
-      var esperadaEl = document.getElementById("ex-esperada");
       var caixaFeedback = document.getElementById("ex-feedback");
 
       function idDe(area, i) { return CHAVE + "|" + area + "|" + i; }
@@ -887,8 +884,6 @@ SCRIPT_EXERCICIOS = r"""<script>
         blocoSaida.hidden = true;
         saidaEl.textContent = "";
         saidaEl.classList.remove("exercicio__codigo--erro");
-        blocoEsperada.hidden = true;
-        esperadaEl.textContent = "";
         statusEl.textContent = "";
         mostrarFeedback("", "");
       }
@@ -901,12 +896,9 @@ SCRIPT_EXERCICIOS = r"""<script>
         document.getElementById("ex-titulo").textContent = ex.titulo;
         document.getElementById("ex-enunciado").textContent = ex.enunciado;
         document.getElementById("ex-dica-texto").textContent = ex.dica;
-        document.getElementById("ex-resposta-texto").textContent = ex.resposta;
 
         blocoDica.hidden = true;
-        blocoResposta.hidden = true;
         btnDica.textContent = "Ver dica";
-        btnResposta.textContent = "Ver resposta";
         atualizarBotaoFeito();
 
         // Caixa de código: volta o rascunho que a pessoa já tinha escrito
@@ -922,11 +914,6 @@ SCRIPT_EXERCICIOS = r"""<script>
       btnDica.addEventListener("click", function () {
         blocoDica.hidden = !blocoDica.hidden;
         btnDica.textContent = blocoDica.hidden ? "Ver dica" : "Esconder dica";
-      });
-
-      btnResposta.addEventListener("click", function () {
-        blocoResposta.hidden = !blocoResposta.hidden;
-        btnResposta.textContent = blocoResposta.hidden ? "Ver resposta" : "Esconder resposta";
       });
 
       btnFeito.addEventListener("click", function () {
@@ -952,6 +939,7 @@ SCRIPT_EXERCICIOS = r"""<script>
       btnExecutar.hidden = !COM_EXECUCAO;
       btnComparar.hidden = !COM_EXECUCAO;
       btnCorrigir.hidden = !COM_IA;
+      btnNovo.hidden = !COM_IA;
 
       // Guarda o que a pessoa vai digitando (não perde se fechar a janela)
       campoCodigo.addEventListener("input", function () {
@@ -975,7 +963,9 @@ SCRIPT_EXERCICIOS = r"""<script>
       });
 
       function ocupado(sim, texto) {
-        [btnExecutar, btnComparar, btnCorrigir].forEach(function (b) { b.disabled = sim; });
+        [btnExecutar, btnComparar, btnCorrigir, btnNovo].forEach(function (b) {
+          if (b) b.disabled = sim;
+        });
         statusEl.textContent = sim ? texto : "";
       }
 
@@ -1132,13 +1122,10 @@ SCRIPT_EXERCICIOS = r"""<script>
           var esperada = normalizar(r.ref.saida);
           if (normalizar(r.meu.saida) === esperada) {
             marcarFeito(pedido.id);
-            mostrarFeedback("A saída do seu código é igual à da resposta de referência. Exercício marcado como feito!", "ok");
+            mostrarFeedback("Muito bem! Seu resultado está correto. Exercício marcado como feito!", "ok");
           } else {
-            blocoEsperada.hidden = false;
-            esperadaEl.textContent = esperada || "(sem saída)";
             mostrarFeedback(
-              "A saída é diferente da resposta de referência. Compare as duas. Se a diferença for só na forma de " +
-              "escrever o texto, seu código pode estar certo: confira o enunciado e, se for o caso, use \"Marcar como feito\".",
+              "Seu resultado está diferente do esperado. Revise o código e tente novamente. A comparação não revela o gabarito.",
               "revisar"
             );
           }
@@ -1147,6 +1134,74 @@ SCRIPT_EXERCICIOS = r"""<script>
           mostrarFeedback(mensagemFalhaPython(e), "erro");
         }).finally(function () { ocupado(false); });
       });
+
+      // ---- Geração de um novo exercício com IA ----
+      if (COM_IA && btnNovo) {
+        btnNovo.addEventListener("click", function () {
+          if (URL_NAO_CONFIGURADA) {
+            mostrarFeedback("Falta configurar o endereço do Worker. Confira CORRECAO_URL no build.py.", "erro");
+            return;
+          }
+
+          var pedido = atual;
+          ocupado(true, "Criando um novo exercício para " + pedido.area + "...");
+          mostrarFeedback("A IA está preparando uma nova atividade...", "");
+
+          var controle = new AbortController();
+          var limite = setTimeout(function () { controle.abort(); }, 45000);
+
+          fetch(URL_CORRECAO, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              acao: "novo",
+              conteudo: CHAVE,
+              area: pedido.area,
+              anterior: pedido.ex.titulo + ": " + pedido.ex.enunciado,
+              nivel: 1
+            }),
+            signal: controle.signal
+          })
+            .then(function (res) {
+              return res.json().then(function (dados) {
+                if (!res.ok) throw new Error((dados && dados.erro) || "Não foi possível gerar o exercício.");
+                return dados;
+              });
+            })
+            .then(function (dados) {
+              if (!dados.exercicio) throw new Error("A IA não devolveu um exercício válido.");
+              var ex = dados.exercicio;
+              ["titulo", "enunciado", "dica", "resposta"].forEach(function (campo) {
+                if (typeof ex[campo] !== "string" || !ex[campo].trim()) {
+                  throw new Error("O exercício gerado veio incompleto. Tente novamente.");
+                }
+              });
+
+              DADOS[pedido.area].push({
+                titulo: ex.titulo.trim(),
+                enunciado: ex.enunciado.trim(),
+                dica: ex.dica.trim(),
+                resposta: ex.resposta.trim()
+              });
+              desenhar();
+              abrir(pedido.area, DADOS[pedido.area].length - 1);
+            })
+            .catch(function (erro) {
+              if (erro && erro.name === "AbortError") {
+                mostrarFeedback("A geração demorou demais. Tente novamente.", "erro");
+              } else {
+                mostrarFeedback(
+                  (erro && erro.message) || "Não foi possível gerar um exercício agora. Tente novamente.",
+                  "erro"
+                );
+              }
+            })
+            .finally(function () {
+              clearTimeout(limite);
+              ocupado(false);
+            });
+        });
+      }
 
       // ---- Correção por IA (opcional) ----
       if (COM_IA) {
@@ -1626,10 +1681,7 @@ def dialogo_exercicio_html():
 
         <div class="exercicio__feedback" id="ex-feedback" hidden></div>
 
-        <div class="exercicio__bloco" id="ex-comparacao" hidden>
-          <strong>Saída esperada (resposta de referência)</strong>
-          <pre class="exercicio__codigo"><code id="ex-esperada"></code></pre>
-        </div>
+
       </div>
 
       <div class="exercicio__bloco" id="ex-dica" hidden>
@@ -1637,14 +1689,11 @@ def dialogo_exercicio_html():
         <p id="ex-dica-texto"></p>
       </div>
 
-      <div class="exercicio__bloco" id="ex-resposta" hidden>
-        <strong>Resposta</strong>
-        <pre class="exercicio__codigo"><code id="ex-resposta-texto"></code></pre>
-      </div>
+
 
       <div class="dialogo__acoes exercicio__acoes">
         <button class="botao botao--secundario" type="button" id="ex-dica-btn">Ver dica</button>
-        <button class="botao botao--secundario" type="button" id="ex-resposta-btn">Ver resposta</button>
+        <button class="botao botao--secundario" type="button" id="ex-novo-btn">Gerar outro exercício com IA</button>
         <button class="botao" type="button" id="ex-feito-btn">Marcar como feito</button>
         <button class="botao botao--secundario" value="fechar">Fechar</button>
       </div>
