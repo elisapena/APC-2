@@ -1943,12 +1943,18 @@ def main():
     (SAIDA / "exercicios.css").write_text(CSS_EXERCICIOS, encoding="utf-8")
     (SAIDA / "exemplos.css").write_text(CSS_EXEMPLOS, encoding="utf-8")
 
-    # Arquivos que continuam como estão (estilos)
-    for nome in ["style.css", "login.css"]:
-        origem = RAIZ / nome
-        if origem.exists():
-            shutil.copy(origem, SAIDA / nome)
+# Arquivos de estilo
+arquivos_css = {
+    "style.css": RAIZ / "src" / "style.css",
+    "login.css": RAIZ / "login.css",
+}
 
+for nome, origem in arquivos_css.items():
+    if origem.exists():
+        shutil.copy2(origem, SAIDA / nome)
+        print(f"CSS copiado: {nome}")
+    else:
+        print(f"AVISO: arquivo não encontrado: {origem}")
     print("Site gerado em", SAIDA)
 
 
