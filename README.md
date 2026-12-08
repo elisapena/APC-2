@@ -1,4 +1,3 @@
-
 # Professores em Ação
 
 Plataforma web para **professores de diferentes áreas aprenderem o básico de programação em Python**, com explicações, exemplos e exercícios adaptados à área de ensino de cada pessoa.
@@ -79,19 +78,6 @@ O site é **estático e gerado por Python**: o `build.py` lê os arquivos JSON e
 ├── wrangler.jsonc      configuração do Worker
 └── .github/workflows/  publicação automática no GitHub Pages
 ```
-
-## Como rodar localmente
-
-Requisitos: Python 3.
-
-```bash
-python build.py
-python -m http.server --directory site 8000
-```
-
-Depois, abra http://localhost:8000. Ao gerar o site, o `build.py` também executa a resposta de referência de cada exercício e avisa se alguma der erro ou não mostrar nada na tela.
-
-Para testar a correção por IA em `localhost`, acrescente `http://localhost:8000` à lista `ORIGENS_PERMITIDAS` do Worker (veja abaixo) e retire depois.
 
 ## Como editar o conteúdo
 
