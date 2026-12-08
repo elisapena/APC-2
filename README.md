@@ -79,26 +79,7 @@ O site é **estático e gerado por Python**: o `build.py` lê os arquivos JSON e
 └── .github/workflows/  publicação automática no GitHub Pages
 ```
 
-## Como editar o conteúdo
 
-Todo o conteúdo fica em arquivos JSON, e não é preciso mexer no código para acrescentar exercícios.
-
-**`exercicios.json`**: `{ conteúdo: { área: [exercícios] } }`
-
-```json
-{
-  "iteracao": {
-    "Física": [
-      {
-        "titulo": "Tabela de queda livre",
-        "enunciado": "Com g = 10 m/s², mostre a velocidade de um objeto em queda de 0 a 5 s.",
-        "dica": "for t in range(0, 6):",
-        "resposta": "g = 10\nfor t in range(0, 6):\n    print(f\"t = {t} s: v = {g * t} m/s\")"
-      }
-    ]
-  }
-}
-```
 
 As chaves de conteúdo são: `variaveis`, `algoritmos`, `strings`, `iteracao`, `funcao`, `condicionais`, `listas_tuplas`, `dicionarios` e `recursividade`.
 
